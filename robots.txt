@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /$
+Allow: /index.html$
+Allow: /landing.css$
+Allow: /landing.js$
+Allow: /assets/marketing/
+Allow: /contact.html$
+Allow: /privacy.html$
+Allow: /terms.html$
+Disallow: /
+Sitemap: https://securetrackop.com/sitemap.xml
