@@ -567,3 +567,59 @@ header nav a {
   }
 
 }
+
+/* ==========================================
+   SECURETRACK OP
+   AUTOMATIC WORKFLOW CARD FLIP
+========================================== */
+
+.flip {
+  perspective: 1400px;
+}
+
+.flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(
+    0.22, 1, 0.36, 1
+  );
+}
+
+.face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip .back {
+  transform: rotateY(180deg);
+}
+
+/* Automatic rotation on desktop */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .flip:hover .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip:not(:hover):not(:focus-visible)
+  .flip-inner {
+    transform: rotateY(0deg);
+  }
+
+}
+
+/* Touchscreen and keyboard interaction */
+
+.flip[aria-pressed="true"] .flip-inner {
+  transform: rotateY(180deg);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .flip-inner {
+    transition: none !important;
+  }
+
+}
