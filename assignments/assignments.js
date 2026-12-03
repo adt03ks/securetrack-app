@@ -1185,6 +1185,85 @@ function attendanceMarkedPresent(userId) {
   }
 
 
+  // ==========================================================
+  // UNIFIED REGULAR + OVERTIME SHIFT ROSTER
+  // ==========================================================
+
+  let unifiedShiftRoster = [];
+  let unifiedRosterShiftId = null;
+
+  async function loadUnifiedShiftRoster() {
+
+    unifiedShiftRoster = [];
+    unifiedRosterShiftId = null;
+
+    if (!currentShift?.id) {
+      return;
+    }
+
+    const requestedShiftId = currentShift.id;
+
+    const { data, error } = await db.rpc(
+      "get_unified_shift_roster",
+      {
+        p_shift_id: requestedShiftId
+      }
+    );
+
+    if (error) {
+
+      console.error(
+        "Unified shift roster error:",
+        error
+      );
+
+      throw new Error(
+        "Unable to load the combined regular and overtime roster: " +
+        error.message
+      );
+    }
+
+    if (currentShift?.id !== requestedShiftId) {
+      return;
+    }
+
+    unifiedShiftRoster = data || [];
+    unifiedRosterShiftId = requestedShiftId;
+
+    const existingStaff = new Map(
+      staff.map(person => [person.id, person])
+    );
+
+    // Include authorized overtime personnel even if they
+    // were not returned by the original staff directory.
+
+    for (const member of unifiedShiftRoster) {
+
+      if (!existingStaff.has(member.user_id)) {
+
+        const person = {
+          id: member.user_id,
+          display_name: member.display_name,
+          employee_number: null,
+          is_active: true,
+          employment_status: "active",
+          shift_name: member.permanent_shift || null
+        };
+
+        staff.push(person);
+
+        existingStaff.set(person.id, person);
+      }
+    }
+
+    console.info(
+      "Unified shift roster loaded:",
+      unifiedShiftRoster.length,
+      "personnel"
+    );
+  }
+
+
   async function loadAttendance() {
 
     if (
@@ -1310,12 +1389,62 @@ function attendanceMarkedPresent(userId) {
     }
 
 
-    const shiftStaff =
-      staff.filter(
-        person =>
-          person.shift_name ===
-          currentShift.shift_name
-      );
+  
+    // ========================================================
+    // COMBINED REGULAR AND APPROVED OVERTIME PERSONNEL
+    // ========================================================
+
+    if (unifiedRosterShiftId !== currentShift.id) {
+
+      el.attendanceList.innerHTML = `
+        <div class="empty">
+          Waiting for the combined shift roster.
+        </div>
+      `;
+
+      return;
+    }
+
+    const staffById = new Map(
+      staff.map(person => [person.id, person])
+    );
+
+    const shiftStaff = unifiedShiftRoster.map(member => {
+
+      const existingPerson =
+        staffById.get(member.user_id) || {};
+
+      return {
+        ...existingPerson,
+
+        id: member.user_id,
+
+        display_name:
+          member.display_name ||
+          existingPerson.display_name ||
+          "SecureTrack Officer",
+
+        shift_name:
+          member.permanent_shift ||
+          existingPerson.shift_name ||
+          null,
+
+        staffing_source: member.staffing_source,
+
+        is_overtime: Boolean(member.is_overtime),
+
+        overtime_start_time:
+          member.overtime_start_time,
+
+        overtime_end_time:
+          member.overtime_end_time,
+
+        attendance_confirmed:
+          Boolean(member.attendance_confirmed)
+      };
+    });
+
+
 
 
     if (
@@ -1338,6 +1467,47 @@ function attendanceMarkedPresent(userId) {
       return;
 
     }
+
+
+    const regularCount = shiftStaff.filter(
+      person =>
+        person.staffing_source === "regular" ||
+        person.staffing_source === "regular_and_overtime"
+    ).length;
+
+    const overtimeCount = shiftStaff.filter(
+      person => person.is_overtime
+    ).length;
+
+    const summary = document.createElement("div");
+
+    summary.style.cssText = `
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:8px;
+      margin-bottom:14px;
+    `;
+
+    summary.innerHTML = `
+      <div class="workflow-detail">
+        <span>Regular Officers</span>
+        <strong>${regularCount}</strong>
+      </div>
+
+      <div class="workflow-detail">
+        <span>Overtime Officers</span>
+        <strong style="color:#ff9c51;">
+          ${overtimeCount}
+        </strong>
+      </div>
+
+      <div class="workflow-detail">
+        <span>Total Roster</span>
+        <strong>${shiftStaff.length}</strong>
+      </div>
+    `;
+
+    el.attendanceList.appendChild(summary);
 
 
     const attendanceMap =
@@ -1411,7 +1581,21 @@ function attendanceMarkedPresent(userId) {
 
       checkbox.dataset.userId =
         person.id;
+checkbox.dataset.isOvertime =
+  String(Boolean(person.is_overtime));
 
+checkbox.dataset.attendanceConfirmed =
+  String(Boolean(existing));
+
+checkbox.dataset.attendanceTouched =
+  "false";
+
+checkbox.addEventListener("change", () => {
+
+  checkbox.dataset.attendanceTouched =
+    "true";
+
+});
 
       checkbox.checked =
         existing
@@ -1473,6 +1657,60 @@ function attendanceMarkedPresent(userId) {
       `;
 
 
+      // ======================================================
+      // OVERTIME PERSONNEL IDENTIFICATION
+      // ======================================================
+
+      if (person.is_overtime) {
+
+        const overtimeBadge =
+          document.createElement("span");
+
+        overtimeBadge.textContent =
+          "OVERTIME";
+
+        overtimeBadge.style.cssText = `
+          display:inline-block;
+          margin-top:7px;
+          padding:4px 9px;
+          border-radius:999px;
+          font-size:10px;
+          font-weight:800;
+          letter-spacing:.05em;
+          color:#ffb36b;
+          background:rgba(255,120,0,.12);
+          border:1px solid rgba(255,120,0,.35);
+        `;
+
+        const overtimeDetails =
+          document.createElement("small");
+
+        overtimeDetails.style.cssText = `
+          display:block;
+          margin-top:5px;
+          color:#b7bec7;
+        `;
+
+        const permanentShift =
+          person.shift_name || "Not assigned";
+
+        const receivingShift =
+          currentShift.shift_name;
+
+        overtimeDetails.textContent =
+          `Permanent Shift: ${permanentShift} | ` +
+          `Receiving Shift: ${receivingShift}`;
+
+        body.appendChild(overtimeBadge);
+        body.appendChild(overtimeDetails);
+
+        row.style.borderLeft =
+          "3px solid #ff7800";
+
+      }
+
+
+      
       let addOnSite =
         null;
 
@@ -6628,7 +6866,8 @@ async function openDailyActivityReport() {
     // attendance. This allows configured Senior Officers to
     // receive the correct attendance permissions.
     // ========================================================
-
+// Load regular and approved overtime personnel.
+await loadUnifiedShiftRoster();
     await loadLeadershipConfig();
 
 
@@ -6939,6 +7178,17 @@ async function openDailyActivityReport() {
         const checkbox
         of checkboxes
       ) {
+        // Do not record an unconfirmed overtime officer
+// as absent simply because they have not arrived.
+
+if (
+  checkbox.dataset.isOvertime === "true" &&
+  checkbox.dataset.attendanceConfirmed === "false" &&
+  checkbox.dataset.attendanceTouched === "false" &&
+  !checkbox.checked
+) {
+  continue;
+}
 
 
         const {
