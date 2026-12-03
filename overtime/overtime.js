@@ -2118,7 +2118,23 @@
   item.status === "open" &&
   remaining > 0
 ) {
+const internalOfficerButton =
+    document.createElement("button");
 
+internalOfficerButton.type = "button";
+
+internalOfficerButton.className =
+    "button primary small";
+
+internalOfficerButton.textContent =
+    "Fill Internal Overtime";
+
+internalOfficerButton.addEventListener(
+    "click",
+    () => openInternalOvertimeModal(item)
+);
+
+manageTd.appendChild(internalOfficerButton);
   const offCampus =
     document.createElement("button");
 
@@ -3548,6 +3564,472 @@
         "Unable to load the Outside Officer Directory.",
         "error"
       );
+    }
+  }
+
+
+  async function openInternalOvertimeModal(opportunity) {
+
+    if (!isManager) {
+      return;
+    }
+
+    if (
+      opportunity.status !== "open" ||
+      Number(opportunity.filled_openings) >=
+      Number(opportunity.total_openings)
+    ) {
+      showMessage(
+        "This opportunity has no remaining openings.",
+        "error"
+      );
+      return;
+    }
+
+    if (document.getElementById("internalOvertimeModal")) {
+      return;
+    }
+
+    const previousFocus = document.activeElement;
+
+    const modal = document.createElement("div");
+
+    modal.id = "internalOvertimeModal";
+    modal.className = "modal-backdrop show";
+    modal.style.display = "flex";
+
+    modal.innerHTML = `
+      <section
+        class="modal-card modal-wide"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="internalOvertimeTitle"
+      >
+
+        <div class="eyebrow">
+          MANAGEMENT OVERTIME ASSIGNMENT
+        </div>
+
+        <h2 id="internalOvertimeTitle">
+          Fill Internal Overtime
+        </h2>
+
+        <p class="muted">
+          Select an active SecureTrack officer
+          from any permanent shift.
+        </p>
+
+        <div
+          id="internalOvertimeSummary"
+          class="offcampus-summary"
+        ></div>
+
+        <form id="internalOvertimeForm">
+
+          <label>
+            <span>Search Officer Directory</span>
+
+            <input
+              id="internalOfficerSearch"
+              type="search"
+              autocomplete="off"
+              placeholder="Search name or employee number..."
+            >
+          </label>
+
+          <label style="margin-top:14px;">
+            <span>Select Officer *</span>
+
+            <select
+              id="internalOfficerSelect"
+              required
+            >
+              <option value="">
+                Loading officers...
+              </option>
+            </select>
+          </label>
+
+          <div
+            id="internalOfficerCount"
+            class="muted"
+            style="margin:8px 0 16px;"
+          ></div>
+
+          <label>
+            <span>Assignment Notes</span>
+
+            <textarea
+              id="internalAssignmentNotes"
+              rows="3"
+              placeholder="Optional assignment instructions..."
+            ></textarea>
+          </label>
+
+          <div
+            class="offcampus-warning"
+            style="margin-top:16px;"
+          >
+            <strong>
+              This immediately fills one overtime opening.
+            </strong>
+
+            <p>
+              The officer will receive an approved
+              overtime assignment without having to
+              submit a request.
+            </p>
+
+            <p>
+              Approved overtime personnel will be
+              available for attendance and duty
+              assignment on the receiving shift
+              once roster integration is enabled.
+            </p>
+          </div>
+
+          <div
+            id="internalAssignmentMessage"
+            role="status"
+            aria-live="polite"
+            style="margin-top:12px;"
+          ></div>
+
+          <div class="modal-actions">
+
+            <button
+              id="cancelInternalAssignment"
+              type="button"
+              class="button secondary"
+            >
+              Cancel
+            </button>
+
+            <button
+              id="confirmInternalAssignment"
+              type="submit"
+              class="button approve"
+              disabled
+            >
+              Confirm Assignment
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+    `;
+
+    document.body.appendChild(modal);
+
+    const find = id => modal.querySelector("#" + id);
+
+    const form = find("internalOvertimeForm");
+    const search = find("internalOfficerSearch");
+    const select = find("internalOfficerSelect");
+    const count = find("internalOfficerCount");
+    const notes = find("internalAssignmentNotes");
+    const message = find("internalAssignmentMessage");
+    const confirmButton = find("confirmInternalAssignment");
+    const cancelButton = find("cancelInternalAssignment");
+
+    let directory = [];
+    let submitting = false;
+
+    const remaining = Math.max(
+      Number(opportunity.total_openings || 0) -
+      Number(opportunity.filled_openings || 0),
+      0
+    );
+
+    find("internalOvertimeSummary").textContent =
+      `${opportunity.opportunity_date || "—"} • ` +
+      `${opportunity.shift_name || "—"} • ` +
+      `${opportunity.location || "—"} • ` +
+      `${remaining} opening(s) remaining`;
+
+    function closeModal() {
+
+      if (submitting) {
+        return;
+      }
+
+      document.removeEventListener(
+        "keydown",
+        handleKeydown
+      );
+
+      modal.remove();
+
+      if (previousFocus) {
+        previousFocus.focus();
+      }
+    }
+
+    function handleKeydown(event) {
+
+      if (event.key === "Escape") {
+        closeModal();
+      }
+
+      if (event.key === "Tab") {
+
+        const controls = Array.from(
+          modal.querySelectorAll(
+            "input, select, textarea, button"
+          )
+        ).filter(control => !control.disabled);
+
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+
+        if (
+          event.shiftKey &&
+          document.activeElement === first
+        ) {
+          event.preventDefault();
+          last.focus();
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === last
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    document.addEventListener(
+      "keydown",
+      handleKeydown
+    );
+
+    cancelButton.addEventListener(
+      "click",
+      closeModal
+    );
+
+    modal.addEventListener("click", event => {
+
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    function renderDirectory() {
+
+      const query = search.value.trim().toLowerCase();
+
+      const previousSelection = select.value;
+
+      const matches = directory.filter(officer => {
+
+        const searchable = [
+          officer.display_name,
+          officer.employee_number,
+          officer.officer_role
+        ].filter(Boolean).join(" ").toLowerCase();
+
+        return searchable.includes(query);
+      });
+
+      select.replaceChildren();
+
+      const placeholder = new Option(
+        matches.length
+          ? "Select an officer"
+          : "No eligible officers found",
+        ""
+      );
+
+      select.add(placeholder);
+
+      matches.forEach(officer => {
+
+        const label = [
+          officer.display_name,
+          officer.employee_number
+            ? `#${officer.employee_number}`
+            : "",
+          officer.officer_role
+            ? officer.officer_role.replace(/_/g, " ")
+            : ""
+        ].filter(Boolean).join(" — ");
+
+        select.add(
+          new Option(label, officer.user_id)
+        );
+      });
+
+      if (
+        matches.some(
+          officer => officer.user_id === previousSelection
+        )
+      ) {
+        select.value = previousSelection;
+      }
+
+      count.textContent =
+        `${matches.length} eligible officer(s) found`;
+
+      confirmButton.disabled =
+        submitting || !select.value;
+    }
+
+    search.addEventListener(
+      "input",
+      renderDirectory
+    );
+
+    select.addEventListener("change", () => {
+
+      confirmButton.disabled =
+        submitting || !select.value;
+    });
+
+    form.addEventListener("submit", async event => {
+
+      event.preventDefault();
+
+      if (submitting || !select.value) {
+        return;
+      }
+
+      const officer = directory.find(
+        person => person.user_id === select.value
+      );
+
+      if (!officer) {
+        return;
+      }
+
+      submitting = true;
+
+      confirmButton.disabled = true;
+      cancelButton.disabled = true;
+      search.disabled = true;
+      select.disabled = true;
+      notes.disabled = true;
+
+      confirmButton.textContent = "Assigning...";
+
+      message.textContent = "";
+      message.style.color = "";
+
+      let assignmentSaved = false;
+
+      try {
+
+        const { data, error } = await db.rpc(
+          "assign_internal_overtime",
+          {
+            p_opportunity_id: opportunity.id,
+            p_user_id: officer.user_id,
+            p_notes: notes.value.trim() || null
+          }
+        );
+
+        if (error) {
+          throw error;
+        }
+
+        if (!data || data.ok !== true) {
+          throw new Error(
+            "The server did not confirm the assignment."
+          );
+        }
+
+        assignmentSaved = true;
+
+        submitting = false;
+
+        closeModal();
+
+        showMessage(
+          `${officer.display_name} was successfully ` +
+          `assigned to ${opportunity.shift_name} overtime.`,
+          "success"
+        );
+
+        await refreshAll();
+
+      } catch (error) {
+
+        if (assignmentSaved) {
+
+          showMessage(
+            "Assignment saved. Refresh the page to " +
+            "retrieve the updated overtime roster.",
+            "success"
+          );
+
+          return;
+        }
+
+        message.textContent =
+          error.message ||
+          "Unable to assign this officer.";
+
+        message.style.color = "#ffc5c7";
+
+      } finally {
+
+        submitting = false;
+
+        cancelButton.disabled = false;
+        search.disabled = false;
+        select.disabled = false;
+        notes.disabled = false;
+
+        confirmButton.disabled = !select.value;
+
+        confirmButton.textContent =
+          "Confirm Assignment";
+      }
+    });
+
+    search.focus();
+
+    try {
+
+      const { data, error } = await db.rpc(
+        "get_overtime_assignable_officers",
+        {
+          p_opportunity_id: opportunity.id,
+          p_search: null
+        }
+      );
+
+      if (!modal.isConnected) {
+        return;
+      }
+
+      if (error) {
+        throw error;
+      }
+
+      directory = data || [];
+
+      renderDirectory();
+
+    } catch (error) {
+
+      if (!modal.isConnected) {
+        return;
+      }
+
+      select.replaceChildren(
+        new Option("Unable to load officers", "")
+      );
+
+      message.textContent =
+        error.message ||
+        "Unable to retrieve the officer directory.";
+
+      message.style.color = "#ffc5c7";
+
+      confirmButton.disabled = true;
     }
   }
 
