@@ -302,3 +302,65 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');me
   });
 
 })();
+
+/* ==========================================
+   SECURETRACK OP
+   WORKFLOW CARD HOVER INTERACTION
+========================================== */
+
+(() => {
+
+  const desktopHover = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  );
+
+  document.querySelectorAll(".flip").forEach(card => {
+
+    const front = card.querySelector(".front");
+    const back = card.querySelector(".back");
+
+    if (!front || !back) return;
+
+    function setFlipped(flipped) {
+
+      card.setAttribute(
+        "aria-pressed", String(flipped)
+      );
+
+      front.setAttribute(
+        "aria-hidden", String(flipped)
+      );
+
+      back.setAttribute(
+        "aria-hidden", String(!flipped)
+      );
+
+    }
+
+    card.addEventListener("mouseenter", () => {
+
+      if (desktopHover.matches) {
+        setFlipped(true);
+      }
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+      if (desktopHover.matches) {
+        setFlipped(false);
+      }
+
+    });
+
+    card.addEventListener("click", event => {
+
+      if (desktopHover.matches && event.detail > 0) {
+        setFlipped(card.matches(":hover"));
+      }
+
+    });
+
+  });
+
+})();
