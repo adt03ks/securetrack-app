@@ -253,3 +253,52 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');me
   }
 
 })();
+
+/* ==========================================
+   SECURETRACK OP
+   PREMIUM SCROLL EXPERIENCE
+========================================== */
+
+(() => {
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  if (
+    reducedMotion.matches ||
+    !("IntersectionObserver" in window)
+  ) return;
+
+  const elements = document.querySelectorAll(
+    ".visual-image, .visual-copy, .flip"
+  );
+
+  const observer = new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("reveal");
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.15
+    }
+  );
+
+  elements.forEach(element => {
+
+    observer.observe(element);
+
+  });
+
+})();
