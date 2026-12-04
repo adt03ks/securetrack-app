@@ -1072,6 +1072,178 @@ function drawParticles(now, delta) {
 
 })();
 
+/* ==============================================
+   SECURETRACK OP
+   INTERACTIVE VISION PRINCIPLES
+============================================== */
+
+(() => {
+
+  "use strict";
+
+  const section = document.querySelector(".st-vision");
+
+  if (!section) return;
+
+  const tabs = section.querySelectorAll(
+    ".st-principle-tab"
+  );
+
+  const content = section.querySelector(
+    ".st-principle-content"
+  );
+
+  const label = section.querySelector(
+    "#st-principle-label"
+  );
+
+  const title = section.querySelector(
+    "#st-principle-title"
+  );
+
+  const description = section.querySelector(
+    "#st-principle-description"
+  );
+
+  if (!tabs.length || !content ||
+      !label || !title || !description) return;
+
+  const principles = {
+
+    innovation: {
+
+      label: "PURPOSEFUL INNOVATION",
+
+      title: "Technology with a reason to exist.",
+
+      description:
+        "Innovation should never exist simply for the " +
+        "sake of being new. It should solve real " +
+        "challenges, eliminate unnecessary complexity " +
+        "and create meaningful opportunities for " +
+        "organizations to move forward."
+
+    },
+
+    integrity: {
+
+      label: "INTEGRITY & ACCOUNTABILITY",
+
+      title: "Confidence begins with trust.",
+
+      description:
+        "We believe accountability should be built " +
+        "into the way organizations operate. By " +
+        "creating greater clarity, responsibility " +
+        "and transparency, technology can help " +
+        "strengthen the foundation upon which " +
+        "lasting organizational success is built."
+
+    },
+
+    people: {
+
+      label: "PEOPLE & MEANINGFUL CONNECTION",
+
+      title: "Technology should elevate people.",
+
+      description:
+        "Every process, every connection and every " +
+        "innovation should ultimately empower the " +
+        "people responsible for organizational success. " +
+        "We believe technology should bridge gaps " +
+        "between frontline personnel, departments " +
+        "and leadership rather than create new barriers."
+
+    },
+
+    excellence: {
+
+      label: "OPERATIONAL EXCELLENCE",
+
+      title: "Raise the standard of what is possible.",
+
+      description:
+        "Excellence is not a destination. It is a " +
+        "continuous commitment to improving the way " +
+        "people work, communicate and lead. SecureTrack " +
+        "OP is designed around the belief that better " +
+        "information and more connected processes " +
+        "can support better outcomes."
+
+    },
+
+    progress: {
+
+      label: "FORWARD-THINKING LEADERSHIP",
+
+      title: "Anticipate tomorrow. Lead today.",
+
+      description:
+        "We envision organizations that are equipped " +
+        "to recognize opportunities, identify emerging " +
+        "challenges and make informed decisions before " +
+        "uncertainty becomes a limitation. The future " +
+        "of leadership should be defined by preparedness, " +
+        "not reaction."
+
+    }
+
+  };
+
+  function activatePrinciple(key) {
+
+    const principle = principles[key];
+
+    if (!principle) return;
+
+    tabs.forEach(tab => {
+
+      const active = tab.dataset.principle === key;
+
+      tab.classList.toggle("is-active", active);
+
+      tab.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+    });
+
+    content.classList.remove(
+      "st-content-reveal"
+    );
+
+    label.textContent = principle.label;
+
+    title.textContent = principle.title;
+
+    description.textContent = principle.description;
+
+    // Restart the subtle content transition.
+
+    void content.offsetWidth;
+
+    content.classList.add(
+      "st-content-reveal"
+    );
+
+  }
+
+  tabs.forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+      activatePrinciple(
+        tab.dataset.principle
+      );
+
+    });
+
+  });
+
+})();
+
 /* Homepage challenge explorer and calculator */
 if (document.getElementById("st-employees")) {
 (()=>{const challenges={time:['Searching through emails, spreadsheets and paper records for answers.','Bring essential operational information into one accessible environment.'],account:['Unclear ownership of tasks, equipment and responsibilities.','Create documented workflows that make responsibilities and equipment custody easier to review.'],cost:['Repeated administrative work and preventable operational inefficiencies.','Simplify routine processes and identify opportunities to recover productive time.'],teams:['Departments working from different records and disconnected updates.','Connect frontline personnel and leadership through shared operational workflows.'],lead:['Having to be physically present or constantly follow up to know what is happening.','Access essential information from your phone, tablet or computer.']};document.querySelectorAll('[data-challenge]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-challenge]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const [problem,answer]=challenges[b.dataset.challenge];document.getElementById('st-problem').textContent=problem;document.getElementById('st-answer').textContent=answer;}));const get=id=>document.getElementById('st-'+id);const n=id=>{const e=get(id);return Math.min(Number(e.max),Math.max(Number(e.min),Number(e.value)||0));};const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});const count=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});function update(){const minutes=n('minutes'),recovery=n('recovery'),hours=n('employees')*minutes/60*n('days'),lost=hours*n('rate');get('min-label').textContent=minutes+' minutes';get('recovery-label').textContent=recovery+'%';get('lost').textContent=money.format(lost);get('saved').textContent=money.format(lost*recovery/100);get('hours').textContent=count.format(hours*recovery/100)+' hours potentially recovered annually';}['employees','rate','days','minutes','recovery'].forEach(id=>get(id).addEventListener('input',update));update();})();
