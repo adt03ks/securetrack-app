@@ -2500,3 +2500,350 @@ body {
   }
 
 }
+
+/* ==================================================
+   SECURETRACK OP
+   UNIVERSAL CINEMATIC DESIGN SYSTEM
+   ================================================== */
+
+:root {
+  --st-universal-black: #070809;
+  --st-universal-gold: #e0bd78;
+  --st-universal-white: #f5f5f5;
+  --st-universal-muted: #bfc1c7;
+}
+
+
+/* ==================================================
+   FULL-WIDTH WEBSITE FOUNDATION
+   ================================================== */
+
+html {
+  background: #070809;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  color: var(--st-universal-white);
+}
+
+
+/* ==================================================
+   CONTINUOUS BLACK SMOKE BACKGROUND
+   ================================================== */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+
+  background-color: #070809;
+
+  background-image:
+
+    linear-gradient(
+      115deg,
+      rgba(0, 0, 0, 0.86),
+      rgba(0, 0, 0, 0.66),
+      rgba(0, 0, 0, 0.83)
+    ),
+
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'%3E%3Cfilter id='smoke'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.002 .004' numOctaves='4' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23smoke)' opacity='.55'/%3E%3C/svg%3E"),
+
+    radial-gradient(
+      ellipse at 75% 35%,
+      #242628 0%,
+      #101113 38%,
+      #070809 75%
+    );
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* ==================================================
+   REMOVE CONSTRAINED PAGE BACKGROUNDS
+   ================================================== */
+
+main,
+main#main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+/* ==================================================
+   UNIFY ALL MAIN CONTENT SECTIONS
+   ================================================== */
+
+main > section:not(.hero) {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* Maintain intentional content alignment */
+
+main > .section,
+main > .visual-feature {
+  max-width: 1800px;
+  margin-inline: auto;
+
+  padding-top: clamp(75px, 7vw, 130px);
+  padding-bottom: clamp(75px, 7vw, 130px);
+
+  padding-left: 7%;
+  padding-right: 7%;
+}
+
+
+/* ==================================================
+   REMOVE LEGACY SECTION BACKGROUNDS
+   ================================================== */
+
+.st-difference,
+.st-growth,
+.st-mobile,
+.st-intelligence,
+.leadership-feature,
+.visual-feature,
+#technology,
+#platform,
+#industries,
+#leadership,
+#advantage,
+#value-calculator,
+.closing {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+/* ==================================================
+   MOBILE EXPERIENCE — REMOVE SEPARATE SCENE
+   ================================================== */
+
+.st-mobile {
+  isolation: auto;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+
+/* Remove previously added grid and tabletop */
+
+.st-mobile::before,
+.st-mobile::after {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* Remove separate phone display container */
+
+.st-mobile-showcase {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+
+/* Remove previous artificial floor lighting */
+
+.st-mobile-showcase::before,
+.st-mobile-showcase::after {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* Transparent smartphone product display */
+
+.st-mobile .st-mobile-device {
+  display: block;
+  width: min(100%, 480px);
+  height: auto;
+  object-fit: contain;
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+
+  filter:
+    drop-shadow(0 25px 45px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 0 25px rgba(224, 189, 120, 0.08));
+}
+
+
+/* ==================================================
+   REFINED DARK GLASS INTERACTIVE PANELS
+   ================================================== */
+
+.st-panel,
+.st-grid article,
+.st-compare > div,
+.benefits article {
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.012)
+  ) !important;
+
+  border: 1px solid rgba(224, 189, 120, 0.15);
+  border-radius: 12px;
+
+  box-shadow: none;
+}
+
+
+/* Premium card hover experience */
+
+.st-grid article:hover,
+.benefits article:hover {
+  border-color: rgba(224, 189, 120, 0.65);
+  background-color: rgba(224, 189, 120, 0.025);
+}
+
+
+/* ==================================================
+   TYPOGRAPHY CONSISTENCY
+   ================================================== */
+
+main h2 {
+  color: #f5f5f5;
+}
+
+main h2 em {
+  color: #e0bd78;
+  font-style: normal;
+}
+
+main .eyebrow {
+  color: #e0bd78;
+}
+
+main .lead {
+  color: #bfc1c7;
+}
+
+
+/* ==================================================
+   NAVIGATION
+   ================================================== */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: rgba(7, 8, 9, 0.94);
+
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid rgba(224, 189, 120, 0.12);
+}
+
+
+/* ==================================================
+   CINEMATIC HERO
+   ================================================== */
+
+main > .hero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+
+/* ==================================================
+   CLOSING EXPERIENCE
+   ================================================== */
+
+.closing {
+  width: 100%;
+  max-width: none;
+  padding: clamp(90px, 9vw, 160px) 7%;
+  text-align: center;
+  background: transparent !important;
+}
+
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+
+footer {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+
+  background: transparent !important;
+  border-top: 1px solid rgba(224, 189, 120, 0.12);
+}
+
+
+/* ==================================================
+   RESPONSIVE EXPERIENCE
+   ================================================== */
+
+@media (max-width: 1000px) {
+
+  main > .section,
+  main > .visual-feature {
+    padding: 75px 6%;
+  }
+
+  .st-mobile .st-mobile-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+}
+
+@media (max-width: 760px) {
+
+  main > .section,
+  main > .visual-feature {
+    padding: 60px 6%;
+  }
+
+  .st-mobile .st-mobile-device {
+    width: min(100%, 390px);
+  }
+
+  body::before {
+    background-position: center;
+  }
+
+}
+
