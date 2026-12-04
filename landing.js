@@ -364,3 +364,568 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');me
   });
 
 })();
+
+// =========================================================
+// SECURETRACK OP — GOLDEN PRESENCE ENGINE
+// =========================================================
+
+(function () {
+
+  "use strict";
+
+  if (document.getElementById("securetrack-presence")) {
+    return;
+  }
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  const canvas = document.createElement("canvas");
+
+  canvas.id = "securetrack-presence";
+
+  canvas.setAttribute("aria-hidden", "true");
+
+  document.body.appendChild(canvas);
+
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) {
+    canvas.remove();
+    return;
+  }
+
+  // ================================================
+  // ANIMATION SETTINGS
+  // ================================================
+
+  const settings = {
+
+    passDuration: 2400,
+
+    scrollIdleDelay: 220,
+
+    orbRadius: 6,
+
+    haloRadius: 85,
+
+    trailDensity: 4,
+
+    trailLife: 850,
+
+    maxParticles: 220,
+
+    maxPixelRatio: 2
+
+  };
+
+  let width = 0;
+  let height = 0;
+
+  let running = false;
+
+  let frameId = 0;
+
+  let passStart = 0;
+
+  let lastScrollTime = -Infinity;
+
+  let lastScrollY = window.scrollY;
+
+  let direction = 1;
+
+  let particles = [];
+
+  let startY = 0;
+  let endY = 0;
+  let curveHeight = 0;
+
+  let previousFrameTime = 0;
+
+
+  // ================================================
+  // RESPONSIVE CANVAS
+  // ================================================
+
+  function resizeCanvas() {
+
+    width = window.innerWidth;
+
+    height = window.innerHeight;
+
+    const pixelRatio = Math.min(
+      window.devicePixelRatio || 1,
+      settings.maxPixelRatio
+    );
+
+    canvas.width = Math.round(
+      width * pixelRatio
+    );
+
+    canvas.height = Math.round(
+      height * pixelRatio
+    );
+
+    ctx.setTransform(
+      pixelRatio,
+      0,
+      0,
+      pixelRatio,
+      0,
+      0
+    );
+
+  }
+
+  resizeCanvas();
+
+  window.addEventListener(
+    "resize",
+    resizeCanvas,
+    { passive: true }
+  );
+
+
+  // ================================================
+  // GENERATE A NEW FLIGHT PATH
+  // ================================================
+
+  function createFlightPath(now) {
+
+    passStart = now;
+
+    startY =
+      height * (0.22 + Math.random() * 0.24);
+
+    endY =
+      height * (0.48 + Math.random() * 0.26);
+
+    curveHeight = Math.min(
+      height * 0.15,
+      130
+    );
+
+    if (Math.random() > 0.5) {
+      curveHeight *= -1;
+    }
+
+  }
+
+
+  // ================================================
+  // GOLD PARTICLE TRAIL
+  // ================================================
+
+  function emitParticles(x, y, now) {
+
+    const density =
+      width < 768
+        ? 2
+        : settings.trailDensity;
+
+    for (let i = 0; i < density; i++) {
+
+      particles.push({
+
+        x: x + (Math.random() - 0.5) * 12,
+
+        y: y + (Math.random() - 0.5) * 12,
+
+        vx: (Math.random() - 0.5) * 28,
+
+        vy: (Math.random() - 0.5) * 28,
+
+        radius: 0.5 + Math.random() * 1.8,
+
+        born: now,
+
+        life:
+          settings.trailLife *
+          (0.6 + Math.random() * 0.4)
+
+      });
+
+    }
+
+    if (
+      particles.length > settings.maxParticles
+    ) {
+
+      particles.splice(
+        0,
+        particles.length - settings.maxParticles
+      );
+
+    }
+
+  }
+
+
+  function drawParticles(now, delta) {
+
+    particles = particles.filter(
+      particle =>
+        now - particle.born < particle.life
+    );
+
+    for (const particle of particles) {
+
+      const age =
+        (now - particle.born) / particle.life;
+
+      const opacity =
+        Math.pow(1 - age, 2) * 0.85;
+
+      particle.x += particle.vx * delta;
+
+      particle.y += particle.vy * delta;
+
+      ctx.beginPath();
+
+      ctx.fillStyle =
+        `rgba(255, 202, 91, ${opacity})`;
+
+      ctx.arc(
+        particle.x,
+        particle.y,
+        particle.radius,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fill();
+
+    }
+
+  }
+
+
+  // ================================================
+  // DRAW THE LUMINOUS GOLDEN ORB
+  // ================================================
+
+  function drawOrb(x, y, opacity, now) {
+
+    const pulse =
+      1 + Math.sin(now * 0.006) * 0.08;
+
+    const radius =
+      settings.haloRadius *
+      pulse *
+      (width < 768 ? 0.7 : 1);
+
+    ctx.save();
+
+    ctx.globalAlpha = opacity;
+
+    const halo = ctx.createRadialGradient(
+      x, y, 0,
+      x, y, radius
+    );
+
+    halo.addColorStop(
+      0,
+      "rgba(255,255,245,1)"
+    );
+
+    halo.addColorStop(
+      0.06,
+      "rgba(255,246,199,1)"
+    );
+
+    halo.addColorStop(
+      0.13,
+      "rgba(255,211,105,0.95)"
+    );
+
+    halo.addColorStop(
+      0.25,
+      "rgba(255,183,40,0.45)"
+    );
+
+    halo.addColorStop(
+      0.55,
+      "rgba(220,150,25,0.12)"
+    );
+
+    halo.addColorStop(
+      1,
+      "rgba(220,150,25,0)"
+    );
+
+    ctx.fillStyle = halo;
+
+    ctx.fillRect(
+      x - radius,
+      y - radius,
+      radius * 2,
+      radius * 2
+    );
+
+    // Brilliant center.
+
+    ctx.beginPath();
+
+    ctx.fillStyle = "#fff9df";
+
+    ctx.shadowColor = "#ffc94d";
+
+    ctx.shadowBlur = 22;
+
+    ctx.arc(
+      x,
+      y,
+      settings.orbRadius * pulse,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+
+    ctx.restore();
+
+  }
+
+
+  // ================================================
+  // STOP THE ANIMATION
+  // ================================================
+
+  function stopPresence() {
+
+    running = false;
+
+    cancelAnimationFrame(frameId);
+
+    canvas.classList.remove("is-active");
+
+    particles = [];
+
+    ctx.clearRect(
+      0, 0, width, height
+    );
+
+  }
+
+
+  // ================================================
+  // MAIN ANIMATION ENGINE
+  // ================================================
+
+  function animate(now) {
+
+    if (
+      reducedMotion.matches ||
+      document.hidden
+    ) {
+
+      stopPresence();
+
+      return;
+
+    }
+
+    const delta = Math.min(
+      (now - previousFrameTime) / 1000,
+      0.05
+    );
+
+    previousFrameTime = now;
+
+    ctx.clearRect(
+      0, 0, width, height
+    );
+
+    ctx.globalCompositeOperation =
+      "lighter";
+
+    const progress = Math.min(
+      (now - passStart) /
+      settings.passDuration,
+      1
+    );
+
+    const margin =
+      settings.haloRadius + 20;
+
+    const travel =
+      width + margin * 2;
+
+    const x =
+      direction === 1
+
+        ? -margin + travel * progress
+
+        : width + margin - travel * progress;
+
+    const y =
+
+      startY +
+
+      (endY - startY) * progress +
+
+      Math.sin(progress * Math.PI * 2) *
+      curveHeight;
+
+    const opacity = Math.min(
+
+      1,
+
+      progress * 12,
+
+      (1 - progress) * 12
+
+    );
+
+    if (progress < 1) {
+
+      emitParticles(x, y, now);
+
+      drawParticles(now, delta);
+
+      drawOrb(
+        x,
+        y,
+        opacity,
+        now
+      );
+
+    } else {
+
+      drawParticles(now, delta);
+
+      const stillScrolling =
+
+        now - lastScrollTime <
+        settings.scrollIdleDelay;
+
+      if (stillScrolling) {
+
+        direction *= -1;
+
+        createFlightPath(now);
+
+      } else if (particles.length === 0) {
+
+        stopPresence();
+
+        return;
+
+      }
+
+    }
+
+    ctx.globalCompositeOperation =
+      "source-over";
+
+    frameId =
+      requestAnimationFrame(animate);
+
+  }
+
+
+  // ================================================
+  // START ONLY WHEN THE VISITOR SCROLLS
+  // ================================================
+
+  function handleScroll() {
+
+    const currentY = window.scrollY;
+
+    const scrollDistance = Math.abs(
+      currentY - lastScrollY
+    );
+
+    if (scrollDistance < 1) {
+      return;
+    }
+
+    lastScrollY = currentY;
+
+    if (
+      reducedMotion.matches ||
+      document.hidden
+    ) {
+      return;
+    }
+
+    const now = performance.now();
+
+    lastScrollTime = now;
+
+    // Do not restart an active flight.
+
+    if (running) {
+      return;
+    }
+
+    running = true;
+
+    direction *= -1;
+
+    particles = [];
+
+    previousFrameTime = now;
+
+    createFlightPath(now);
+
+    canvas.classList.add("is-active");
+
+    frameId =
+      requestAnimationFrame(animate);
+
+  }
+
+  window.addEventListener(
+
+    "scroll",
+
+    handleScroll,
+
+    { passive: true }
+
+  );
+
+
+  // ================================================
+  // ACCESSIBILITY AND PERFORMANCE
+  // ================================================
+
+  document.addEventListener(
+
+    "visibilitychange",
+
+    function () {
+
+      if (document.hidden) {
+
+        stopPresence();
+
+      } else {
+
+        lastScrollY = window.scrollY;
+
+      }
+
+    }
+
+  );
+
+  reducedMotion.addEventListener(
+
+    "change",
+
+    function (event) {
+
+      if (event.matches) {
+
+        stopPresence();
+
+      }
+
+    }
+
+  );
+
+})();
