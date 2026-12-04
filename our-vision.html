@@ -1162,6 +1162,259 @@ footer {
         opacity: 1;
     }
 }
+
+ /* =========================================
+   OMNIPRESENCE FOUNDER MESSAGE
+   ========================================= */
+
+.op-founder-message {
+    --founder-gold: #e3bf78;
+    --founder-font: 'Inter', Arial, sans-serif;
+
+    width: 100%;
+    padding: 80px 24px;
+    background: transparent;
+    box-sizing: border-box;
+    font-family: var(--founder-font);
+    font-style: normal;
+}
+
+.op-founder-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* TOP ROW ALIGNMENT */
+
+.op-founder-top {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+    gap: 60px;
+    width: 100%;
+    margin-bottom: 45px;
+}
+
+/* LEFT HEADLINE */
+
+.op-founder-headline {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 18px;
+    text-align: left;
+}
+
+.op-founder-headline h2 {
+    margin: 0;
+    padding: 0;
+    font-family: var(--founder-font) !important;
+    font-style: normal !important;
+    font-size: clamp(24px, 2.7vw, 36px);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+    text-transform: none;
+    color: var(--founder-gold);
+}
+
+.op-founder-headline h2:nth-child(2) {
+    color: #ffffff;
+}
+
+/* RIGHT PORTRAIT */
+
+.op-founder-portrait {
+    width: 100%;
+    max-width: 440px;
+    justify-self: end;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border: 1px solid rgba(227, 191, 120, 0.35);
+}
+
+.op-founder-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* CENTERED QUOTE */
+
+.op-founder-quote {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.op-founder-quote p {
+    margin: 0;
+    font-family: var(--founder-font) !important;
+    font-size: clamp(19px, 2.2vw, 28px);
+    font-weight: 400;
+    font-style: italic !important;
+    line-height: 1.7;
+    color: #ead6b3;
+    text-align: center;
+}
+
+/* ELEGANT GOLD DIVIDER */
+
+.op-founder-divider {
+    position: relative;
+    width: 70%;
+    max-width: 650px;
+    height: 1px;
+    margin: 32px auto;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(227, 191, 120, 0.5) 20%,
+        #e3bf78 50%,
+        rgba(227, 191, 120, 0.5) 80%,
+        transparent 100%
+    );
+}
+
+.op-founder-divider span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    background: #e3bf78;
+    transform: translate(-50%, -50%) rotate(45deg);
+    box-shadow: 0 0 12px rgba(227, 191, 120, 0.5);
+}
+
+/* SUPPORTING STATEMENT */
+
+.op-founder-statement {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.op-founder-statement p {
+    margin: 0;
+    font-family: var(--founder-font) !important;
+    font-style: normal !important;
+    font-size: clamp(16px, 1.8vw, 22px);
+    font-weight: 400;
+    line-height: 1.65;
+    color: #cccccc;
+}
+
+/* RIGHT-ALIGNED SIGNATURE BLOCK */
+
+.op-founder-signoff {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    width: 100%;
+    margin-top: 40px;
+    gap: 8px;
+}
+
+/* ONLY THE FOUNDER NAME IS CURSIVE */
+
+.op-founder-signature {
+    font-family: 'Great Vibes',
+                 'Brush Script MT',
+                 cursive !important;
+    font-size: clamp(40px, 4.5vw, 64px);
+    font-weight: 400 !important;
+    font-style: normal;
+    line-height: 1.3;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--founder-gold);
+    margin-bottom: 4px;
+}
+
+/* PROFESSIONAL CREDENTIALS */
+
+.op-founder-position,
+.op-founder-company,
+.op-founder-product {
+    font-family: var(--founder-font) !important;
+    font-style: normal !important;
+    font-weight: 400;
+    font-size: clamp(15px, 1.6vw, 20px);
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-transform: none;
+    color: #ffffff;
+}
+
+.op-founder-product {
+    color: var(--founder-gold);
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .op-founder-message {
+        padding: 60px 24px;
+    }
+
+    .op-founder-top {
+        gap: 30px;
+        grid-template-columns: 1.2fr 1fr;
+    }
+
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .op-founder-message {
+        padding: 50px 20px;
+    }
+
+    .op-founder-top {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 35px;
+    }
+
+    .op-founder-headline {
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .op-founder-portrait {
+        justify-self: center;
+        max-width: 300px;
+    }
+
+    .op-founder-divider {
+        width: 85%;
+        margin: 26px auto;
+    }
+
+    .op-founder-signoff {
+        margin-top: 30px;
+        align-items: flex-end;
+        text-align: right;
+    }
+
+    .op-founder-signature {
+        font-size: 44px;
+    }
+
+}   
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2206,87 +2459,81 @@ footer {
 <!-- FOUNDER'S MESSAGE -->
 
 
-<!-- SECURETRACK OP — FOUNDER'S MESSAGE -->
+<!-- FOUNDER MESSAGE SECTION -->
+<section class="op-founder-message">
 
+    <div class="op-founder-container">
 
-<section class="founder-section" id="founder">
+        <!-- TOP ROW -->
+        <div class="op-founder-top">
 
-  <div class="founder-container">
+            <!-- LEFT: BRAND STATEMENT -->
+            <div class="op-founder-headline">
+                <h2>Your expertise.</h2>
+                <h2>Our technology.</h2>
+                <h2>Extraordinary possibilities.</h2>
+            </div>
 
-    <!-- HEADLINE AND FOUNDER IMAGE -->
+            <!-- RIGHT: FOUNDER PORTRAIT -->
+            <div class="op-founder-portrait">
+                <img
+                    src="assets/marketing/images/angela-founder.webp"
+                    alt="Angela Speights, Founder and CEO of OmniPresence Branding, LLC"
+                    loading="lazy"
+                >
+            </div>
 
-    <div class="founder-intro-grid">
+        </div>
 
-      <div class="founder-headline">
+        <!-- CENTERED FOUNDER QUOTE -->
+        <div class="op-founder-quote">
+            <p>
+                “You should never have to spend your time
+                wondering what is happening in the business
+                you work so hard to build.”
+            </p>
+        </div>
 
-        <h2>
-          <span class="founder-gold">
-            Your expertise.
-          </span>
+        <!-- CHAMPAGNE GOLD DIVIDER -->
+        <div class="op-founder-divider" aria-hidden="true">
+            <span></span>
+        </div>
 
-          <span class="founder-white">
-            Our technology.
-          </span>
+        <!-- CENTERED SUPPORTING STATEMENT -->
+        <div class="op-founder-statement">
+            <p>
+                Your focus should be on growing your
+                organization. Our technology is designed
+                to give you the clarity, confidence and
+                operational visibility to do just that.
+            </p>
+        </div>
 
-          <span class="founder-gold">
-            Extraordinary possibilities.
-          </span>
-        </h2>
+        <!-- RIGHT-ALIGNED SIGNATURE -->
+        <div class="op-founder-signoff">
 
-      </div>
+            <div class="op-founder-signature">
+                Angela Speights
+            </div>
 
-      <div class="founder-portrait">
+            <div class="op-founder-position">
+                Founder &amp; CEO
+            </div>
 
-        <img
-          src="assets/marketing/angela-founder.webp"
-          alt="Angela Speights, Founder of OmniPresence Branding, LLC"
-          loading="lazy"
-        >
+            <div class="op-founder-company">
+                OmniPresence Branding, LLC
+            </div>
 
-      </div>
+            <div class="op-founder-product">
+                Creator of SecureTrack OP
+            </div>
 
-    </div>
-
-
-    <!-- FOUNDER QUOTE -->
-
-    <blockquote class="founder-statement">
-
-      “You should never have to spend your time
-      wondering what is happening in the business
-      you work so hard to build.”
-
-    </blockquote>
-
-
-    <!-- SUPPORTING STATEMENT -->
-
-    <p class="founder-supporting-text">
-
-      Your focus should be on growing your organization.
-      Our technology is designed to give you the clarity,
-      confidence and operational visibility to do just that.
-
-    </p>
-
-
-    <!-- FOUNDER SIGNATURE -->
-
-    <div class="founder-signature">
-
-      <h3>Angela Speights</h3>
-
-      <p>Founder &amp; CEO</p>
-
-      <p>OmniPresence Branding, LLC</p>
-
-      <span>Creator of SecureTrack OP</span>
+        </div>
 
     </div>
-
-  </div>
 
 </section>
+<!-- END FOUNDER MESSAGE SECTION -->
 
 
 
