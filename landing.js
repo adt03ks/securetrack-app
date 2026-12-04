@@ -1583,3 +1583,166 @@ if (document.getElementById("st-employees")) {
   );
 
 })();
+
+/* ===========================================
+   SECURETRACK OP
+   INTERACTIVE PERSPECTIVE ENGINE
+=========================================== */
+
+(() => {
+
+  "use strict";
+
+  const section = document.querySelector(
+    ".st-perspective"
+  );
+
+  if (!section) return;
+
+  const stage = section.querySelector(
+    ".st-perspective-stage"
+  );
+
+  const slider = section.querySelector(
+    ".st-perspective-slider"
+  );
+
+  const buttons = section.querySelectorAll(
+    "[data-perspective]"
+  );
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  if (!stage || !slider) return;
+
+  let animationFrame = 0;
+
+  function updatePerspective(value) {
+
+    const position = Math.max(
+      0,
+      Math.min(100, Number(value))
+    );
+
+    slider.value = String(position);
+
+    stage.style.setProperty(
+      "--position",
+      position + "%"
+    );
+
+    let description;
+
+    if (position === 0) {
+
+      description =
+        "Connected organization fully visible";
+
+    } else if (position === 100) {
+
+      description =
+        "Fragmented organization fully visible";
+
+    } else {
+
+      description =
+        Math.round(100 - position) +
+        "% connected organization visible";
+
+    }
+
+    slider.setAttribute(
+      "aria-valuetext",
+      description
+    );
+
+  }
+
+  function animatePerspective(target) {
+
+    cancelAnimationFrame(animationFrame);
+
+    if (reducedMotion.matches) {
+
+      updatePerspective(target);
+
+      return;
+
+    }
+
+    const start = Number(slider.value);
+
+    const duration = 850;
+
+    const startTime = performance.now();
+
+    function animate(now) {
+
+      const progress = Math.min(
+        (now - startTime) / duration,
+        1
+      );
+
+      // Smooth cinematic easing.
+
+      const eased =
+        1 - Math.pow(1 - progress, 3);
+
+      const position =
+        start + (target - start) * eased;
+
+      updatePerspective(position);
+
+      if (progress < 1) {
+
+        animationFrame =
+          requestAnimationFrame(animate);
+
+      }
+
+    }
+
+    animationFrame =
+      requestAnimationFrame(animate);
+
+  }
+
+  slider.addEventListener("input", () => {
+
+    cancelAnimationFrame(animationFrame);
+
+    stage.classList.add("is-sliding");
+
+    updatePerspective(slider.value);
+
+  });
+
+  slider.addEventListener("change", () => {
+
+    stage.classList.remove("is-sliding");
+
+  });
+
+  slider.addEventListener("blur", () => {
+
+    stage.classList.remove("is-sliding");
+
+  });
+
+  buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      animatePerspective(
+        Number(button.dataset.perspective)
+      );
+
+    });
+
+  });
+
+  updatePerspective(50);
+
+})();
