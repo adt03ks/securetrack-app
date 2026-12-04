@@ -404,11 +404,14 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');me
 
     passDuration: 2400,
 
+    // Limit flight starts to 55% of the original continuous-scroll rate.
+    passInterval: 2400 / 0.55,
+
     scrollIdleDelay: 220,
 
-    orbRadius: 6,
+    orbRadius: 9,
 
-    haloRadius: 85,
+    haloRadius: 127.5,
 
     trailDensity: 4,
 
@@ -428,6 +431,8 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');me
   let frameId = 0;
 
   let passStart = 0;
+
+  let lastPassStart = -Infinity;
 
   let lastScrollTime = -Infinity;
 
@@ -494,6 +499,7 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');me
   function createFlightPath(now) {
 
     passStart = now;
+    lastPassStart = now;
 
     startY =
       height * (0.22 + Math.random() * 0.24);
@@ -807,7 +813,7 @@ function drawParticles(now, delta) {
 
     ctx.shadowColor = "#ffc94d";
 
-    ctx.shadowBlur = 22;
+    ctx.shadowBlur = 33;
 
     ctx.arc(
       x,
@@ -936,13 +942,13 @@ function drawParticles(now, delta) {
         now - lastScrollTime <
         settings.scrollIdleDelay;
 
-      if (stillScrolling) {
+      if (stillScrolling && now - lastPassStart >= settings.passInterval) {
 
         direction *= -1;
 
         createFlightPath(now);
 
-      } else if (particles.length === 0) {
+      } else if (!stillScrolling && particles.length === 0) {
 
         stopPresence();
 
@@ -992,7 +998,7 @@ function drawParticles(now, delta) {
 
     // Do not restart an active flight.
 
-    if (running) {
+    if (running || now - lastPassStart < settings.passInterval) {
       return;
     }
 
@@ -1065,3 +1071,8 @@ function drawParticles(now, delta) {
   );
 
 })();
+
+/* Homepage challenge explorer and calculator */
+if (document.getElementById("st-employees")) {
+(()=>{const challenges={time:['Searching through emails, spreadsheets and paper records for answers.','Bring essential operational information into one accessible environment.'],account:['Unclear ownership of tasks, equipment and responsibilities.','Create documented workflows that make responsibilities and equipment custody easier to review.'],cost:['Repeated administrative work and preventable operational inefficiencies.','Simplify routine processes and identify opportunities to recover productive time.'],teams:['Departments working from different records and disconnected updates.','Connect frontline personnel and leadership through shared operational workflows.'],lead:['Having to be physically present or constantly follow up to know what is happening.','Access essential information from your phone, tablet or computer.']};document.querySelectorAll('[data-challenge]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-challenge]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const [problem,answer]=challenges[b.dataset.challenge];document.getElementById('st-problem').textContent=problem;document.getElementById('st-answer').textContent=answer;}));const get=id=>document.getElementById('st-'+id);const n=id=>{const e=get(id);return Math.min(Number(e.max),Math.max(Number(e.min),Number(e.value)||0));};const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});const count=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});function update(){const minutes=n('minutes'),recovery=n('recovery'),hours=n('employees')*minutes/60*n('days'),lost=hours*n('rate');get('min-label').textContent=minutes+' minutes';get('recovery-label').textContent=recovery+'%';get('lost').textContent=money.format(lost);get('saved').textContent=money.format(lost*recovery/100);get('hours').textContent=count.format(hours*recovery/100)+' hours potentially recovered annually';}['employees','rate','days','minutes','recovery'].forEach(id=>get(id).addEventListener('input',update));update();})();
+}
