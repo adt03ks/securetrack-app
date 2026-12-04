@@ -24,7 +24,9 @@
 
 <meta name="msapplication-TileColor" content="#090a0c">
 <meta name="description" content="Discover how SecureTrack OP helps organizations strengthen accountability, improve efficiency, protect resources and lead with confidence.">
-
+<script>
+    document.documentElement.classList.add("hero-video-js");
+</script>
 <style>
 
 /* ========================================
@@ -347,7 +349,7 @@ nav {
 .brand-track {
     display: flex;
     width: max-content;
-    animation: marquee 35s linear infinite;
+    animation: marquee 75s linear infinite;
 }
 
 .brand-track span {
@@ -1085,8 +1087,81 @@ footer {
     margin-top: 8px;
     text-transform: uppercase;
 }
+/* FOUNDER IMAGE — REDUCED SIZE */
 
-   
+.founder-section img {
+    width: 25%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+   @media (max-width: 768px) {
+    .founder-section img {
+        width: 50%;
+        height: auto;
+        margin: 0 auto;
+    }
+}
+   /* ========================================
+   SECURETRACK OP — SMOOTH HERO EXPERIENCE
+======================================== */
+
+.hero .st-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -3;
+    opacity: 0;
+    transition: opacity 1.8s ease-in-out;
+    pointer-events: none;
+}
+
+.hero .st-hero-video.is-playing {
+    opacity: 1;
+}
+
+/* Prevent boardroom image from flashing */
+
+.hero-video-js .hero .hero-image {
+    opacity: 0;
+    transition: opacity 1.8s ease-in-out;
+}
+
+/* Display fallback only when necessary */
+
+.hero-video-js .hero.show-hero-fallback .hero-image {
+    opacity: 1;
+}
+
+/* Maintain a clean background during loading */
+
+.hero {
+    background: #090a0c;
+}
+
+/* Mobile optimization */
+
+@media (max-width: 600px) {
+    .hero .st-hero-video {
+        object-position: 65% center;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero .st-hero-video {
+        display: none;
+    }
+
+    .hero-video-js .hero .hero-image {
+        opacity: 1;
+    }
+}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1165,10 +1240,20 @@ footer {
         fetchpriority="high">
 
     <!-- Cinematic video: boardroom image above remains as fallback -->
-    <video class="st-hero-video" id="stBusinessHeroVideo"
-        muted loop playsinline preload="metadata" aria-hidden="true">
-        <source src="/assets/marketing/videos/business-value-hero.mp4" type="video/mp4">
-    </video>
+   <video
+    class="st-hero-video"
+    id="stBusinessHeroVideo"
+    muted
+    loop
+    playsinline
+    preload="auto"
+    aria-hidden="true">
+
+    <source
+        src="/assets/marketing/videos/business-value-hero.mp4"
+        type="video/mp4">
+
+</video>
 
     <div class="st-hero-fire-glow" aria-hidden="true"></div>
 
@@ -2891,27 +2976,164 @@ function calculateBusinessValue() {
 calculateBusinessValue();
 
 
-/* HERO VIDEO — muted autoplay with static fallback */
-(() => {
-    const video = document.getElementById('stBusinessHeroVideo');
-    if (!video) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    video.muted = true;
-    video.addEventListener('playing', () => video.classList.add('is-playing'));
-    video.addEventListener('error', () => video.classList.remove('is-playing'));
-    video.querySelector('source').addEventListener('error', () => video.classList.remove('is-playing'));
-    function updateHeroMotion() {
-        if (motion.matches) {
-            video.pause();
-            video.classList.remove('is-playing');
-        } else {
-            video.play().catch(() => video.classList.remove('is-playing'));
-        }
-    }
-    motion.addEventListener('change', updateHeroMotion);
-    updateHeroMotion();
-})();
+/* ========================================
+   HERO VIDEO — CINEMATIC STARTUP
+======================================== */
 
+(() => {
+
+    const video = document.getElementById(
+        'stBusinessHeroVideo'
+    );
+
+    if (!video) return;
+
+    const hero = video.closest('.hero');
+
+    const motion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    let fallbackTimer;
+    let generation = 0;
+
+    video.muted = true;
+
+    function showFallback() {
+
+        clearTimeout(fallbackTimer);
+
+        hero.classList.add('show-hero-fallback');
+
+    }
+
+    function failVideo() {
+
+        generation++;
+
+        showFallback();
+
+        video.classList.remove('is-playing');
+
+    }
+
+    function revealVideo() {
+
+        const attempt = generation;
+
+        const show = () => {
+
+            if (
+                attempt !== generation ||
+                motion.matches ||
+                video.paused ||
+                video.error
+            ) return;
+
+            clearTimeout(fallbackTimer);
+
+            video.classList.add('is-playing');
+
+        };
+
+        if (
+            typeof video.requestVideoFrameCallback
+            === 'function'
+        ) {
+
+            video.requestVideoFrameCallback(show);
+
+        } else if (video.readyState >= 2) {
+
+            requestAnimationFrame(show);
+
+        } else {
+
+            video.addEventListener(
+                'loadeddata',
+                show,
+                { once: true }
+            );
+
+        }
+
+    }
+
+    video.addEventListener(
+        'playing',
+        revealVideo
+    );
+
+    video.addEventListener(
+        'error',
+        failVideo
+    );
+
+    video.querySelector('source')?.addEventListener(
+        'error',
+        failVideo
+    );
+
+    function updateHeroMotion() {
+
+        generation++;
+
+        clearTimeout(fallbackTimer);
+
+        if (motion.matches) {
+
+            video.pause();
+
+            failVideo();
+
+        } else {
+
+            fallbackTimer = setTimeout(
+                showFallback,
+                3000
+            );
+
+            const attempt = generation;
+
+            video.play().catch(() => {
+
+                if (attempt === generation) {
+
+                    failVideo();
+
+                }
+
+            });
+
+            if (
+                !video.paused &&
+                video.readyState >= 2
+            ) {
+
+                revealVideo();
+
+            }
+
+        }
+
+    }
+
+    if (motion.addEventListener) {
+
+        motion.addEventListener(
+            'change',
+            updateHeroMotion
+        );
+
+    } else if (motion.addListener) {
+
+        motion.addListener(updateHeroMotion);
+
+    }
+
+    updateHeroMotion();
+
+})();
 </script>
 
 </body>
