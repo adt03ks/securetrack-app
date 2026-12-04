@@ -4034,9 +4034,245 @@ manageTd.appendChild(internalOfficerButton);
   }
 
 
-  function openOffCampusModal(
-    opportunity
-  ) {
+  // ==========================================================
+  // OUTSIDE OFFICER REGISTRATION AND RETURN WORKFLOW
+  // ==========================================================
+
+  const outsideOvertimeReturnKey =
+    "securetrack.outsideOvertimeReturn";
+
+  document.getElementById(
+    "addOutsideOfficerFromOvertime"
+  )?.addEventListener("click", () => {
+
+    if (!isManager) {
+      return;
+    }
+
+    const opportunityId =
+      offCampusOpportunityId?.value;
+
+    if (!opportunityId) {
+      return;
+    }
+
+    const returnContext = {
+
+      opportunityId,
+
+      search:
+        offCampusOfficerSearch?.value || "",
+
+      notes:
+        offCampusNotes?.value || "",
+
+      createdOfficerId: null,
+
+      createdAt: Date.now()
+
+    };
+
+    try {
+
+      sessionStorage.setItem(
+        outsideOvertimeReturnKey,
+        JSON.stringify(returnContext)
+      );
+
+      window.location.assign(
+        "../personnel-administration.html?from=overtime"
+      );
+
+    } catch (error) {
+
+      setOffCampusPickerMessage(
+        "Unable to preserve this overtime opportunity.",
+        "error"
+      );
+
+    }
+
+  });
+
+
+  async function restoreOutsideOvertimeOpportunity() {
+
+    const params =
+      new URLSearchParams(window.location.search);
+
+    if (params.get("resumeOutside") !== "1") {
+      return;
+    }
+
+    if (!isManager) {
+      return;
+    }
+
+    let context;
+
+    try {
+
+      context = JSON.parse(
+        sessionStorage.getItem(
+          outsideOvertimeReturnKey
+        ) || "null"
+      );
+
+    } catch {
+
+      return;
+
+    }
+
+    if (
+      !context?.opportunityId ||
+      !context.createdAt ||
+      Date.now() - context.createdAt > 3600000
+    ) {
+
+      sessionStorage.removeItem(
+        outsideOvertimeReturnKey
+      );
+
+      showMessage(
+        "The previous overtime session has expired.",
+        "error"
+      );
+
+      return;
+    }
+
+    // Retrieve the original opportunity again.
+    // Do not rely on its previous availability.
+
+    const { data: opportunity, error } = await db
+
+      .from("overtime_opportunities")
+
+      .select("*")
+
+      .eq("id", context.opportunityId)
+
+      .maybeSingle();
+
+    if (error) {
+      throw error;
+    }
+
+    if (
+      !opportunity ||
+      opportunity.status !== "open" ||
+      Number(opportunity.filled_openings) >=
+      Number(opportunity.total_openings)
+    ) {
+
+      sessionStorage.removeItem(
+        outsideOvertimeReturnKey
+      );
+
+      showMessage(
+        "The original overtime opportunity is no longer available.",
+        "error"
+      );
+
+      return;
+    }
+
+    // Reopen the existing outside officer modal.
+
+    await openOffCampusModal(opportunity);
+
+    if (offCampusNotes) {
+
+      offCampusNotes.value =
+        context.notes || "";
+
+    }
+
+    if (offCampusOfficerSearch) {
+
+      offCampusOfficerSearch.value =
+        context.search || "";
+
+    }
+
+    if (context.createdOfficerId) {
+
+      const { data, error: directoryError } =
+        await db.rpc(
+          "search_outside_officers_for_overtime",
+          {
+            p_search: null,
+            p_rank: null,
+            p_home_campus: null,
+            p_qualification_code: null,
+            p_verified_only: false
+          }
+        );
+
+      if (directoryError) {
+        throw directoryError;
+      }
+
+      const createdOfficer = (data || []).find(
+        officer =>
+          String(officer.outside_officer_id) ===
+          String(context.createdOfficerId)
+      );
+
+      if (createdOfficer) {
+
+        selectOutsideOfficer(createdOfficer);
+
+        setOffCampusPickerMessage(
+          "New outside officer registered and selected. Confirm the overtime assignment when ready.",
+          "success"
+        );
+
+      } else {
+
+        await loadOutsideOfficerMatches(
+          context.search || ""
+        );
+
+        setOffCampusPickerMessage(
+          "Officer registration completed. Search the refreshed directory to select the officer.",
+          "info"
+        );
+
+      }
+
+    } else {
+
+      await loadOutsideOfficerMatches(
+        context.search || ""
+      );
+
+    }
+
+    sessionStorage.removeItem(
+      outsideOvertimeReturnKey
+    );
+
+    const cleanUrl =
+      new URL(window.location.href);
+
+    cleanUrl.searchParams.delete(
+      "resumeOutside"
+    );
+
+    window.history.replaceState(
+      null,
+      "",
+      cleanUrl.href
+    );
+
+  }
+
+
+  async function openOffCampusModal(
+  opportunity
+) {
 
     if (
       !offCampusModal ||
@@ -4114,9 +4350,9 @@ manageTd.appendChild(internalOfficerButton);
       "flex";
 
 
-    loadOutsideOfficerMatches(
-      ""
-    );
+  await loadOutsideOfficerMatches(
+  ""
+);
 
     setTimeout(
       () =>
@@ -5721,11 +5957,13 @@ manageTd.appendChild(internalOfficerButton);
   // INITIAL LOAD
   // =========================================================
 
-  try {
+ try {
 
-    await refreshAll();
+  await refreshAll();
 
-  }
+  await restoreOutsideOvertimeOpportunity();
+
+}
 
   catch (
     error
