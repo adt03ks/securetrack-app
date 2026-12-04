@@ -1070,172 +1070,266 @@
 
       </div>
 
-      <!-- SIGNATURE METALLIC INTELLIGENCE SCULPTURE -->
+      
+/* ==========================================
+   SECURETRACK OP
+   CINEMATIC METALLIC INTELLIGENCE ORBIT
+========================================== */
 
-      <div class="st-vision-art" aria-hidden="true">
+.st-metal-orbit {
 
-        <div class="st-vision-glow"></div>
+    position: relative;
 
-        <svg class="st-intelligence-core"
-             viewBox="0 0 600 600"
-             xmlns="http://www.w3.org/2000/svg">
+    width: 100%;
 
-          <defs>
+    max-width: 780px;
 
-            <linearGradient id="stPolishedGold"
-                            x1="0%" y1="0%"
-                            x2="100%" y2="100%">
+    margin: 0 auto;
 
-              <stop offset="0%" stop-color="#543617"/>
-              <stop offset="18%" stop-color="#b99656"/>
-              <stop offset="32%" stop-color="#fff1ce"/>
-              <stop offset="43%" stop-color="#dfbd79"/>
-              <stop offset="52%" stop-color="#80602c"/>
-              <stop offset="68%" stop-color="#c3a062"/>
-              <stop offset="83%" stop-color="#fff2d3"/>
-              <stop offset="100%" stop-color="#705022"/>
+    isolation: isolate;
 
-            </linearGradient>
+    overflow: hidden;
 
-            <radialGradient id="stCoreGold"
-                            cx="32%" cy="25%" r="80%">
+    background: radial-gradient(
+        ellipse at center,
+        #211b11 0%,
+        #121110 42%,
+        #090a0c 75%
+    );
 
-              <stop offset="0%" stop-color="#fff2cc"/>
-              <stop offset="20%" stop-color="#e0bd78"/>
-              <stop offset="48%" stop-color="#a27b40"/>
-              <stop offset="76%" stop-color="#493218"/>
-              <stop offset="100%" stop-color="#100d09"/>
+    border-radius: 10px;
 
-            </radialGradient>
+}
 
-            <radialGradient id="stCoreAtmosphere">
+.st-metal-orbit svg {
 
-              <stop offset="0%"
-                    stop-color="#d5b578"
-                    stop-opacity=".23"/>
+    display: block;
 
-              <stop offset="100%"
-                    stop-color="#d5b578"
-                    stop-opacity="0"/>
+    width: 100%;
 
-            </radialGradient>
+    height: auto;
 
-            <filter id="stMetalGlow"
-                    x="-50%" y="-50%"
-                    width="200%" height="200%">
+    overflow: visible;
 
-              <feGaussianBlur stdDeviation="5"/>
+}
 
-            </filter>
 
-          </defs>
+/* PRIMARY POLISHED METAL RING */
 
-          <circle cx="300" cy="300" r="290"
-                  fill="url(#stCoreAtmosphere)"/>
+.st-orbit-primary {
 
-          <!-- Precision architecture -->
+    transform-origin: 400px 380px;
 
-          <circle cx="300" cy="300" r="265"
-                  fill="none"
-                  stroke="#b99b62"
-                  stroke-opacity=".28"
-                  stroke-dasharray="1 12"/>
+    animation:
+        stPrimaryRotation 28s linear infinite;
 
-          <circle cx="300" cy="300" r="242"
-                  fill="none"
-                  stroke="#e0bd78"
-                  stroke-opacity=".13"/>
+}
 
-          <circle cx="300" cy="300" r="215"
-                  fill="none"
-                  stroke="#e0bd78"
-                  stroke-opacity=".1"/>
 
-          <!-- Rotating interconnected metallic rings -->
+/* SECONDARY COUNTER-ROTATING RING */
 
-          <g class="st-orbit-system">
+.st-orbit-secondary {
 
-            <ellipse cx="300" cy="300"
-                     rx="214" ry="145"
-                     transform="rotate(-38 300 300)"
-                     stroke="#d8b367"
-                     stroke-width="26"
-                     opacity=".22"
-                     fill="none"
-                     filter="url(#stMetalGlow)"/>
+    transform-origin: 400px 380px;
 
-            <ellipse cx="300" cy="300"
-                     rx="214" ry="145"
-                     transform="rotate(-38 300 300)"
-                     stroke="url(#stPolishedGold)"
-                     stroke-width="23"
-                     fill="none"/>
+    animation:
+        stSecondaryRotation 22s linear infinite;
 
-            <ellipse cx="300" cy="300"
-                     rx="214" ry="145"
-                     transform="rotate(38 300 300)"
-                     stroke="url(#stPolishedGold)"
-                     stroke-width="15"
-                     fill="none"/>
+}
 
-            <ellipse cx="300" cy="300"
-                     rx="225" ry="95"
-                     transform="rotate(90 300 300)"
-                     stroke="url(#stPolishedGold)"
-                     stroke-width="3"
-                     opacity=".65"
-                     fill="none"/>
 
-            <circle cx="75" cy="300" r="5"
-                    fill="#fff1c9"/>
+/* PRECISION ORBITAL TRACK */
 
-            <circle cx="525" cy="300" r="5"
-                    fill="#fff1c9"/>
+.st-orbit-tertiary {
 
-          </g>
+    transform-origin: 400px 380px;
 
-          <!-- Central intelligence core -->
+    animation:
+        stTertiaryRotation 38s linear infinite;
 
-          <circle cx="300" cy="300" r="97"
-                  fill="url(#stCoreGold)"
-                  stroke="url(#stPolishedGold)"
-                  stroke-width="3"/>
+}
 
-          <ellipse cx="300" cy="300"
-                   rx="85" ry="35"
-                   transform="rotate(-38 300 300)"
-                   fill="none"
-                   stroke="#fff0cc"
-                   stroke-opacity=".5"
-                   stroke-width="1.5"/>
 
-          <circle cx="300" cy="300" r="55"
-                  fill="none"
-                  stroke="#f9dfae"
-                  stroke-opacity=".3"/>
+/* ENGRAVED CENTRAL CORE */
 
-          <path d="M300 228V372 M228 300H372"
-                stroke="#f9dfae"
-                stroke-opacity=".22"/>
+.st-core-detail {
 
-          <circle cx="300" cy="300" r="13"
-                  fill="#fff0c7"
-                  filter="url(#stMetalGlow)"/>
+    transform-origin: 400px 380px;
 
-          <circle cx="300" cy="300" r="7"
-                  fill="#fff8e6"/>
+    animation:
+        stCoreRotation 45s linear infinite;
 
-        </svg>
+}
 
-        <div class="st-sculpture-caption">
-          CONNECTED BY PURPOSE
-          <span></span>
-          POWERED BY INTELLIGENCE
-        </div>
 
-      </div>
+/* BACKGROUND ENGINEERING GUIDES */
 
-    </div>
+.st-outer-guides {
+
+    transform-origin: 400px 380px;
+
+    animation:
+        stGuideRotation 100s linear infinite;
+
+}
+
+
+/* MOVING METALLIC REFLECTIONS */
+
+.st-reflection {
+
+    opacity: .85;
+
+    animation:
+        stMetalReflection 8s linear infinite;
+
+}
+
+.st-reflection-secondary {
+
+    opacity: .65;
+
+    animation:
+        stMetalReflection 11s linear infinite reverse;
+
+}
+
+
+/* ILLUMINATED CORE */
+
+.st-core-glow {
+
+    animation:
+        stCorePulse 4s ease-in-out infinite;
+
+}
+
+
+/* ANIMATION KEYFRAMES */
+
+@keyframes stPrimaryRotation {
+
+    from {
+        transform: rotate(-18deg);
+    }
+
+    to {
+        transform: rotate(342deg);
+    }
+
+}
+
+@keyframes stSecondaryRotation {
+
+    from {
+        transform: rotate(62deg);
+    }
+
+    to {
+        transform: rotate(-298deg);
+    }
+
+}
+
+@keyframes stTertiaryRotation {
+
+    from {
+        transform: rotate(-55deg);
+    }
+
+    to {
+        transform: rotate(305deg);
+    }
+
+}
+
+@keyframes stCoreRotation {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@keyframes stGuideRotation {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+
+}
+
+@keyframes stMetalReflection {
+
+    from {
+        stroke-dashoffset: 0;
+    }
+
+    to {
+        stroke-dashoffset: -1580;
+    }
+
+}
+
+@keyframes stCorePulse {
+
+    0%, 100% {
+        opacity: .40;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 768px) {
+
+    .st-metal-orbit {
+
+        max-width: 100%;
+
+        border-radius: 6px;
+
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .st-metal-orbit * {
+
+        animation: none !important;
+
+    }
+
+    .st-orbit-primary {
+        transform: rotate(-18deg);
+    }
+
+    .st-orbit-secondary {
+        transform: rotate(62deg);
+    }
+
+    .st-orbit-tertiary {
+        transform: rotate(-55deg);
+    }
+
+}
 
     <!-- INTERACTIVE BRAND PRINCIPLES -->
 
