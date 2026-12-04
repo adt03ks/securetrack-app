@@ -3622,3 +3622,38 @@ footer {
   }
 
 }
+/* PREMIUM CINEMATIC GOLD DIVIDER */
+
+.st-perspective-divider {
+
+  width: 3px;
+
+  background: linear-gradient(
+    180deg,
+    #84612f,
+    #d8b675 15%,
+    #fff6df 35%,
+    #e0bd78 50%,
+    #fff0cb 70%,
+    #9f793c 90%,
+    #765323
+  );
+
+  box-shadow:
+    0 0 8px rgba(255, 240, 203, .65),
+    0 0 22px rgba(224, 189, 120, .35),
+    0 0 45px rgba(224, 189, 120, .12);
+
+}
+
+.st-perspective-handle {
+
+  border: 2px solid #f5dfb0;
+
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, .75),
+    inset 0 -5px 10px rgba(50, 30, 8, .35),
+    0 0 25px rgba(224, 189, 120, .25),
+    0 10px 35px rgba(0, 0, 0, .65);
+
+}
