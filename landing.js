@@ -1248,3 +1248,338 @@ function drawParticles(now, delta) {
 if (document.getElementById("st-employees")) {
 (()=>{const challenges={time:['Searching through emails, spreadsheets and paper records for answers.','Bring essential operational information into one accessible environment.'],account:['Unclear ownership of tasks, equipment and responsibilities.','Create documented workflows that make responsibilities and equipment custody easier to review.'],cost:['Repeated administrative work and preventable operational inefficiencies.','Simplify routine processes and identify opportunities to recover productive time.'],teams:['Departments working from different records and disconnected updates.','Connect frontline personnel and leadership through shared operational workflows.'],lead:['Having to be physically present or constantly follow up to know what is happening.','Access essential information from your phone, tablet or computer.']};document.querySelectorAll('[data-challenge]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-challenge]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const [problem,answer]=challenges[b.dataset.challenge];document.getElementById('st-problem').textContent=problem;document.getElementById('st-answer').textContent=answer;}));const get=id=>document.getElementById('st-'+id);const n=id=>{const e=get(id);return Math.min(Number(e.max),Math.max(Number(e.min),Number(e.value)||0));};const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});const count=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});function update(){const minutes=n('minutes'),recovery=n('recovery'),hours=n('employees')*minutes/60*n('days'),lost=hours*n('rate');get('min-label').textContent=minutes+' minutes';get('recovery-label').textContent=recovery+'%';get('lost').textContent=money.format(lost);get('saved').textContent=money.format(lost*recovery/100);get('hours').textContent=count.format(hours*recovery/100)+' hours potentially recovered annually';}['employees','rate','days','minutes','recovery'].forEach(id=>get(id).addEventListener('input',update));update();})();
 }
+
+/* ==========================================
+   SECURETRACK OP
+   OPERATIONAL TRANSFORMATION ENGINE
+========================================== */
+
+(() => {
+
+  "use strict";
+
+  const section = document.querySelector(
+    ".st-transform"
+  );
+
+  if (!section) return;
+
+  const selectors = section.querySelectorAll(
+    ".st-transform-selector"
+  );
+
+  const content = section.querySelector(
+    ".st-transform-content"
+  );
+
+  const problemTitle = section.querySelector(
+    "#st-transform-problem-title"
+  );
+
+  const problemDescription = section.querySelector(
+    "#st-transform-problem-description"
+  );
+
+  const solutionTitle = section.querySelector(
+    "#st-transform-solution-title"
+  );
+
+  const solutionDescription = section.querySelector(
+    "#st-transform-solution-description"
+  );
+
+  const outcomeA = section.querySelector(
+    "#st-transform-outcome-a"
+  );
+
+  const outcomeB = section.querySelector(
+    "#st-transform-outcome-b"
+  );
+
+  const outcomeC = section.querySelector(
+    "#st-transform-outcome-c"
+  );
+
+  if (
+    !selectors.length ||
+    !content ||
+    !problemTitle ||
+    !problemDescription ||
+    !solutionTitle ||
+    !solutionDescription ||
+    !outcomeA ||
+    !outcomeB ||
+    !outcomeC
+  ) return;
+
+  /* ========================================
+     OPERATIONAL CHALLENGE CONTENT
+  ========================================= */
+
+  const challenges = {
+
+    time: {
+
+      problemTitle:
+        "Information everywhere. Answers nowhere.",
+
+      problemDescription:
+        "Searching through emails, spreadsheets " +
+        "and paper records for essential information " +
+        "consumes valuable time and interrupts " +
+        "productive work. Employees spend time " +
+        "locating information instead of acting on it.",
+
+      solutionTitle:
+        "One connection. Greater clarity.",
+
+      solutionDescription:
+        "Bring essential operational information " +
+        "together in one accessible environment, " +
+        "making it easier to find answers, review " +
+        "responsibilities and keep work moving.",
+
+      outcomes: [
+
+        "Less administrative friction",
+
+        "Faster access to information",
+
+        "More productive workdays"
+
+      ]
+
+    },
+
+    accountability: {
+
+      problemTitle:
+        "When ownership is unclear, accountability suffers.",
+
+      problemDescription:
+        "Responsibilities, equipment custody, " +
+        "completed assignments and operational " +
+        "decisions can become difficult to verify " +
+        "when documentation is scattered across " +
+        "multiple systems.",
+
+      solutionTitle:
+        "Make responsibility visible.",
+
+      solutionDescription:
+        "Connect assignments, equipment records " +
+        "and documented operational activity through " +
+        "structured workflows that support clearer " +
+        "ownership, responsibility and accountability.",
+
+      outcomes: [
+
+        "Clearer responsibilities",
+
+        "Documented equipment custody",
+
+        "Stronger operational oversight"
+
+      ]
+
+    },
+
+    cost: {
+
+      problemTitle:
+        "Small inefficiencies can become expensive.",
+
+      problemDescription:
+        "Duplicated work, manual documentation, " +
+        "repeated follow-ups and fragmented processes " +
+        "consume resources that could otherwise be " +
+        "directed toward more valuable activities.",
+
+      solutionTitle:
+        "Make every resource count.",
+
+      solutionDescription:
+        "Simplify recurring workflows, organize " +
+        "essential information and strengthen visibility " +
+        "into the responsibilities and resources " +
+        "that support everyday operations.",
+
+      outcomes: [
+
+        "Less duplicated effort",
+
+        "Better resource visibility",
+
+        "Potential productivity gains"
+
+      ]
+
+    },
+
+    teams: {
+
+      problemTitle:
+        "Different teams. Different information.",
+
+      problemDescription:
+        "Communication gaps between departments, " +
+        "personnel and shifts can result in missed " +
+        "updates, inconsistent expectations and " +
+        "responsibilities that fall through the cracks.",
+
+      solutionTitle:
+        "One connected workforce.",
+
+      solutionDescription:
+        "Connect frontline personnel, supervisors " +
+        "and leadership through centralized operational " +
+        "workflows, accessible information and " +
+        "documented activity that supports a more " +
+        "coordinated organization.",
+
+      outcomes: [
+
+        "Stronger collaboration",
+
+        "More consistent communication",
+
+        "Clearer shift transitions"
+
+      ]
+
+    },
+
+    leadership: {
+
+      problemTitle:
+        "Leadership should never be left guessing.",
+
+      problemDescription:
+        "Relying on phone calls, physical presence " +
+        "and repeated follow-ups to understand daily " +
+        "operations makes it difficult for leadership " +
+        "to remain informed, prepared and confident.",
+
+      solutionTitle:
+        "Lead from a position of knowledge.",
+
+      solutionDescription:
+        "Access essential operational information " +
+        "from your phone, tablet or computer. " +
+        "Review documented activity, responsibilities " +
+        "and operational records so leadership can " +
+        "enter conversations prepared and make " +
+        "better-informed decisions.",
+
+      outcomes: [
+
+        "Greater operational awareness",
+
+        "More purposeful meetings",
+
+        "Better-informed decisions"
+
+      ]
+
+    }
+
+  };
+
+  /* ========================================
+     ACTIVATE SELECTED CHALLENGE
+  ========================================= */
+
+  function activateChallenge(key, animate = true) {
+
+    const challenge = challenges[key];
+
+    if (!challenge) return;
+
+    selectors.forEach(selector => {
+
+      const active =
+        selector.dataset.challenge === key;
+
+      selector.classList.toggle(
+        "is-active",
+        active
+      );
+
+      selector.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+    });
+
+    content.classList.remove("is-revealing");
+
+    /* Update challenge */
+
+    problemTitle.textContent =
+      challenge.problemTitle;
+
+    problemDescription.textContent =
+      challenge.problemDescription;
+
+    /* Update smarter approach */
+
+    solutionTitle.textContent =
+      challenge.solutionTitle;
+
+    solutionDescription.textContent =
+      challenge.solutionDescription;
+
+    /* Update organizational impact */
+
+    outcomeA.textContent =
+      challenge.outcomes[0];
+
+    outcomeB.textContent =
+      challenge.outcomes[1];
+
+    outcomeC.textContent =
+      challenge.outcomes[2];
+
+    /* Restart content reveal animation */
+
+    if (animate) {
+
+      void content.offsetWidth;
+
+      content.classList.add(
+        "is-revealing"
+      );
+
+    }
+
+  }
+
+  /* ========================================
+     USER INTERACTION
+  ========================================= */
+
+  selectors.forEach(selector => {
+
+    selector.addEventListener("click", () => {
+
+      activateChallenge(
+        selector.dataset.challenge
+      );
+
+    });
+
+  });
+
+  /* Initialize the default challenge */
+
+  const initial = section.querySelector(
+    ".st-transform-selector.is-active"
+  );
+
+  activateChallenge(
+    initial ? initial.dataset.challenge : "time",
+    false
+  );
+
+})();
