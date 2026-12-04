@@ -1071,10 +1071,11 @@
       </div>
 
       
-/* ==========================================
-   SECURETRACK OP
-   CINEMATIC METALLIC INTELLIGENCE ORBIT
-========================================== */
+
+<!-- SECURETRACK OP — METALLIC INTELLIGENCE ORBIT -->
+
+<div class="st-metal-orbit">
+<style>
 
 .st-metal-orbit {
 
@@ -1113,7 +1114,6 @@
 
 }
 
-
 /* PRIMARY POLISHED METAL RING */
 
 .st-orbit-primary {
@@ -1124,7 +1124,6 @@
         stPrimaryRotation 28s linear infinite;
 
 }
-
 
 /* SECONDARY COUNTER-ROTATING RING */
 
@@ -1137,7 +1136,6 @@
 
 }
 
-
 /* PRECISION ORBITAL TRACK */
 
 .st-orbit-tertiary {
@@ -1148,7 +1146,6 @@
         stTertiaryRotation 38s linear infinite;
 
 }
-
 
 /* ENGRAVED CENTRAL CORE */
 
@@ -1161,7 +1158,6 @@
 
 }
 
-
 /* BACKGROUND ENGINEERING GUIDES */
 
 .st-outer-guides {
@@ -1172,7 +1168,6 @@
         stGuideRotation 100s linear infinite;
 
 }
-
 
 /* MOVING METALLIC REFLECTIONS */
 
@@ -1194,7 +1189,6 @@
 
 }
 
-
 /* ILLUMINATED CORE */
 
 .st-core-glow {
@@ -1203,7 +1197,6 @@
         stCorePulse 4s ease-in-out infinite;
 
 }
-
 
 /* ANIMATION KEYFRAMES */
 
@@ -1291,7 +1284,6 @@
 
 }
 
-
 /* MOBILE OPTIMIZATION */
 
 @media (max-width: 768px) {
@@ -1305,7 +1297,6 @@
     }
 
 }
-
 
 /* ACCESSIBILITY */
 
@@ -1330,6 +1321,489 @@
     }
 
 }
+</style>
+    <svg
+        viewBox="0 0 800 800"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="SecureTrack OP connected intelligence">
+
+        <defs>
+
+            <!-- POLISHED CHAMPAGNE GOLD -->
+
+            <linearGradient
+                id="stMetalGold"
+                x1="0%" y1="0%"
+                x2="100%" y2="100%">
+
+                <stop offset="0%" stop-color="#291b0b"/>
+                <stop offset="8%" stop-color="#72501f"/>
+                <stop offset="17%" stop-color="#c49a53"/>
+                <stop offset="24%" stop-color="#f4d9a1"/>
+                <stop offset="30%" stop-color="#fff9e8"/>
+                <stop offset="34%" stop-color="#ffffff"/>
+                <stop offset="39%" stop-color="#d9b474"/>
+                <stop offset="49%" stop-color="#8b652e"/>
+                <stop offset="57%" stop-color="#463019"/>
+                <stop offset="66%" stop-color="#b68b45"/>
+                <stop offset="75%" stop-color="#ebcd94"/>
+                <stop offset="82%" stop-color="#fff3d5"/>
+                <stop offset="88%" stop-color="#d0a45d"/>
+                <stop offset="95%" stop-color="#765023"/>
+                <stop offset="100%" stop-color="#211509"/>
+
+                <animateTransform
+                    attributeName="gradientTransform"
+                    type="rotate"
+                    from="0 .5 .5"
+                    to="360 .5 .5"
+                    dur="18s"
+                    repeatCount="indefinite"/>
+
+            </linearGradient>
+
+
+            <!-- DARK METALLIC BEVELED EDGES -->
+
+            <linearGradient
+                id="stMetalEdge"
+                x1="0%" y1="0%"
+                x2="0%" y2="100%">
+
+                <stop offset="0%" stop-color="#fff0ce"/>
+                <stop offset="20%" stop-color="#c69c57"/>
+                <stop offset="50%" stop-color="#473016"/>
+                <stop offset="80%" stop-color="#80602d"/>
+                <stop offset="100%" stop-color="#100b06"/>
+
+            </linearGradient>
+
+
+            <!-- BRUSHED GOLD CENTRAL SPHERE -->
+
+            <radialGradient
+                id="stMetalSphere"
+                cx="32%" cy="25%" r="80%">
+
+                <stop offset="0%" stop-color="#fffbee"/>
+                <stop offset="10%" stop-color="#f9e3b5"/>
+                <stop offset="25%" stop-color="#d8af6d"/>
+                <stop offset="45%" stop-color="#a47b39"/>
+                <stop offset="65%" stop-color="#65451e"/>
+                <stop offset="83%" stop-color="#2b1c0d"/>
+                <stop offset="100%" stop-color="#070605"/>
+
+            </radialGradient>
+
+
+            <!-- CENTRAL AMBIENT LIGHT -->
+
+            <radialGradient id="stAmbient">
+
+                <stop
+                    offset="0%"
+                    stop-color="#c9a15e"
+                    stop-opacity=".20"/>
+
+                <stop
+                    offset="55%"
+                    stop-color="#98713b"
+                    stop-opacity=".07"/>
+
+                <stop
+                    offset="100%"
+                    stop-color="#000000"
+                    stop-opacity="0"/>
+
+            </radialGradient>
+
+
+            <!-- BRUSHED METAL SURFACE TEXTURE -->
+
+            <filter
+                id="stBrushedMetal"
+                x="-10%" y="-10%"
+                width="120%" height="120%">
+
+                <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency=".025 .95"
+                    numOctaves="3"
+                    seed="12"
+                    result="noise"/>
+
+                <feColorMatrix
+                    in="noise"
+                    type="saturate"
+                    values="0"
+                    result="grayNoise"/>
+
+                <feComposite
+                    in="grayNoise"
+                    in2="SourceAlpha"
+                    operator="in"
+                    result="maskedNoise"/>
+
+                <feComponentTransfer
+                    in="maskedNoise"
+                    result="softNoise">
+
+                    <feFuncA
+                        type="linear"
+                        slope=".16"/>
+
+                </feComponentTransfer>
+
+                <feBlend
+                    in="SourceGraphic"
+                    in2="softNoise"
+                    mode="soft-light"/>
+
+            </filter>
+
+
+            <!-- THREE-DIMENSIONAL SHADOW -->
+
+            <filter
+                id="stDepthShadow"
+                x="-40%" y="-40%"
+                width="180%" height="180%">
+
+                <feDropShadow
+                    dx="0"
+                    dy="14"
+                    stdDeviation="12"
+                    flood-color="#000000"
+                    flood-opacity=".95"/>
+
+            </filter>
+
+
+            <!-- LIGHT REFLECTIONS -->
+
+            <filter
+                id="stGoldGlow"
+                x="-100%" y="-100%"
+                width="300%" height="300%">
+
+                <feGaussianBlur
+                    stdDeviation="7"/>
+
+            </filter>
+
+
+            <clipPath id="stSphereClip">
+
+                <circle
+                    cx="400"
+                    cy="380"
+                    r="127"/>
+
+            </clipPath>
+
+        </defs>
+
+
+        <!-- AMBIENT BACKGROUND -->
+
+        <circle
+            cx="400"
+            cy="380"
+            r="365"
+            fill="url(#stAmbient)"/>
+
+
+        <!-- PRECISION ENGINEERING GUIDELINES -->
+
+        <g class="st-outer-guides">
+
+            <circle
+                cx="400" cy="380" r="345"
+                fill="none"
+                stroke="#c39a57"
+                stroke-width="1"
+                stroke-dasharray="1 14"
+                opacity=".35"/>
+
+            <circle
+                cx="400" cy="380" r="320"
+                fill="none"
+                stroke="#b58b4a"
+                stroke-width="1"
+                opacity=".18"/>
+
+            <circle
+                cx="400" cy="380" r="285"
+                fill="none"
+                stroke="#b58b4a"
+                stroke-width="1"
+                opacity=".12"/>
+
+        </g>
+
+
+        <!-- PRIMARY METALLIC ORBIT -->
+
+        <g filter="url(#stDepthShadow)">
+
+            <g class="st-orbit-primary">
+
+                <!-- Physical depth -->
+
+                <ellipse
+                    cx="400" cy="386"
+                    rx="292" ry="179"
+                    fill="none"
+                    stroke="url(#stMetalEdge)"
+                    stroke-width="45"/>
+
+                <!-- Brushed metal face -->
+
+                <ellipse
+                    cx="400" cy="380"
+                    rx="292" ry="179"
+                    fill="none"
+                    stroke="url(#stMetalGold)"
+                    stroke-width="36"
+                    filter="url(#stBrushedMetal)"/>
+
+                <!-- Polished upper bevel -->
+
+                <ellipse
+                    cx="400" cy="380"
+                    rx="310" ry="197"
+                    fill="none"
+                    stroke="#fff1ce"
+                    stroke-width="1.7"
+                    opacity=".85"/>
+
+                <!-- Inner bevel -->
+
+                <ellipse
+                    cx="400" cy="380"
+                    rx="274" ry="161"
+                    fill="none"
+                    stroke="#62451c"
+                    stroke-width="2"/>
+
+                <!-- Moving reflection -->
+
+                <ellipse
+                    cx="400" cy="380"
+                    rx="292" ry="179"
+                    fill="none"
+                    stroke="#fff5df"
+                    stroke-width="7"
+                    stroke-dasharray="80 1500"
+                    stroke-linecap="round"
+                    class="st-reflection"/>
+
+            </g>
+
+        </g>
+
+
+        <!-- CENTRAL METALLIC CORE -->
+
+        <g filter="url(#stDepthShadow)">
+
+            <circle
+                cx="400"
+                cy="380"
+                r="132"
+                fill="#171008"
+                stroke="url(#stMetalEdge)"
+                stroke-width="6"/>
+
+            <circle
+                cx="400"
+                cy="380"
+                r="127"
+                fill="url(#stMetalSphere)"
+                stroke="url(#stMetalGold)"
+                stroke-width="4"
+                filter="url(#stBrushedMetal)"/>
+
+            <!-- Rotating engraved surface -->
+
+            <g
+                class="st-core-detail"
+                clip-path="url(#stSphereClip)">
+
+                <circle
+                    cx="400" cy="380" r="110"
+                    fill="none"
+                    stroke="#f5d9a0"
+                    stroke-width="1"
+                    opacity=".25"/>
+
+                <circle
+                    cx="400" cy="380" r="90"
+                    fill="none"
+                    stroke="#f5d9a0"
+                    stroke-width=".8"
+                    opacity=".20"/>
+
+                <circle
+                    cx="400" cy="380" r="70"
+                    fill="none"
+                    stroke="#f5d9a0"
+                    stroke-width=".8"
+                    opacity=".15"/>
+
+                <ellipse
+                    cx="400" cy="380"
+                    rx="113" ry="50"
+                    transform="rotate(-35 400 380)"
+                    fill="none"
+                    stroke="#ffe6b4"
+                    stroke-width="1.6"
+                    opacity=".55"/>
+
+                <line
+                    x1="280" y1="380"
+                    x2="520" y2="380"
+                    stroke="#ffe6b4"
+                    opacity=".22"/>
+
+                <line
+                    x1="400" y1="260"
+                    x2="400" y2="500"
+                    stroke="#ffe6b4"
+                    opacity=".22"/>
+
+            </g>
+
+            <!-- Illuminated central intelligence -->
+
+            <circle
+                class="st-core-glow"
+                cx="400"
+                cy="380"
+                r="22"
+                fill="#ffe1a0"
+                filter="url(#stGoldGlow)"/>
+
+            <circle
+                cx="400"
+                cy="380"
+                r="9"
+                fill="#fff9e8"/>
+
+        </g>
+
+
+        <!-- SECONDARY METALLIC ORBIT -->
+
+        <g filter="url(#stDepthShadow)">
+
+            <g class="st-orbit-secondary">
+
+                <ellipse
+                    cx="400" cy="385"
+                    rx="285" ry="174"
+                    fill="none"
+                    stroke="url(#stMetalEdge)"
+                    stroke-width="33"/>
+
+                <ellipse
+                    cx="400" cy="380"
+                    rx="285" ry="174"
+                    fill="none"
+                    stroke="url(#stMetalGold)"
+                    stroke-width="26"
+                    filter="url(#stBrushedMetal)"/>
+
+                <ellipse
+                    cx="400" cy="380"
+                    rx="298" ry="187"
+                    fill="none"
+                    stroke="#fff2d0"
+                    stroke-width="1.5"
+                    opacity=".85"/>
+
+                <ellipse
+                    cx="400" cy="380"
+                    rx="272" ry="161"
+                    fill="none"
+                    stroke="#67491e"
+                    stroke-width="1.5"/>
+
+                <ellipse
+                    cx="400" cy="380"
+                    rx="285" ry="174"
+                    fill="none"
+                    stroke="#fff9ea"
+                    stroke-width="5"
+                    stroke-dasharray="60 1500"
+                    class="st-reflection-secondary"/>
+
+            </g>
+
+        </g>
+
+
+        <!-- PRECISION ORBITAL TRACK -->
+
+        <g class="st-orbit-tertiary">
+
+            <ellipse
+                cx="400" cy="380"
+                rx="310" ry="117"
+                fill="none"
+                stroke="#000000"
+                stroke-width="9"
+                opacity=".5"/>
+
+            <ellipse
+                cx="400" cy="380"
+                rx="310" ry="117"
+                fill="none"
+                stroke="url(#stMetalGold)"
+                stroke-width="5"/>
+
+            <!-- Metallic orbital nodes -->
+
+            <circle
+                cx="710" cy="380" r="15"
+                fill="#ffda91"
+                opacity=".30"
+                filter="url(#stGoldGlow)"/>
+
+            <circle
+                cx="710" cy="380" r="9"
+                fill="url(#stMetalSphere)"
+                stroke="#ffe9b7"
+                stroke-width="1.5"/>
+
+            <circle
+                cx="90" cy="380" r="8"
+                fill="url(#stMetalSphere)"
+                stroke="#ffe9b7"
+                stroke-width="1.5"/>
+
+        </g>
+
+
+        <!-- SIGNATURE TAGLINE -->
+
+        <text
+            x="400"
+            y="752"
+            text-anchor="middle"
+            fill="#d9b87d"
+            font-size="13"
+            font-family="Arial, Helvetica, sans-serif"
+            letter-spacing="2.2">
+
+            CONNECTED BY PURPOSE ◆ POWERED BY INTELLIGENCE
+
+        </text>
+
+    </svg>
+
+</div>
 
     <!-- INTERACTIVE BRAND PRINCIPLES -->
 
