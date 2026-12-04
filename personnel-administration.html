@@ -2530,5 +2530,132 @@
 <script src="personnel-onboarding.js"></script>
 <script src="personnel-account-access.js"></script>
  <script src="personnel-separation.js"></script> 
+  
+<script>
+(function () {
+
+  const params =
+    new URLSearchParams(window.location.search);
+
+  if (params.get("from") !== "overtime") {
+    return;
+  }
+
+  const storageKey =
+    "securetrack.outsideOvertimeReturn";
+
+  let context;
+
+  try {
+
+    context = JSON.parse(
+      sessionStorage.getItem(storageKey) || "null"
+    );
+
+  } catch {
+
+    return;
+
+  }
+
+  if (
+    !context?.opportunityId ||
+    !context.createdAt ||
+    Date.now() - context.createdAt > 3600000
+  ) {
+    return;
+  }
+
+  function initializeOvertimeRegistration() {
+
+    const outsideTab = document.querySelector(
+      '[data-tab="outsideOfficers"]'
+    );
+
+    const outsideSection =
+      document.getElementById("outsideOfficers");
+
+    if (outsideTab) {
+      outsideTab.click();
+    }
+
+    if (
+      outsideSection &&
+      !document.getElementById(
+        "outsideOvertimeReturnBanner"
+      )
+    ) {
+
+      const banner =
+        document.createElement("div");
+
+      banner.id =
+        "outsideOvertimeReturnBanner";
+
+      banner.style.cssText = `
+        margin:0 0 20px;
+        padding:18px;
+        border:1px solid rgba(255,120,0,.4);
+        border-radius:12px;
+        background:rgba(255,120,0,.08);
+      `;
+
+      banner.innerHTML = `
+        <strong style="color:#ffb36b;">
+          OVERTIME REGISTRATION WORKFLOW
+        </strong>
+
+        <p>
+          Register the outside officer below.
+          After saving successfully, you will
+          automatically return to your original
+          overtime opportunity.
+        </p>
+
+        <a
+          class="button secondary"
+          href="overtime/index.html?resumeOutside=1"
+        >
+          Return to Overtime
+        </a>
+      `;
+
+      outsideSection.prepend(banner);
+
+    }
+
+    if (
+      window.SecureTrackOutsideOfficerEditor?.add
+    ) {
+
+      window.SecureTrackOutsideOfficerEditor.add();
+
+    } else {
+
+      alert(
+        "The Outside Officer editor could not be loaded. Use the Add Outside Officer button to continue."
+      );
+
+    }
+
+  }
+
+  if (document.readyState === "complete") {
+
+    initializeOvertimeRegistration();
+
+  } else {
+
+    window.addEventListener(
+      "load",
+      initializeOvertimeRegistration,
+      { once: true }
+    );
+
+  }
+
+})();
+</script>
+
 </body>
 </html>
