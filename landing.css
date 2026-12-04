@@ -3657,3 +3657,230 @@ footer {
     0 10px 35px rgba(0, 0, 0, .65);
 
 }
+
+/* ==========================================
+   SECURETRACK OP
+   CINEMATIC ATMOSPHERIC BACKGROUND
+========================================== */
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Primary atmospheric smoke layer */
+
+body::before {
+
+  content: "";
+
+  position: fixed;
+
+  inset: -40%;
+
+  z-index: -1;
+
+  pointer-events: none;
+
+  background:
+
+    radial-gradient(
+      ellipse at 25% 35%,
+      rgba(175, 175, 180, .13),
+      transparent 35%
+    ),
+
+    radial-gradient(
+      ellipse at 70% 55%,
+      rgba(135, 140, 150, .16),
+      transparent 38%
+    ),
+
+    radial-gradient(
+      ellipse at 85% 20%,
+      rgba(185, 155, 98, .07),
+      transparent 30%
+    ),
+
+    radial-gradient(
+      ellipse at 15% 80%,
+      rgba(145, 145, 150, .09),
+      transparent 35%
+    );
+
+  filter: blur(65px);
+
+  will-change: transform, opacity;
+
+  animation:
+
+    stAtmosphericDrift
+    36s ease-in-out infinite alternate;
+
+}
+
+/* Secondary atmospheric depth layer */
+
+body::after {
+
+  content: "";
+
+  position: fixed;
+
+  inset: -35%;
+
+  z-index: -1;
+
+  pointer-events: none;
+
+  background:
+
+    radial-gradient(
+      ellipse at 35% 65%,
+      rgba(170, 170, 175, .10),
+      transparent 32%
+    ),
+
+    radial-gradient(
+      ellipse at 80% 35%,
+      rgba(224, 189, 120, .055),
+      transparent 35%
+    ),
+
+    radial-gradient(
+      ellipse at 50% 15%,
+      rgba(125, 135, 150, .08),
+      transparent 40%
+    );
+
+  filter: blur(85px);
+
+  will-change: transform, opacity;
+
+  animation:
+
+    stAtmosphericDepth
+    52s ease-in-out infinite alternate;
+
+}
+
+/* Slow cinematic movement */
+
+@keyframes stAtmosphericDrift {
+
+  0% {
+
+    transform:
+      translate3d(-8%, -5%, 0)
+      scale(1);
+
+    opacity: .65;
+
+  }
+
+  35% {
+
+    transform:
+      translate3d(5%, 3%, 0)
+      scale(1.12);
+
+    opacity: .95;
+
+  }
+
+  70% {
+
+    transform:
+      translate3d(10%, -4%, 0)
+      scale(1.20);
+
+    opacity: .80;
+
+  }
+
+  100% {
+
+    transform:
+      translate3d(-3%, 7%, 0)
+      scale(1.08);
+
+    opacity: .65;
+
+  }
+
+}
+
+/* Independent secondary movement */
+
+@keyframes stAtmosphericDepth {
+
+  0% {
+
+    transform:
+      translate3d(10%, 5%, 0)
+      scale(1.10);
+
+    opacity: .55;
+
+  }
+
+  50% {
+
+    transform:
+      translate3d(-5%, -6%, 0)
+      scale(1.25);
+
+    opacity: .90;
+
+  }
+
+  100% {
+
+    transform:
+      translate3d(-12%, 4%, 0)
+      scale(1.15);
+
+    opacity: .65;
+
+  }
+
+}
+
+/* Mobile performance optimization */
+
+@media (max-width: 768px) {
+
+  body::before {
+
+    filter: blur(45px);
+
+    opacity: .65;
+
+    animation-duration: 45s;
+
+  }
+
+  body::after {
+
+    filter: blur(55px);
+
+    animation-duration: 60s;
+
+  }
+
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+  body::before,
+  body::after {
+
+    animation: none !important;
+
+    will-change: auto;
+
+  }
+
+}
