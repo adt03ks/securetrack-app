@@ -1,14 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1035,7 +1024,80 @@ footer {
     .hero .st-hero-fire-glow { animation: none; }
 }
 
+
+/* ==========================================
+   FOUNDER — SIGNATURE BRAND STATEMENT
+========================================== */
+
+.founder-manifesto {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(223,189,121,.30);
+}
+
+.founder-manifesto span {
+    display: block;
+    font-size: clamp(24px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+/* KEEP THE BOLD STATEMENT GOLD */
+
+.founder-left .founder-bold-statement {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 22px;
+}
+
+/* SEPARATE THE QUOTE FROM THE PERSONAL MESSAGE */
+
+.founder-quote {
+    border-left: 0;
+    font-weight: 600;
+    color: #f2dca9;
+    margin-bottom: 30px;
+}
+
+.founder-copy {
+    border-top: 1px solid rgba(223,189,121,.20);
+    padding-top: 28px;
+}
+
+/* PERSONALIZED FOUNDER SIGNATURE */
+
+.founder-signature {
+    font-family: "Great Vibes", "Brush Script MT",
+                 "Segoe Script", cursive;
+    font-size: clamp(42px, 4vw, 64px);
+    font-weight: 400;
+    color: #f2dca9;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.founder-company {
+    color: #bfc0c3;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+   
 </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+      rel="stylesheet">
+   
 </head>
 
 <body>
@@ -1149,10 +1211,6 @@ footer {
 
         </div>
 
-    </div>
-
-    <div class="hero-label">
-        INTELLIGENCE WITH PURPOSE
     </div>
 
 </section>
@@ -2006,26 +2064,29 @@ footer {
 
 <!-- FOUNDER'S MESSAGE -->
 
-<section class="section founder-section">
 
-    <div class="container split reveal">
+<!-- SECURETRACK OP — FOUNDER'S MESSAGE -->
 
-        <div>
+<section class="section founder-section" id="founder-message">
+
+    <div class="container founder-layout reveal">
+
+        <!-- LEFT COLUMN -->
+
+        <div class="founder-left">
 
             <div class="eyebrow">
                 The vision behind the technology
             </div>
 
-            <h2>
-
-                Technology should<br>
-                empower
-
-                <span class="gold">
-                    the expert in you.
-                </span>
-
+            <h2 class="founder-heading">
+                Technology should empower
+                <span class="gold">the expert in you.</span>
             </h2>
+
+            <p class="founder-bold-statement">
+                Built with conviction. Designed for leaders.
+            </p>
 
             <p>
                 SecureTrack OP was created around a simple
@@ -2033,46 +2094,103 @@ footer {
                 organization easier, not more complicated.
             </p>
 
-            <a href="/our-vision.html"
-               class="btn btn-outline">
+            <p>
+                The right platform should help people lead
+                with greater clarity, stay prepared, make
+                stronger decisions and move their
+                organizations forward with confidence.
+            </p>
 
-                Discover Our Vision ↗
+            <!-- SIGNATURE BRAND STATEMENT -->
 
-            </a>
+            <div class="founder-manifesto">
+
+                <span class="gold">
+                    Your expertise.
+                </span>
+
+                <span>
+                    Our technology.
+                </span>
+
+                <span class="gold">
+                    Extraordinary possibilities.
+                </span>
+
+            </div>
 
         </div>
 
-        <div>
+        <!-- RIGHT COLUMN -->
 
-            <blockquote class="founder-quote">
+        <div class="founder-right">
 
-                “You should never have to spend your time
-                wondering what is happening in the business
-                you work so hard to build.”
+            <div class="founder-card">
 
-            </blockquote>
+                <div class="founder-photo-wrap">
 
-            <p>
-                I believe every organization deserves the
-                opportunity to operate with clarity,
-                efficiency and confidence.
-            </p>
+                    <img
+                        src="/assets/marketing/angela-founder.webp"
+                        alt="Angela Speights, Founder and CEO of SecureTrack OP, seated at her executive desk"
+                        class="founder-photo"
+                        loading="lazy">
 
-            <p>
-                My vision for SecureTrack OP is to make
-                the important visible, the complicated
-                easier and leadership more purposeful.
-                To give people the opportunity to spend
-                less time worrying about the unknown and
-                more time creating meaningful success.
-            </p>
+                </div>
 
-            <div class="founder-name">
-                Angela Speights
-            </div>
+                <!-- STANDALONE FOUNDER QUOTE -->
 
-            <div class="founder-role">
-                Founder & Chief Executive Officer
+                <blockquote class="founder-quote">
+
+                    “You should never have to spend your
+                    time wondering what is happening in
+                    the business you work so hard to build.”
+
+                </blockquote>
+
+                <!-- PERSONAL FOUNDER MESSAGE -->
+
+                <div class="founder-copy">
+
+                    <p>
+                        I believe every organization deserves
+                        the opportunity to operate with
+                        clarity, efficiency and confidence.
+                    </p>
+
+                    <p>
+                        My vision for SecureTrack OP is to
+                        make the important visible, the
+                        complicated easier and leadership
+                        more purposeful.
+                    </p>
+
+                    <p>
+                        To give people the opportunity to
+                        spend less time worrying about the
+                        unknown and more time creating
+                        meaningful success.
+                    </p>
+
+                </div>
+
+                <!-- PERSONAL SIGNATURE -->
+
+                <div class="founder-signoff">
+
+                    <div class="founder-signature">
+                        Angela Speights
+                    </div>
+
+                    <div class="founder-role">
+                        Founder &amp; Chief Executive Officer
+                    </div>
+
+                    <div class="founder-company">
+                        SecureTrack OP
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
@@ -2080,6 +2198,7 @@ footer {
     </div>
 
 </section>
+
 
 
 <!-- FINAL CALL TO ACTION -->
