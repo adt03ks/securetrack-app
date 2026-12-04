@@ -3496,6 +3496,78 @@
         return;
       }
 
+      // ======================================================
+      // RETURN TO OVERTIME AFTER NEW OFFICER REGISTRATION
+      // ======================================================
+
+      const registrationParams =
+        new URLSearchParams(window.location.search);
+
+      if (
+        !editingExisting &&
+        registrationParams.get("from") === "overtime"
+      ) {
+
+        const returnKey =
+          "securetrack.outsideOvertimeReturn";
+
+        let returnContext = null;
+
+        try {
+
+          returnContext = JSON.parse(
+            sessionStorage.getItem(returnKey) ||
+            "null"
+          );
+
+        } catch {
+
+          returnContext = null;
+
+        }
+
+        if (
+          returnContext?.opportunityId &&
+          returnContext.createdAt &&
+          Date.now() - returnContext.createdAt
+            <= 3600000
+        ) {
+
+          returnContext.createdOfficerId =
+            outsideOfficerId || null;
+
+          try {
+
+            sessionStorage.setItem(
+              returnKey,
+              JSON.stringify(returnContext)
+            );
+
+            setOutsideMessage(
+              "Outside officer registered successfully. Returning to overtime...",
+              "success"
+            );
+
+            window.location.replace(
+              "overtime/index.html?resumeOutside=1"
+            );
+
+            return;
+
+          } catch (navigationError) {
+
+            console.error(
+              "Unable to restore overtime workflow:",
+              navigationError
+            );
+
+          }
+
+        }
+
+      }
+
+
       setOutsideMessage(
         editingExisting
           ? "Outside officer updated successfully."
