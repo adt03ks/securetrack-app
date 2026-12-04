@@ -1,4 +1,14 @@
 
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -256,10 +266,11 @@ nav {
 .hero-image {
     position: absolute;
     inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
-    z-index: -3;
+    z-index: -4;
     animation: cinematicZoom 24s ease-in-out infinite alternate;
 }
 
@@ -961,6 +972,53 @@ footer {
     }
 }
 
+
+/* SECURETRACK OP — HERO VIDEO AND FIERY CORNER LIGHT */
+.hero .st-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -3;
+    opacity: 0;
+    transition: opacity .8s ease;
+    pointer-events: none;
+}
+.hero .st-hero-video.is-playing { opacity: 1; }
+.hero .st-hero-fire-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 84% 85% at 100% 0%,
+        #fff9e8 0%,
+        rgba(255,221,153,.96) 7%,
+        rgba(255,174,65,.78) 19%,
+        rgba(255,104,18,.40) 35%,
+        rgba(182,51,0,.14) 58%,
+        transparent 85%);
+    mix-blend-mode: screen;
+    opacity: .88;
+    transform-origin: top right;
+    animation: stHeroFirePulse 12s ease-in-out infinite alternate;
+}
+.hero .hero-content, .hero .hero-label { z-index: 1; }
+.hero .hero-content { position: relative; }
+@keyframes stHeroFirePulse {
+    from { opacity: .72; transform: scale(1); }
+    to { opacity: .95; transform: scale(1.06); }
+}
+@media (max-width: 600px) {
+    .hero .st-hero-video { object-position: 65% center; }
+    .hero .st-hero-fire-glow { opacity: .65; animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero .st-hero-video { display: none; }
+    .hero .st-hero-fire-glow { animation: none; }
+}
+
 </style>
 </head>
 
@@ -1027,6 +1085,14 @@ footer {
         src="/images/business-boardroom.webp"
         alt="Executive leadership team reviewing operational intelligence in a corporate boardroom"
         fetchpriority="high">
+
+    <!-- Cinematic video: boardroom image above remains as fallback -->
+    <video class="st-hero-video" id="stBusinessHeroVideo"
+        muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="/assets/marketing/videos/business-value-hero.mp4" type="video/mp4">
+    </video>
+
+    <div class="st-hero-fire-glow" aria-hidden="true"></div>
 
     <div class="container hero-content">
 
@@ -2633,7 +2699,33 @@ function calculateBusinessValue() {
 
 calculateBusinessValue();
 
+
+/* HERO VIDEO — muted autoplay with static fallback */
+(() => {
+    const video = document.getElementById('stBusinessHeroVideo');
+    if (!video) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    video.muted = true;
+    video.addEventListener('playing', () => video.classList.add('is-playing'));
+    video.addEventListener('error', () => video.classList.remove('is-playing'));
+    video.querySelector('source').addEventListener('error', () => video.classList.remove('is-playing'));
+    function updateHeroMotion() {
+        if (motion.matches) {
+            video.pause();
+            video.classList.remove('is-playing');
+        } else {
+            video.play().catch(() => video.classList.remove('is-playing'));
+        }
+    }
+    motion.addEventListener('change', updateHeroMotion);
+    updateHeroMotion();
+})();
+
 </script>
 
 </body>
 </html>
+
+
+
+
