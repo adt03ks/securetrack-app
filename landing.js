@@ -1584,9 +1584,10 @@ if (document.getElementById("st-employees")) {
 
 })();
 
+
 /* ===========================================
    SECURETRACK OP
-   INTERACTIVE PERSPECTIVE ENGINE
+   CINEMATIC AUTOMATIC PERSPECTIVE ENGINE
 =========================================== */
 
 (() => {
@@ -1617,11 +1618,44 @@ if (document.getElementById("st-employees")) {
 
   if (!stage || !slider) return;
 
+  /* =========================================
+     CINEMATIC ANIMATION SETTINGS
+  ========================================= */
+
+  const settings = {
+
+    // Time to travel across the image.
+    travelDuration: 8000,
+
+    // Pause at each end.
+    endPause: 3000,
+
+    // Resume after manual interaction.
+    resumeDelay: 5000,
+
+    // Speed of manual quick-selection buttons.
+    buttonDuration: 1200
+
+  };
+
   let animationFrame = 0;
+  let timer = 0;
+
+  let position = 100;
+  let direction = 0;
+
+  let hovering = false;
+  let dragging = false;
+  let focused = false;
+  let visible = false;
+
+  /* =========================================
+     UPDATE IMAGE REVEAL
+  ========================================= */
 
   function updatePerspective(value) {
 
-    const position = Math.max(
+    position = Math.max(
       0,
       Math.min(100, Number(value))
     );
@@ -1635,12 +1669,12 @@ if (document.getElementById("st-employees")) {
 
     let description;
 
-    if (position === 0) {
+    if (position <= 0) {
 
       description =
         "Connected organization fully visible";
 
-    } else if (position === 100) {
+    } else if (position >= 100) {
 
       description =
         "Fragmented organization fully visible";
@@ -1660,45 +1694,100 @@ if (document.getElementById("st-employees")) {
 
   }
 
-  function animatePerspective(target) {
+  /* =========================================
+     STOP CURRENT MOVEMENT
+  ========================================= */
+
+  function stopAnimation() {
 
     cancelAnimationFrame(animationFrame);
+
+    clearTimeout(timer);
+
+    animationFrame = 0;
+    timer = 0;
+
+  }
+
+  /* =========================================
+     CHECK AUTOMATIC PLAYBACK CONDITIONS
+  ========================================= */
+
+  function canAutoplay() {
+
+    return (
+
+      visible &&
+      !hovering &&
+      !dragging &&
+      !focused &&
+      !document.hidden &&
+      !reducedMotion.matches
+
+    );
+
+  }
+
+  /* =========================================
+     SMOOTH CINEMATIC TRANSITION
+  ========================================= */
+
+  function animateTo(
+    target,
+    duration,
+    onComplete
+  ) {
+
+    stopAnimation();
 
     if (reducedMotion.matches) {
 
       updatePerspective(target);
 
+      if (onComplete) onComplete();
+
       return;
 
     }
 
-    const start = Number(slider.value);
-
-    const duration = 850;
+    const start = position;
 
     const startTime = performance.now();
 
     function animate(now) {
 
       const progress = Math.min(
+
         (now - startTime) / duration,
+
         1
+
       );
 
-      // Smooth cinematic easing.
+      // Smooth acceleration and deceleration.
 
       const eased =
-        1 - Math.pow(1 - progress, 3);
 
-      const position =
+        (1 - Math.cos(Math.PI * progress)) / 2;
+
+      const nextPosition =
+
         start + (target - start) * eased;
 
-      updatePerspective(position);
+      updatePerspective(nextPosition);
 
       if (progress < 1) {
 
         animationFrame =
           requestAnimationFrame(animate);
+
+      } else {
+
+        animationFrame = 0;
+
+        updatePerspective(target);
+
+        if (onComplete) onComplete();
 
       }
 
@@ -1709,40 +1798,317 @@ if (document.getElementById("st-employees")) {
 
   }
 
-  slider.addEventListener("input", () => {
+  /* =========================================
+     CONTINUOUS AUTOMATIC MOVEMENT
+  ========================================= */
 
-    cancelAnimationFrame(animationFrame);
+  function runAutomaticCycle() {
 
-    stage.classList.add("is-sliding");
+    if (!canAutoplay()) return;
 
-    updatePerspective(slider.value);
+    const target = direction;
 
-  });
+    const distance = Math.abs(
+      target - position
+    );
 
-  slider.addEventListener("change", () => {
+    const duration = Math.max(
+
+      500,
+
+      settings.travelDuration *
+      (distance / 100)
+
+    );
+
+    animateTo(target, duration, () => {
+
+      // Reverse direction after reaching
+      // either end of the image.
+
+      direction = target === 0 ? 100 : 0;
+
+      if (!canAutoplay()) return;
+
+      timer = setTimeout(
+
+        runAutomaticCycle,
+
+        settings.endPause
+
+      );
+
+    });
+
+  }
+
+  /* =========================================
+     RESUME AFTER VISITOR INTERACTION
+  ========================================= */
+
+  function scheduleResume(
+    delay = settings.resumeDelay
+  ) {
+
+    stopAnimation();
+
+    if (!canAutoplay()) return;
+
+    timer = setTimeout(() => {
+
+      if (!canAutoplay()) return;
+
+      runAutomaticCycle();
+
+    }, delay);
+
+  }
+
+  /* =========================================
+     PAUSE WHEN VISITOR HOVERS
+  ========================================= */
+
+  stage.addEventListener(
+    "mouseenter",
+    () => {
+
+      hovering = true;
+
+      stopAnimation();
+
+    }
+  );
+
+  stage.addEventListener(
+    "mouseleave",
+    () => {
+
+      hovering = false;
+
+      scheduleResume();
+
+    }
+  );
+
+  /* =========================================
+     MANUAL DRAGGING
+  ========================================= */
+
+  slider.addEventListener(
+    "pointerdown",
+    () => {
+
+      dragging = true;
+
+      stopAnimation();
+
+      stage.classList.add("is-sliding");
+
+    }
+  );
+
+  slider.addEventListener(
+    "input",
+    () => {
+
+      stopAnimation();
+
+      updatePerspective(slider.value);
+
+      stage.classList.add("is-sliding");
+
+    }
+  );
+
+  function endDrag() {
+
+    if (!dragging) return;
+
+    dragging = false;
 
     stage.classList.remove("is-sliding");
 
-  });
+    scheduleResume();
 
-  slider.addEventListener("blur", () => {
+  }
 
-    stage.classList.remove("is-sliding");
+  window.addEventListener(
+    "pointerup",
+    endDrag
+  );
 
-  });
+  window.addEventListener(
+    "pointercancel",
+    endDrag
+  );
+
+  slider.addEventListener(
+    "change",
+    () => {
+
+      dragging = false;
+
+      stage.classList.remove("is-sliding");
+
+      scheduleResume();
+
+    }
+  );
+
+  /* =========================================
+     KEYBOARD ACCESSIBILITY
+  ========================================= */
+
+  slider.addEventListener(
+    "focus",
+    () => {
+
+      focused = true;
+
+      stopAnimation();
+
+    }
+  );
+
+  slider.addEventListener(
+    "blur",
+    () => {
+
+      focused = false;
+
+      dragging = false;
+
+      stage.classList.remove("is-sliding");
+
+      scheduleResume();
+
+    }
+  );
+
+  /* =========================================
+     QUICK-SELECTION BUTTONS
+  ========================================= */
 
   buttons.forEach(button => {
 
     button.addEventListener("click", () => {
 
-      animatePerspective(
-        Number(button.dataset.perspective)
+      const target = Number(
+        button.dataset.perspective
+      );
+
+      animateTo(
+
+        target,
+
+        settings.buttonDuration,
+
+        () => {
+
+          direction =
+            target === 0 ? 100 : 0;
+
+          scheduleResume();
+
+        }
+
       );
 
     });
 
   });
 
-  updatePerspective(50);
+  /* =========================================
+     PLAY ONLY WHEN SECTION IS VISIBLE
+  ========================================= */
+
+  if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+
+      entries => {
+
+        entries.forEach(entry => {
+
+          visible = entry.isIntersecting;
+
+          if (visible) {
+
+            scheduleResume(1200);
+
+          } else {
+
+            stopAnimation();
+
+          }
+
+        });
+
+      },
+
+      {
+        threshold: 0.25
+      }
+
+    );
+
+    observer.observe(stage);
+
+  } else {
+
+    visible = true;
+
+    scheduleResume(1200);
+
+  }
+
+  /* =========================================
+     PERFORMANCE & ACCESSIBILITY
+  ========================================= */
+
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+
+      if (document.hidden) {
+
+        stopAnimation();
+
+      } else {
+
+        scheduleResume(1200);
+
+      }
+
+    }
+  );
+
+  reducedMotion.addEventListener(
+    "change",
+    () => {
+
+      if (reducedMotion.matches) {
+
+        stopAnimation();
+
+        updatePerspective(50);
+
+      } else {
+
+        scheduleResume(1200);
+
+      }
+
+    }
+  );
+
+  /* =========================================
+     INITIAL PRESENTATION
+  ========================================= */
+
+  updatePerspective(
+    reducedMotion.matches ? 50 : 100
+  );
 
 })();
+
