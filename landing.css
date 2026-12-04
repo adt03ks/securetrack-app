@@ -3884,3 +3884,319 @@ body::after {
   }
 
 }
+
+/* =====================================================
+   SECURETRACK OP — EXECUTIVE FOUNDER SECTION
+   ===================================================== */
+
+.founder-section {
+
+  position: relative;
+
+  width: 100%;
+
+  padding: 80px 0;
+
+  background: transparent;
+
+  box-sizing: border-box;
+
+}
+
+.founder-container {
+
+  width: 92%;
+
+  max-width: 1600px;
+
+  margin: 0 auto;
+
+}
+
+
+/* HEADLINE AND PORTRAIT ALIGNMENT */
+
+.founder-intro-grid {
+
+  display: grid;
+
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 60px;
+
+  margin-bottom: 50px;
+
+}
+
+
+/* LEFT-ALIGNED HEADLINE */
+
+.founder-headline {
+
+  text-align: left;
+
+}
+
+.founder-headline h2 {
+
+  margin: 0;
+
+  font-size: clamp(30px, 3.5vw, 64px);
+
+  font-weight: 800;
+
+  line-height: 1.4;
+
+  letter-spacing: -0.035em;
+
+}
+
+.founder-headline h2 span {
+
+  display: block;
+
+}
+
+.founder-gold {
+
+  color: #e0bd78;
+
+}
+
+.founder-white {
+
+  color: #ffffff;
+
+}
+
+
+/* RIGHT-ALIGNED FOUNDER PORTRAIT */
+
+.founder-portrait {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  align-items: center;
+
+  width: 100%;
+
+}
+
+.founder-portrait img {
+
+  display: block;
+
+  width: 100%;
+
+  max-width: 410px;
+
+  height: auto;
+
+  object-fit: contain;
+
+  margin: 0 0 0 auto;
+
+  border-radius: 4px;
+
+}
+
+
+/* ITALICIZED FOUNDER QUOTE */
+
+.founder-statement {
+
+  width: 100%;
+
+  max-width: 1400px;
+
+  margin: 35px auto 25px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #f4dfb9;
+
+  font-size: clamp(24px, 2.8vw, 46px);
+
+  font-weight: 500;
+
+  font-style: italic;
+
+  line-height: 1.5;
+
+  text-align: center;
+
+  letter-spacing: -0.02em;
+
+}
+
+
+/* CENTERED SUPPORTING STATEMENT */
+
+.founder-supporting-text {
+
+  max-width: 1100px;
+
+  margin: 25px auto 40px;
+
+  color: #d4d4d4;
+
+  font-size: clamp(16px, 1.4vw, 22px);
+
+  font-weight: 400;
+
+  line-height: 1.8;
+
+  text-align: center;
+
+}
+
+
+/* RIGHT-ALIGNED FOUNDER SIGNATURE */
+
+.founder-signature {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  width: 100%;
+
+  margin-top: 35px;
+
+  text-align: right;
+
+}
+
+.founder-signature h3 {
+
+  color: #e0bd78;
+
+  font-size: clamp(24px, 2vw, 34px);
+
+  font-weight: 600;
+
+  margin: 0 0 8px;
+
+}
+
+.founder-signature p {
+
+  color: #ffffff;
+
+  font-size: 16px;
+
+  line-height: 1.6;
+
+  margin: 0;
+
+}
+
+.founder-signature span {
+
+  color: #e0bd78;
+
+  font-size: 14px;
+
+  letter-spacing: 1px;
+
+  margin-top: 8px;
+
+}
+
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 1024px) {
+
+  .founder-intro-grid {
+
+    gap: 30px;
+
+  }
+
+  .founder-portrait img {
+
+    max-width: 320px;
+
+  }
+
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+  .founder-section {
+
+    padding: 50px 0;
+
+  }
+
+  .founder-intro-grid {
+
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+
+  }
+
+  .founder-headline {
+
+    text-align: center;
+
+  }
+
+  .founder-headline h2 {
+
+    font-size: clamp(26px, 6vw, 42px);
+
+  }
+
+  .founder-portrait {
+
+    justify-content: center;
+
+  }
+
+  .founder-portrait img {
+
+    max-width: 280px;
+
+    margin: 0 auto;
+
+  }
+
+  .founder-statement {
+
+    font-size: 24px;
+
+    line-height: 1.6;
+
+  }
+
+  .founder-supporting-text {
+
+    font-size: 16px;
+
+  }
+
+  .founder-signature {
+
+    align-items: flex-end;
+
+    text-align: right;
+
+  }
+
+}
