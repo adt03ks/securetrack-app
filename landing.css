@@ -2847,3 +2847,778 @@ footer {
 
 }
 
+
+/* ===========================================
+   SECURETRACK OP
+   A SHIFT IN PERSPECTIVE
+=========================================== */
+
+.st-perspective {
+
+  --st-metal: linear-gradient(
+    115deg,
+    #8f6a34,
+    #dbba7d 24%,
+    #fff1ce 40%,
+    #aa8347 57%,
+    #efd6a3 80%,
+    #b99b62
+  );
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: clamp(50px, 7vw, 110px) 5%;
+
+  margin: 50px 0;
+
+  background:
+
+    radial-gradient(
+      ellipse at 90% 30%,
+      rgba(174, 141, 79, .12),
+      transparent 48%
+    ),
+
+    radial-gradient(
+      ellipse at 0% 65%,
+      rgba(70, 94, 108, .12),
+      transparent 50%
+    ),
+
+    linear-gradient(
+      145deg,
+      #16191d,
+      #08090b 45%,
+      #101216
+    );
+
+  border-top: 1px solid rgba(224, 189, 120, .25);
+  border-bottom: 1px solid rgba(224, 189, 120, .2);
+
+}
+
+/* Fine brushed architectural texture */
+
+.st-perspective::before {
+
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+
+  opacity: .23;
+
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0,
+    transparent 3px,
+    rgba(255, 255, 255, .018) 4px,
+    transparent 5px
+  );
+
+}
+
+.st-perspective-inner {
+
+  max-width: 1500px;
+  margin: 0 auto;
+
+}
+
+.st-perspective-eyebrow {
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  color: #e0bd78;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .22em;
+
+}
+
+.st-perspective-eyebrow > span {
+
+  width: 45px;
+  height: 1px;
+
+  background: var(--st-metal);
+
+  box-shadow: 0 0 12px #e0bd7866;
+
+}
+
+.st-perspective h2 {
+
+  font-size: clamp(36px, 5.5vw, 85px);
+
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.07;
+
+  margin: 24px 0;
+
+}
+
+.st-perspective h2 em,
+.st-perspective h3 em {
+
+  display: block;
+
+  font-style: normal;
+
+  color: #e0bd78;
+
+  background: var(--st-metal);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+}
+
+.st-perspective-intro {
+
+  max-width: 780px;
+
+  color: #c2c5cc;
+
+  font-size: clamp(17px, 1.8vw, 22px);
+
+  line-height: 1.8;
+
+}
+
+/* Interactive invitation */
+
+.st-perspective-invitation {
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 35px 0 16px;
+
+  color: #d8bf8b;
+
+  font-size: 10px;
+  letter-spacing: .18em;
+
+}
+
+.st-perspective-indicator {
+
+  width: 7px;
+  height: 7px;
+
+  background: #e0bd78;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 14px #e0bd78;
+
+}
+
+/* Precision-machined metal frame */
+
+.st-perspective-frame {
+
+  position: relative;
+
+  padding: 5px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #70634d,
+    #26292d 18%,
+    #bba078 38%,
+    #353735 55%,
+    #15171a 80%,
+    #8a744d
+  );
+
+  box-shadow:
+
+    0 35px 90px rgba(0, 0, 0, .55),
+
+    0 0 50px rgba(224, 189, 120, .05),
+
+    inset 0 1px 1px rgba(255, 255, 255, .4);
+
+}
+
+.st-perspective-stage {
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  aspect-ratio: 21 / 10;
+
+  border-radius: 8px;
+
+  background: #14171b;
+
+}
+
+/* Image comparison layers */
+
+.st-perspective-layer {
+
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+
+}
+
+.st-perspective-layer img {
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+}
+
+.st-perspective-before {
+
+  background: linear-gradient(
+    145deg,
+    #3c4149,
+    #15171b
+  );
+
+}
+
+.st-perspective-before img {
+
+  filter: saturate(.65) brightness(.88);
+
+}
+
+.st-perspective-after {
+
+  clip-path: inset(
+    0 0 0 var(--position)
+  );
+
+  background: radial-gradient(
+    ellipse at 65% 35%,
+    #59462a,
+    #11171b 65%
+  );
+
+}
+
+.st-perspective-layer::after {
+
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    0deg,
+    rgba(5, 6, 8, .88),
+    transparent 38%
+  );
+
+  pointer-events: none;
+
+}
+
+/* Cinematic image captions */
+
+.st-perspective-image-label {
+
+  position: absolute;
+
+  z-index: 2;
+
+  bottom: 6%;
+  left: 4%;
+
+  max-width: 43%;
+
+}
+
+.st-perspective-after
+.st-perspective-image-label {
+
+  left: auto;
+  right: 4%;
+
+  text-align: right;
+
+}
+
+.st-perspective-image-label span {
+
+  display: block;
+
+  margin-bottom: 10px;
+
+  color: #d0d0d0;
+
+  font-size: clamp(8px, .9vw, 12px);
+
+  letter-spacing: .12em;
+
+}
+
+.st-perspective-after
+.st-perspective-image-label span {
+
+  color: #f1d49b;
+
+}
+
+.st-perspective-image-label strong {
+
+  display: block;
+
+  color: #f4f1e9;
+
+  font-size: clamp(15px, 2.7vw, 38px);
+
+  font-weight: 500;
+  line-height: 1.2;
+
+}
+
+/* Reflective reveal divider */
+
+.st-perspective-divider {
+
+  position: absolute;
+
+  z-index: 5;
+
+  top: 0;
+  bottom: 0;
+  left: var(--position);
+
+  width: 2px;
+
+  background: linear-gradient(
+    0deg,
+    #957341,
+    #fff2d5,
+    #d8b675,
+    #fff1c9
+  );
+
+  box-shadow: 0 0 18px #e0bd7899;
+
+  pointer-events: none;
+
+}
+
+/* Tangible machined-metal control */
+
+.st-perspective-handle {
+
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 68px;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  border: 1px solid #fff0cb;
+
+  color: #231b0e;
+
+  background:
+
+    repeating-linear-gradient(
+      115deg,
+      transparent 0,
+      rgba(255, 255, 255, .035) 1px,
+      transparent 3px
+    ),
+
+    var(--st-metal);
+
+  box-shadow:
+
+    inset 0 2px 3px rgba(255, 255, 255, .65),
+
+    inset 0 -4px 9px rgba(60, 38, 9, .3),
+
+    0 8px 30px rgba(0, 0, 0, .65);
+
+}
+
+/* Invisible native slider controls the reveal */
+
+.st-perspective-slider {
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 10;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+
+  opacity: 0;
+
+  cursor: ew-resize;
+
+  touch-action: pan-y;
+
+}
+
+.st-perspective-stage:focus-within {
+
+  outline: 2px solid #e0bd78;
+
+  outline-offset: -4px;
+
+}
+
+.st-perspective-stage.is-sliding
+.st-perspective-handle {
+
+  box-shadow:
+
+    inset 0 2px 3px rgba(255, 255, 255, .65),
+
+    0 0 30px rgba(224, 189, 120, .45),
+
+    0 8px 30px rgba(0, 0, 0, .65);
+
+}
+
+/* Direct navigation to either environment */
+
+.st-perspective-controls {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-top: 20px;
+
+}
+
+.st-perspective-controls button {
+
+  padding: 10px 0;
+
+  color: #d3d5d8;
+
+  background: none;
+  border: none;
+
+  font-size: 13px;
+
+  transition: color .3s ease;
+
+}
+
+.st-perspective-controls button:hover {
+
+  color: #e0bd78;
+
+}
+
+.st-perspective-drag {
+
+  color: #dfc18b;
+
+  font-size: 11px;
+
+  letter-spacing: .05em;
+
+  text-align: center;
+
+}
+
+.st-perspective-disclaimer {
+
+  margin-top: 12px;
+
+  color: #a2a5aa;
+
+  font-size: 11px;
+
+  text-align: center;
+
+}
+
+/* Editorial narrative: no additional boxes */
+
+.st-perspective-narrative {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: clamp(30px, 6vw, 100px);
+
+  margin-top: 65px;
+
+}
+
+.st-perspective-narrative article {
+
+  padding-top: 25px;
+
+  border-top: 1px solid #b99b6255;
+
+}
+
+.st-perspective-caption {
+
+  color: #d4b77e;
+
+  font-size: 10px;
+
+  letter-spacing: .15em;
+
+}
+
+.st-perspective-narrative h3 {
+
+  margin: 20px 0;
+
+  font-size: clamp(25px, 3vw, 43px);
+
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+
+}
+
+.st-perspective-narrative p {
+
+  color: #c2c5cc;
+
+  font-size: clamp(15px, 1.4vw, 18px);
+
+  line-height: 1.85;
+
+}
+
+/* Final business statement */
+
+.st-perspective-closing {
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 30px;
+
+  border-top: 1px solid #b99b6244;
+
+  padding-top: 35px;
+  margin-top: 40px;
+
+}
+
+.st-perspective-closing h3 {
+
+  font-size: clamp(26px, 3.2vw, 46px);
+
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.25;
+
+  margin-bottom: 14px;
+
+}
+
+.st-perspective-closing p {
+
+  color: #bfc1c7;
+
+  margin-bottom: 0;
+
+}
+
+.st-perspective-cta {
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px 26px;
+
+  border: 1px solid #f1d9ad;
+
+  border-radius: 4px;
+
+  color: #131009;
+
+  background: var(--st-metal);
+
+  font-weight: 700;
+
+  font-size: 14px;
+
+  box-shadow:
+
+    inset 0 1px 1px rgba(255, 255, 255, .6),
+
+    0 10px 30px rgba(224, 189, 120, .12);
+
+  transition: transform .3s ease,
+              box-shadow .3s ease;
+
+}
+
+.st-perspective-cta:hover {
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 35px
+              rgba(224, 189, 120, .24);
+
+}
+
+/* Responsive presentation */
+
+@media (max-width: 850px) {
+
+  .st-perspective-stage {
+
+    aspect-ratio: 16 / 10;
+
+  }
+
+  .st-perspective-closing {
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+  }
+
+  .st-perspective-drag {
+
+    max-width: 160px;
+
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .st-perspective {
+
+    padding: 45px 4%;
+
+  }
+
+  .st-perspective-stage {
+
+    aspect-ratio: 4 / 3;
+
+  }
+
+  .st-perspective-handle {
+
+    width: 48px;
+    height: 48px;
+
+  }
+
+  .st-perspective-controls {
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+  }
+
+  .st-perspective-drag {
+
+    order: -1;
+
+    width: 100%;
+    max-width: none;
+
+    margin-bottom: 8px;
+
+  }
+
+  .st-perspective-controls button {
+
+    font-size: 11px;
+
+  }
+
+  .st-perspective-narrative {
+
+    grid-template-columns: 1fr;
+
+    margin-top: 35px;
+
+  }
+
+  .st-perspective-image-label span {
+
+    font-size: 8px;
+
+  }
+
+  .st-perspective-cta {
+
+    width: 100%;
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .st-perspective * {
+
+    transition: none !important;
+    animation: none !important;
+
+  }
+
+  .st-perspective-cta:hover {
+
+    transform: none;
+
+  }
+
+}
