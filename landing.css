@@ -644,7 +644,7 @@ header nav a {
 
   transition: opacity 0.45s ease;
 
-  mixmix-blend-mode: normal;-blend-mode: screen;
+ mix-blend-mode: screen;
 
 }
 
