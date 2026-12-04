@@ -1,0 +1,2639 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Business Value | SecureTrack OP</title>
+
+<meta name="description" content="Discover how SecureTrack OP helps organizations strengthen accountability, improve efficiency, protect resources and lead with confidence.">
+
+<style>
+
+/* ========================================
+   SECURETRACK OP — GLOBAL DESIGN
+======================================== */
+
+:root {
+    --black: #090a0c;
+    --dark: #101113;
+    --card: #151619;
+    --gold: #dfbd79;
+    --gold-light: #f2dca9;
+    --white: #f8f8f6;
+    --muted: #bfc0c3;
+    --border: rgba(223,189,121,.20);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+.container {
+    width: min(1240px, 88%);
+    margin: auto;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+    line-height: 1.05;
+}
+
+h1 {
+    font-size: clamp(58px, 8vw, 112px);
+    letter-spacing: -6px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: clamp(36px, 5vw, 66px);
+    letter-spacing: -3px;
+    margin-bottom: 26px;
+}
+
+h3 {
+    font-size: 23px;
+    margin-bottom: 16px;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.section {
+    padding: 110px 0;
+}
+
+.section-dark {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,.05);
+    border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 24px;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(
+        110deg,
+        var(--gold-light),
+        var(--gold)
+    );
+    color: var(--black);
+    transition: all .3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(223,189,121,.18);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.35);
+    color: var(--white);
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,10,12,.96);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+nav {
+    min-height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.logo small {
+    display: block;
+    font-size: 7px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-links .btn:hover {
+    color: var(--black);
+}
+
+.nav-links .btn-outline:hover {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    padding: 10px 15px;
+}
+
+
+/* ========================================
+   CINEMATIC HERO
+======================================== */
+
+.hero {
+    position: relative;
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--black);
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -3;
+    animation: cinematicZoom 24s ease-in-out infinite alternate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(9,10,12,.98) 0%,
+        rgba(9,10,12,.84) 35%,
+        rgba(9,10,12,.30) 75%,
+        rgba(9,10,12,.15) 100%
+    );
+    z-index: -2;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 65%,
+        var(--black)
+    );
+    z-index: -1;
+}
+
+.hero-content {
+    padding: 100px 0;
+}
+
+.hero-content p {
+    max-width: 580px;
+    font-size: 17px;
+}
+
+.hero-label {
+    position: absolute;
+    bottom: 28px;
+    right: 6%;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+@keyframes cinematicZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+
+/* ========================================
+   GOLD BRAND STRIP
+======================================== */
+
+.brand-strip {
+    background: linear-gradient(
+        90deg,
+        #b38c48,
+        #f2d399,
+        #c8a05e
+    );
+    padding: 13px 0;
+    overflow: hidden;
+    color: #090a0c;
+}
+
+.brand-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 35s linear infinite;
+}
+
+.brand-track span {
+    white-space: nowrap;
+    padding-right: 30px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+
+/* ========================================
+   CINEMATIC IMAGE PANELS
+======================================== */
+
+.image-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 25px 70px rgba(0,0,0,.3);
+}
+
+.image-frame img {
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.image-frame:hover img {
+    transform: scale(1.045);
+}
+
+.image-label {
+    background: #131416;
+    padding: 14px 20px;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   FEATURE CARDS
+======================================== */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 42px;
+}
+
+.feature-card {
+    position: relative;
+    min-height: 210px;
+    padding: 32px;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: linear-gradient(
+        145deg,
+        #232119,
+        #141518 65%
+    );
+    transition: all .4s ease;
+}
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--gold),
+        transparent
+    );
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+.feature-card h3 {
+    color: var(--gold);
+}
+
+.feature-card p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.feature-symbol {
+    color: var(--gold);
+    font-size: 32px;
+    display: block;
+    margin-bottom: 22px;
+}
+
+.statement {
+    margin-top: 45px;
+    padding: 32px;
+    text-align: center;
+    border: 1px solid var(--border);
+    background: linear-gradient(
+        120deg,
+        rgba(223,189,121,.09),
+        rgba(223,189,121,.025)
+    );
+    border-radius: 6px;
+    font-size: clamp(20px, 3vw, 31px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+/* ========================================
+   INTERACTIVE INTELLIGENCE DASHBOARD
+======================================== */
+
+.dashboard {
+    background: #121315;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 35px;
+    margin-top: 40px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.35);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 25px;
+}
+
+.demo-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 14px var(--gold);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .4; }
+}
+
+.chart-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.chart-tab {
+    background: #202124;
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 20px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.chart-tab.active {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 700;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.metric {
+    padding: 25px;
+    background: #1b1c1f;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.metric-value {
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 800;
+    color: var(--gold);
+    display: block;
+    line-height: 1.4;
+}
+
+.metric-note {
+    color: #aaa;
+    font-size: 11px;
+}
+
+.chart-container {
+    background: #0d0e10;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.06);
+    padding: 20px;
+}
+
+#performanceChart {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.legend-line {
+    display: inline-block;
+    width: 30px;
+    border-top: 3px solid var(--gold);
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.legend-projection {
+    border-top: 3px dashed #d3d3d3;
+}
+
+.projection-control {
+    margin-top: 30px;
+    padding: 25px;
+    background: #1b1c1f;
+    border-radius: 6px;
+}
+
+.slider-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold);
+    cursor: pointer;
+}
+
+.disclaimer {
+    font-size: 11px;
+    color: #a0a0a3;
+    margin-top: 22px;
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   BUSINESS EFFICIENCY CALCULATOR
+======================================== */
+
+.calculator {
+    background: linear-gradient(
+        140deg,
+        #1d1a14,
+        #131416
+    );
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 35px;
+}
+
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: #090a0c;
+    color: var(--white);
+    border-radius: 4px;
+}
+
+.calculator-result {
+    padding-top: 25px;
+    margin-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+.result-value {
+    color: var(--gold);
+    font-size: clamp(35px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+
+/* ========================================
+   ORGANIZATIONAL SCALE
+======================================== */
+
+.business-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 45px;
+}
+
+.business-card {
+    position: relative;
+    min-height: 400px;
+    border-radius: 7px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    isolation: isolate;
+}
+
+.business-card img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform .7s ease;
+}
+
+.business-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 10%,
+        rgba(9,10,12,.55) 45%,
+        rgba(9,10,12,.98) 100%
+    );
+    z-index: -1;
+}
+
+.business-card:hover img {
+    transform: scale(1.07);
+}
+
+.business-content {
+    padding: 27px;
+}
+
+.business-content .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.business-content p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   FOUNDER'S MESSAGE
+======================================== */
+
+.founder-section {
+    background: radial-gradient(
+        ellipse at left,
+        #241d12,
+        #101113 65%
+    );
+}
+
+.founder-quote {
+    font-size: clamp(25px, 3.5vw, 39px);
+    line-height: 1.3;
+    letter-spacing: -1px;
+    border-left: 3px solid var(--gold);
+    padding-left: 30px;
+    color: var(--gold-light);
+    margin: 20px 0 30px;
+}
+
+.founder-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.founder-role {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+
+/* ========================================
+   CLOSING EXPERIENCE
+======================================== */
+
+.closing {
+    text-align: center;
+    padding: 125px 0;
+    background: radial-gradient(
+        ellipse at bottom,
+        #34291a,
+        #090a0c 70%
+    );
+}
+
+.closing p {
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+.closing .actions {
+    justify-content: center;
+}
+
+footer {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 45px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-description {
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+
+/* ========================================
+   SCROLL REVEAL
+======================================== */
+
+.js-enabled .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.js-enabled .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media(max-width: 950px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        padding: 25px 6%;
+        background: #101113;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .business-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .business-card {
+        min-height: 370px;
+    }
+
+    .section {
+        padding: 75px 0;
+    }
+}
+
+@media(max-width: 600px) {
+
+    h1 {
+        font-size: 58px;
+        letter-spacing: -3px;
+    }
+
+    h2 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero {
+        min-height: 680px;
+    }
+
+    .hero-image {
+        object-position: 65% center;
+    }
+
+    .hero::before {
+        background: rgba(9,10,12,.70);
+    }
+
+    .feature-grid,
+    .metrics,
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard,
+    .calculator {
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .chart-container {
+        padding: 5px;
+    }
+
+    .feature-card {
+        min-height: auto;
+    }
+
+    .hero-label {
+        display: none;
+    }
+
+    .closing {
+        padding: 80px 0;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js-enabled .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <nav class="container">
+
+        <a class="logo" href="/">
+            SECURE<span class="gold">TRACK</span> OP
+            <small>
+                CONNECTED OPERATIONS. CONFIDENT LEADERSHIP.
+            </small>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-expanded="false"
+            aria-controls="navLinks">
+            Menu
+        </button>
+
+        <div class="nav-links" id="navLinks">
+
+            <a href="/">Home</a>
+
+            <a href="/#platform">Platform</a>
+
+            <a href="/#industries">Industries</a>
+
+            <a href="#business-value"
+               class="gold"
+               aria-current="page">
+                Business Value
+            </a>
+
+            <a href="/our-vision.html">
+                Our Vision
+            </a>
+
+            <a href="/login"
+               class="btn btn-outline">
+                Client Login ↗
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main>
+
+<!-- CINEMATIC HERO -->
+
+<section class="hero" id="business-value">
+
+    <img
+        class="hero-image"
+        src="/images/business-boardroom.webp"
+        alt="Executive leadership team reviewing operational intelligence in a corporate boardroom"
+        fetchpriority="high">
+
+    <div class="container hero-content">
+
+        <div class="eyebrow">
+            Intelligence that moves business forward
+        </div>
+
+        <h1>
+            Know your<br>
+            business.<br>
+            <span class="gold">
+                Own your future.
+            </span>
+        </h1>
+
+        <p>
+            You are the expert in your business.
+            SecureTrack OP helps put the information you need
+            within reach, empowering you to lead with clarity,
+            stay prepared and make decisions with confidence.
+        </p>
+
+        <p>
+            From the business you're building to the
+            enterprise you're leading.
+        </p>
+
+        <div class="actions">
+
+            <a href="#leadership" class="btn">
+                Discover the difference ↘
+            </a>
+
+            <a href="/request-demo"
+               class="btn btn-outline">
+                Request a personalized demo ↗
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-label">
+        INTELLIGENCE WITH PURPOSE
+    </div>
+
+</section>
+
+
+<!-- SIGNATURE BRAND STRIP -->
+
+<div class="brand-strip">
+
+    <div class="brand-track">
+
+        <span>
+            EFFICIENCY ◆ ACCOUNTABILITY ◆ INTELLIGENCE ◆
+            CONNECTIVITY ◆ CONFIDENCE ◆
+            INNOVATION ◆
+        </span>
+
+        <span aria-hidden="true">
+            EFFICIENCY ◆ ACCOUNTABILITY ◆ INTELLIGENCE ◆
+            CONNECTIVITY ◆ CONFIDENCE ◆
+            INNOVATION ◆
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- LEADERSHIP INTELLIGENCE -->
+
+<section class="section" id="leadership">
+
+    <div class="container split reveal">
+
+        <div class="image-frame">
+
+            <img
+                src="/images/business-boardroom.webp"
+                alt="Business leaders discussing performance charts and organizational strategy"
+                loading="lazy">
+
+            <div class="image-label">
+                Prepared leadership. Informed decisions.
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="eyebrow">
+                Leadership starts with knowing
+            </div>
+
+            <h2>
+                Be the expert.<br>
+                <span class="gold">
+                    Never lead in the dark.
+                </span>
+            </h2>
+
+            <p>
+                Nobody knows your organization like you do.
+                But expertise alone is not enough when
+                information is scattered, updates are delayed
+                or important details are overlooked.
+            </p>
+
+            <p>
+                Being prepared is a fundamental part of
+                maintaining success. Knowing what is happening,
+                understanding where your organization stands
+                and recognizing what needs attention can
+                make the difference between reacting to a
+                problem and addressing it proactively.
+            </p>
+
+            <p>
+                SecureTrack OP brings essential operational
+                information, people, resources and
+                responsibilities together, helping authorized
+                leaders stay informed as activity is recorded.
+            </p>
+
+            <h3 class="gold">
+                Your expertise. Empowered by intelligence.
+            </h3>
+
+            <a href="#meetings" class="btn">
+                Lead with greater clarity ↘
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PURPOSEFUL MEETINGS -->
+
+<section class="section section-dark" id="meetings">
+
+    <div class="container reveal">
+
+        <div class="eyebrow">
+            The power of purposeful meetings
+        </div>
+
+        <h2>
+            Less reporting.<br>
+            <span class="gold">
+                More meaningful decisions.
+            </span>
+        </h2>
+
+        <p style="max-width: 800px;">
+            Meetings should move an organization forward,
+            not be spent gathering information that could
+            have been available beforehand.
+        </p>
+
+        <p style="max-width: 800px;">
+            SecureTrack OP helps create a more connected
+            leadership experience, where relevant operational
+            information can support meaningful discussions,
+            interactive collaboration and informed
+            decision-making.
+        </p>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+
+                <span class="feature-symbol">◎</span>
+
+                <h3>Walk in prepared.</h3>
+
+                <p>
+                    Review available operational activity,
+                    outstanding responsibilities, resource
+                    accountability and requests before your
+                    meeting begins.
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <span class="feature-symbol">◇</span>
+
+                <h3>Make the conversation count.</h3>
+
+                <p>
+                    Spend less time collecting routine updates
+                    and more time discussing performance,
+                    opportunities, challenges and solutions.
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <span class="feature-symbol">↔</span>
+
+                <h3>Connect the right people.</h3>
+
+                <p>
+                    Support collaboration across departments
+                    by bringing authorized teams and
+                    decision-makers together around shared
+                    operational information.
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <span class="feature-symbol">↗</span>
+
+                <h3>Leave with direction.</h3>
+
+                <p>
+                    Clarify responsibilities, establish next
+                    steps and maintain accountability so
+                    future conversations can build upon
+                    previous progress.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="statement">
+
+            Don't spend your meetings finding answers.
+
+            <br>
+
+            <span class="gold">
+                Spend them deciding what comes next.
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BUSINESS VALUE -->
+
+<section class="section" id="efficiency">
+
+    <div class="container split reveal">
+
+        <div>
+
+            <div class="eyebrow">
+                The business of operating better
+            </div>
+
+            <h2>
+                Every minute matters.<br>
+                Every dollar matters.<br>
+
+                <span class="gold">
+                    Every decision matters.
+                </span>
+            </h2>
+
+            <p>
+                Operational inefficiencies don't always
+                appear as a single major expense.
+            </p>
+
+            <p>
+                They accumulate through repetitive tasks,
+                unnecessary follow-ups, misplaced resources,
+                disconnected communication and time spent
+                searching for information.
+            </p>
+
+            <p>
+                SecureTrack OP helps organizations address
+                these challenges through simpler processes,
+                improved visibility and a more accountable
+                operational environment.
+            </p>
+
+            <p class="gold">
+                Recover time. Protect resources.
+                Strengthen accountability.
+            </p>
+
+        </div>
+
+        <div class="image-frame">
+
+            <img
+                src="/images/business-analytics.webp"
+                alt="Laptop displaying performance analytics and projected business trends"
+                loading="lazy">
+
+            <div class="image-label">
+                Turn information into opportunity.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTERACTIVE ANALYTICS -->
+
+<section class="section section-dark" id="analytics">
+
+    <div class="container reveal">
+
+        <div class="eyebrow">
+            From information to intelligence
+        </div>
+
+        <h2>
+            See the direction.<br>
+
+            <span class="gold">
+                Shape the outcome.
+            </span>
+        </h2>
+
+        <p style="max-width: 800px;">
+            Understanding where you have been, where you
+            stand and where you could be heading is essential
+            to meaningful strategic planning.
+        </p>
+
+        <p style="max-width: 800px;">
+            Our vision is to make operational information
+            easier to access as activity occurs, and to
+            support leadership with meaningful charts,
+            performance trends and data-driven planning.
+            Explore how interactive reporting and projected
+            scenarios could strengthen your next business
+            decision.
+        </p>
+
+        <div class="dashboard">
+
+            <div class="dashboard-header">
+
+                <div>
+
+                    <div class="eyebrow"
+                         style="margin-bottom: 8px;">
+                        SECURETRACK OP
+                    </div>
+
+                    <h3 style="margin-bottom:0;">
+                        Business Intelligence
+                    </h3>
+
+                </div>
+
+                <div class="demo-status">
+
+                    <span class="status-dot"></span>
+
+                    INTERACTIVE DEMONSTRATION
+
+                </div>
+
+            </div>
+
+            <div class="chart-tabs"
+                 role="group"
+                 aria-label="Select performance metric">
+
+                <button
+                    class="chart-tab active"
+                    data-metric="efficiency"
+                    aria-pressed="true">
+                    Efficiency
+                </button>
+
+                <button
+                    class="chart-tab"
+                    data-metric="accountability"
+                    aria-pressed="false">
+                    Accountability
+                </button>
+
+                <button
+                    class="chart-tab"
+                    data-metric="resources"
+                    aria-pressed="false">
+                    Resource Utilization
+                </button>
+
+            </div>
+
+            <div class="metrics">
+
+                <div class="metric">
+
+                    <span class="metric-label">
+                        Current performance
+                    </span>
+
+                    <span class="metric-value"
+                          id="currentValue">
+                        70%
+                    </span>
+
+                    <span class="metric-note">
+                        Illustrative current position
+                    </span>
+
+                </div>
+
+                <div class="metric">
+
+                    <span class="metric-label">
+                        Projected trajectory
+                    </span>
+
+                    <span class="metric-value"
+                          id="projectedValue">
+                        79%
+                    </span>
+
+                    <span class="metric-note">
+                        Adjustable future scenario
+                    </span>
+
+                </div>
+
+                <div class="metric">
+
+                    <span class="metric-label">
+                        Potential improvement
+                    </span>
+
+                    <span class="metric-value"
+                          id="improvementValue">
+                        +9 pts
+                    </span>
+
+                    <span class="metric-note">
+                        Based on selected assumptions
+                    </span>
+
+                </div>
+
+            </div>
+
+            <h3 id="chartTitle">
+                Operational Efficiency
+            </h3>
+
+            <div class="chart-container">
+
+                <svg
+                    id="performanceChart"
+                    viewBox="0 0 760 330"
+                    role="img"
+                    aria-label="Illustrative performance trend">
+                </svg>
+
+                <div class="chart-legend">
+
+                    <span>
+                        <i class="legend-line"></i>
+                        Historical performance
+                    </span>
+
+                    <span>
+                        <i class="legend-line legend-projection"></i>
+                        Projected scenario
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="projection-control">
+
+                <div class="slider-heading">
+
+                    <label for="projectionSlider">
+                        Assumed monthly improvement
+                    </label>
+
+                    <strong class="gold"
+                            id="sliderValue">
+                        3 percentage points
+                    </strong>
+
+                </div>
+
+                <input
+                    type="range"
+                    id="projectionSlider"
+                    min="0"
+                    max="10"
+                    value="3"
+                    step="1">
+
+            </div>
+
+            <p id="chartDescription"
+               aria-live="polite"
+               style="margin-top: 20px;">
+            </p>
+
+            <p class="disclaimer">
+
+                Interactive demonstration using fictional
+                performance data. Projections apply a
+                user-selected linear improvement assumption
+                and are capped at 100%. This demonstration
+                is not connected to live organizational
+                records and does not represent guaranteed
+                results or an existing production
+                forecasting capability.
+
+            </p>
+
+        </div>
+
+        <div class="statement">
+
+            Understand the past.
+            Recognize the present.
+
+            <br>
+
+            <span class="gold">
+                Prepare for the future.
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BUSINESS EFFICIENCY CALCULATOR -->
+
+<section class="section" id="business-calculator">
+
+    <div class="container split reveal">
+
+        <div>
+
+            <div class="eyebrow">
+                Make the value measurable
+            </div>
+
+            <h2>
+                What is inefficiency<br>
+
+                <span class="gold">
+                    costing your business?
+                </span>
+            </h2>
+
+            <p>
+                Even small inefficiencies can create
+                substantial costs when repeated across
+                employees, departments and everyday
+                responsibilities.
+            </p>
+
+            <p>
+                Explore the potential labor value of
+                recovering time currently spent on
+                repetitive administrative activity,
+                unnecessary follow-ups and disconnected
+                processes.
+            </p>
+
+            <h3 class="gold">
+                Better processes. Greater opportunity.
+            </h3>
+
+        </div>
+
+        <div class="calculator">
+
+            <div class="eyebrow">
+                Business Value Calculator
+            </div>
+
+            <div class="input-grid">
+
+                <div class="form-group">
+
+                    <label for="employees">
+                        Affected employees
+                    </label>
+
+                    <input
+                        type="number"
+                        id="employees"
+                        value="25"
+                        min="0">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="minutes">
+                        Daily minutes potentially recovered
+                    </label>
+
+                    <input
+                        type="number"
+                        id="minutes"
+                        value="20"
+                        min="0"
+                        max="1440">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="laborCost">
+                        Hourly labor cost ($)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="laborCost"
+                        value="30"
+                        min="0"
+                        step=".01">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="workDays">
+                        Annual working days
+                    </label>
+
+                    <input
+                        type="number"
+                        id="workDays"
+                        value="250"
+                        min="0"
+                        max="366">
+
+                </div>
+
+            </div>
+
+            <div class="calculator-result"
+                 aria-live="polite">
+
+                <div class="metric-label">
+                    Potential annual labor value recovered
+                </div>
+
+                <div class="result-value"
+                     id="annualSavings">
+                    $62,500
+                </div>
+
+                <p id="hoursRecovered">
+                    Potential productive hours recovered
+                </p>
+
+            </div>
+
+            <p class="disclaimer">
+
+                Illustrative estimate based on your inputs.
+                Recovered labor value is not necessarily
+                a reduction in payroll expense.
+                Actual results will vary.
+                Implementation costs are not included.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ORGANIZATIONAL SCALABILITY -->
+
+<section class="section section-dark" id="organizations">
+
+    <div class="container reveal">
+
+        <div class="eyebrow">
+            Built around your business
+        </div>
+
+        <h2>
+            Different scales.<br>
+
+            <span class="gold">
+                The same commitment to excellence.
+            </span>
+        </h2>
+
+        <p style="max-width: 780px;">
+
+            Regardless of the size of your organization,
+            the fundamentals of success remain the same:
+            efficient processes, accountable people,
+            protected resources and informed leadership.
+
+        </p>
+
+        <div class="business-grid">
+
+            <article class="business-card">
+
+                <img
+                    src="/images/business-entrepreneur.webp"
+                    alt="Entrepreneur managing a growing small business"
+                    loading="lazy">
+
+                <div class="business-content">
+
+                    <div class="eyebrow">
+                        Entrepreneurs & Small Businesses
+                    </div>
+
+                    <h3>Build smarter.</h3>
+
+                    <p>
+                        Create structure from the beginning.
+                        Organize responsibilities, protect
+                        resources and establish a foundation
+                        that supports sustainable growth.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="business-card">
+
+                <img
+                    src="/images/business-growth.webp"
+                    alt="Department managers collaborating on business operations"
+                    loading="lazy">
+
+                <div class="business-content">
+
+                    <div class="eyebrow">
+                        Growing Organizations
+                    </div>
+
+                    <h3>Grow with control.</h3>
+
+                    <p>
+                        Connect teams, strengthen coordination
+                        and maintain operational visibility
+                        as your organization and its
+                        responsibilities expand.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <article class="business-card">
+
+                <img
+                    src="/images/business-boardroom.webp"
+                    alt="Corporate enterprise leadership reviewing business performance"
+                    loading="lazy">
+
+                <div class="business-content">
+
+                    <div class="eyebrow">
+                        Corporations & Enterprises
+                    </div>
+
+                    <h3>
+                        Lead with greater visibility.
+                    </h3>
+
+                    <p>
+                        Support consistent operational
+                        processes, strengthen accountability
+                        across departments and provide
+                        leadership with better access to
+                        decision-supporting information.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="statement gold">
+
+            Operational excellence has no size requirement.
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MOBILE LEADERSHIP -->
+
+<section class="section">
+
+    <div class="container split reveal">
+
+        <div class="image-frame">
+
+            <img
+                src="/images/business-mobile.webp"
+                alt="Business executive accessing operational information from a smartphone"
+                loading="lazy">
+
+            <div class="image-label">
+                Your operations. Within reach.
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="eyebrow">
+                Leadership without limitations
+            </div>
+
+            <h2>
+
+                You don't have to<br>
+                be everywhere.
+
+                <br>
+
+                <span class="gold">
+                    To know what matters.
+                </span>
+
+            </h2>
+
+            <p>
+                Your business doesn't stop when you leave
+                the office. Neither should your ability
+                to stay informed.
+            </p>
+
+            <p>
+                SecureTrack OP brings essential operational
+                information within reach, helping authorized
+                personnel review responsibilities, requests,
+                equipment accountability and documented
+                activity from compatible devices.
+            </p>
+
+            <p>
+                Whether you delegate responsibilities or
+                manage them yourself, maintain a clearer
+                understanding of the people, processes
+                and resources that drive your organization.
+            </p>
+
+            <h3 class="gold">
+                Be connected. Without being tied down.
+            </h3>
+
+            <a href="/request-demo" class="btn">
+                Discover what's possible ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOUNDER'S MESSAGE -->
+
+<section class="section founder-section">
+
+    <div class="container split reveal">
+
+        <div>
+
+            <div class="eyebrow">
+                The vision behind the technology
+            </div>
+
+            <h2>
+
+                Technology should<br>
+                empower
+
+                <span class="gold">
+                    the expert in you.
+                </span>
+
+            </h2>
+
+            <p>
+                SecureTrack OP was created around a simple
+                belief: technology should make leading an
+                organization easier, not more complicated.
+            </p>
+
+            <a href="/our-vision.html"
+               class="btn btn-outline">
+
+                Discover Our Vision ↗
+
+            </a>
+
+        </div>
+
+        <div>
+
+            <blockquote class="founder-quote">
+
+                “You should never have to spend your time
+                wondering what is happening in the business
+                you work so hard to build.”
+
+            </blockquote>
+
+            <p>
+                I believe every organization deserves the
+                opportunity to operate with clarity,
+                efficiency and confidence.
+            </p>
+
+            <p>
+                My vision for SecureTrack OP is to make
+                the important visible, the complicated
+                easier and leadership more purposeful.
+                To give people the opportunity to spend
+                less time worrying about the unknown and
+                more time creating meaningful success.
+            </p>
+
+            <div class="founder-name">
+                Angela Speights
+            </div>
+
+            <div class="founder-role">
+                Founder & Chief Executive Officer
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CALL TO ACTION -->
+
+<section class="closing">
+
+    <div class="container reveal">
+
+        <div class="eyebrow">
+            The future belongs to informed leaders
+        </div>
+
+        <h2>
+
+            Less uncertainty.<br>
+            Less wasted time.<br>
+
+            <span class="gold">
+                More possibility.
+            </span>
+
+        </h2>
+
+        <p>
+
+            Your people. Your resources. Your responsibilities.
+            Your operational intelligence.
+
+        </p>
+
+        <h3 class="gold">
+            All within reach.
+        </h3>
+
+        <p>
+
+            Discover how SecureTrack OP could help your
+            organization simplify processes, strengthen
+            accountability and create a smarter way to operate.
+
+        </p>
+
+        <div class="actions">
+
+            <a href="/request-demo" class="btn">
+                Request a personalized demo ↗
+            </a>
+
+            <a href="/" class="btn btn-outline">
+                Return to homepage
+            </a>
+
+            <a href="/login" class="btn btn-outline">
+                Client Login
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container footer-content">
+
+        <div>
+
+            <a href="/" class="logo">
+
+                SECURE<span class="gold">TRACK</span> OP
+
+            </a>
+
+            <p class="footer-description">
+
+                An OmniPresence Branding, LLC Company
+
+                <br>
+
+                Know more. Connect better.
+                Lead with confidence.
+
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="/">Home</a>
+
+            <a href="/#platform">Platform</a>
+
+            <a href="/#industries">Industries</a>
+
+            <a href="/business-value.html">
+                Business Value
+            </a>
+
+            <a href="/our-vision.html">
+                Our Vision
+            </a>
+
+            <a href="/request-demo">
+                Request a Demo
+            </a>
+
+            <a href="/login">
+                Client Login
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+
+    const isOpen =
+        navLinks.classList.toggle("open");
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        navLinks.classList.remove("open");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    });
+
+});
+
+
+/* ========================================
+   SCROLL REVEAL ANIMATIONS
+======================================== */
+
+if ("IntersectionObserver" in window) {
+
+    document.documentElement.classList.add(
+        "js-enabled"
+    );
+
+    const revealObserver =
+        new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    revealObserver.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.08
+        });
+
+    document.querySelectorAll(".reveal")
+        .forEach(element => {
+
+            revealObserver.observe(element);
+
+        });
+
+}
+
+
+/* ========================================
+   INTERACTIVE BUSINESS ANALYTICS
+   ILLUSTRATIVE DATA
+======================================== */
+
+const metricData = {
+
+    efficiency: {
+
+        title: "Operational Efficiency",
+
+        values: [48, 53, 52, 61, 65, 70],
+
+        description:
+            "Explore how improving operational processes " +
+            "could support greater efficiency and " +
+            "recover productive time."
+
+    },
+
+    accountability: {
+
+        title: "Workforce Accountability",
+
+        values: [57, 59, 66, 64, 73, 79],
+
+        description:
+            "Explore how clearer responsibilities " +
+            "and documented operational activity " +
+            "could support stronger accountability."
+
+    },
+
+    resources: {
+
+        title: "Resource Utilization",
+
+        values: [44, 50, 58, 57, 62, 68],
+
+        description:
+            "Explore how improved resource visibility " +
+            "could support more effective allocation " +
+            "and reduce avoidable waste."
+
+    }
+
+};
+
+let activeMetric = "efficiency";
+
+const projectionSlider =
+    document.getElementById("projectionSlider");
+
+const performanceChart =
+    document.getElementById("performanceChart");
+
+function renderChart() {
+
+    const metric =
+        metricData[activeMetric];
+
+    const historical =
+        metric.values;
+
+    const current =
+        historical[historical.length - 1];
+
+    const improvement =
+        Number(projectionSlider.value);
+
+    const future = [1, 2, 3].map(period =>
+
+        Math.min(
+            100,
+            current + improvement * period
+        )
+
+    );
+
+    const finalProjection =
+        future[future.length - 1];
+
+    const improvementTotal =
+        finalProjection - current;
+
+    document.getElementById("currentValue")
+        .textContent = current + "%";
+
+    document.getElementById("projectedValue")
+        .textContent = finalProjection + "%";
+
+    document.getElementById("improvementValue")
+        .textContent = "+" + improvementTotal + " pts";
+
+    document.getElementById("sliderValue")
+        .textContent =
+            improvement + " percentage points";
+
+    document.getElementById("chartTitle")
+        .textContent = metric.title;
+
+    document.getElementById("chartDescription")
+        .textContent = metric.description;
+
+    const x = index => 60 + index * 82;
+
+    const y = value => 280 - value * 2.4;
+
+    let chart = `
+
+        <defs>
+
+            <linearGradient id="areaGradient"
+                x1="0" y1="0" x2="0" y2="1">
+
+                <stop offset="0%"
+                    stop-color="#dfbd79"
+                    stop-opacity=".25"/>
+
+                <stop offset="100%"
+                    stop-color="#dfbd79"
+                    stop-opacity="0"/>
+
+            </linearGradient>
+
+        </defs>
+
+        <rect
+            x="${x(5)}"
+            y="40"
+            width="246"
+            height="240"
+            fill="#dfbd79"
+            opacity=".045"/>
+
+    `;
+
+    [0, 25, 50, 75, 100].forEach(value => {
+
+        chart += `
+
+            <line
+                x1="60"
+                x2="716"
+                y1="${y(value)}"
+                y2="${y(value)}"
+                stroke="#303135"
+                stroke-width="1"/>
+
+            <text
+                x="45"
+                y="${y(value) + 4}"
+                fill="#aaaaaa"
+                font-size="12"
+                text-anchor="end">
+
+                ${value}%
+
+            </text>
+
+        `;
+
+    });
+
+    const historyPoints =
+        historical.map((value, index) =>
+
+            `${x(index)},${y(value)}`
+
+        ).join(" ");
+
+    const projectedPoints =
+        [current, ...future].map((value, index) =>
+
+            `${x(index + 5)},${y(value)}`
+
+        ).join(" ");
+
+    chart += `
+
+        <polygon
+            points="${x(0)},280
+                    ${historyPoints}
+                    ${x(5)},280"
+            fill="url(#areaGradient)"/>
+
+        <line
+            x1="${x(5)}"
+            x2="${x(5)}"
+            y1="40"
+            y2="280"
+            stroke="#777777"
+            stroke-dasharray="5 6"/>
+
+        <polyline
+            points="${historyPoints}"
+            fill="none"
+            stroke="#dfbd79"
+            stroke-width="4"
+            stroke-linejoin="round"
+            stroke-linecap="round"/>
+
+        <polyline
+            points="${projectedPoints}"
+            fill="none"
+            stroke="#dddddd"
+            stroke-width="3"
+            stroke-dasharray="9 7"
+            stroke-linejoin="round"/>
+
+    `;
+
+    [...historical, ...future]
+        .forEach((value, index) => {
+
+            chart += `
+
+                <circle
+                    cx="${x(index)}"
+                    cy="${y(value)}"
+                    r="5"
+                    fill="${index < 6
+                        ? "#dfbd79"
+                        : "#dddddd"}">
+
+                    <title>
+
+                        ${value}% —
+                        ${index < 6
+                            ? "Illustrative history"
+                            : "Projected scenario"}
+
+                    </title>
+
+                </circle>
+
+            `;
+
+        });
+
+    chart += `
+
+        <text
+            x="${x(0)}"
+            y="310"
+            fill="#aaaaaa"
+            font-size="13"
+            text-anchor="middle">
+
+            Past
+
+        </text>
+
+        <text
+            x="${x(5)}"
+            y="310"
+            fill="#dfbd79"
+            font-size="13"
+            text-anchor="middle">
+
+            Current
+
+        </text>
+
+        <text
+            x="${x(8)}"
+            y="310"
+            fill="#aaaaaa"
+            font-size="13"
+            text-anchor="middle">
+
+            Future
+
+        </text>
+
+    `;
+
+    performanceChart.innerHTML = chart;
+
+    performanceChart.setAttribute(
+
+        "aria-label",
+
+        metric.title +
+        ". Illustrative current value " +
+        current +
+        " percent. Projected scenario " +
+        finalProjection +
+        " percent."
+
+    );
+
+}
+
+document.querySelectorAll(".chart-tab")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            document.querySelectorAll(".chart-tab")
+                .forEach(tab => {
+
+                    tab.classList.remove("active");
+
+                    tab.setAttribute(
+                        "aria-pressed",
+                        "false"
+                    );
+
+                });
+
+            button.classList.add("active");
+
+            button.setAttribute(
+                "aria-pressed",
+                "true"
+            );
+
+            activeMetric = button.dataset.metric;
+
+            renderChart();
+
+        });
+
+    });
+
+projectionSlider.addEventListener(
+    "input",
+    renderChart
+);
+
+renderChart();
+
+
+/* ========================================
+   BUSINESS VALUE CALCULATOR
+======================================== */
+
+function calculateBusinessValue() {
+
+    const employees = Math.max(
+
+        0,
+
+        Number(
+            document.getElementById("employees").value
+        ) || 0
+
+    );
+
+    const minutes = Math.min(
+
+        1440,
+
+        Math.max(
+            0,
+            Number(
+                document.getElementById("minutes").value
+            ) || 0
+        )
+
+    );
+
+    const laborCost = Math.max(
+
+        0,
+
+        Number(
+            document.getElementById("laborCost").value
+        ) || 0
+
+    );
+
+    const workDays = Math.min(
+
+        366,
+
+        Math.max(
+            0,
+            Number(
+                document.getElementById("workDays").value
+            ) || 0
+        )
+
+    );
+
+    const hours =
+        employees * (minutes / 60) * workDays;
+
+    const value =
+        hours * laborCost;
+
+    const currency =
+        new Intl.NumberFormat("en-US", {
+
+            style: "currency",
+
+            currency: "USD",
+
+            maximumFractionDigits: 0
+
+        });
+
+    document.getElementById("annualSavings")
+        .textContent = currency.format(value);
+
+    document.getElementById("hoursRecovered")
+        .textContent =
+
+            Math.round(hours).toLocaleString("en-US") +
+
+            " potentially recovered productive hours annually.";
+
+}
+
+[
+    "employees",
+    "minutes",
+    "laborCost",
+    "workDays"
+
+].forEach(id => {
+
+    document.getElementById(id)
+        .addEventListener(
+            "input",
+            calculateBusinessValue
+        );
+
+});
+
+calculateBusinessValue();
+
+</script>
+
+</body>
+</html>
