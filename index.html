@@ -65,7 +65,33 @@
   Request a personalized demo ↗
 </a></div></div><div class="hero-note">SECURITY / PEOPLE / TECHNOLOGY</div></section><div class="ticker" aria-hidden="true"><div>ACCOUNTABILITY ✦ INTELLIGENCE ✦ CONNECTIVITY ✦ SECURITY ✦ INNOVATION ✦ ACCOUNTABILITY ✦ INTELLIGENCE ✦ CONNECTIVITY ✦ SECURITY ✦ INNOVATION ✦ </div></div>
 <section class="section st-difference" id="difference"><p class="eyebrow">THE COST OF DISCONNECTED OPERATIONS</p><h2>Running a business is complicated enough.<br><em>Managing it shouldn’t be.</em></h2><p class="lead">Multiple systems. Endless emails. Unanswered questions. Manual processes. When information is scattered, even simple tasks become unnecessarily complicated.</p></section>
-  
+ 
+<!-- SECURETRACK OP CONTINUOUS CINEMATIC BACKGROUND -->
+
+<div id="st-smoke-environment">
+
+    <div class="st-global-smoke" aria-hidden="true">
+
+        <video
+            id="stBackgroundSmoke"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata">
+
+            <source
+                src="/assets/marketing/videos/cinematic-smoke.mp4"
+                type="video/mp4">
+
+        </video>
+
+        <div class="st-smoke-shading"></div>
+
+    </div>
+
+    <div class="st-smoke-content">
+ 
  
 <!-- SECURETRACK OP | A SHIFT IN PERSPECTIVE -->
 
@@ -1321,6 +1347,159 @@
     }
 
 }
+  
+/* ==========================================
+   SECURETRACK OP
+   CONTINUOUS CINEMATIC SMOKE ENVIRONMENT
+========================================== */
+
+#st-smoke-environment {
+
+    position: relative;
+    isolation: isolate;
+    background: #030303;
+
+}
+
+
+/* CONTINUOUS VIEWPORT BACKGROUND */
+
+.st-global-smoke {
+
+    position: sticky;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100vh;
+
+    height: 100dvh;
+
+    margin-bottom: -100vh;
+
+    margin-bottom: -100dvh;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+    background: #030303;
+
+}
+
+
+/* FULL-SCREEN SMOKE VIDEO */
+
+#stBackgroundSmoke {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    opacity: 1;
+
+    filter:
+        grayscale(100%)
+        contrast(1.15)
+        brightness(1.25);
+
+}
+
+
+/* SUBTLE CINEMATIC SHADING */
+
+.st-smoke-shading {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.12);
+
+    pointer-events: none;
+
+}
+
+
+/* KEEP EXISTING CONTENT ABOVE THE SMOKE */
+
+.st-smoke-content {
+
+    position: relative;
+
+    z-index: 1;
+
+    display: flow-root;
+
+    background: transparent !important;
+
+}
+
+
+/* ALLOW EXISTING SECTIONS TO REVEAL SMOKE */
+
+.st-smoke-content > section {
+
+    position: relative;
+
+    background: transparent !important;
+
+}
+
+
+/* OPTIONAL DARK GLASS PANELS */
+
+.st-smoke-glass {
+
+    background: rgba(10, 10, 10, 0.55);
+
+    border: 1px solid rgba(
+        223, 189, 121, 0.15
+    );
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+}
+
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 768px) {
+
+    #stBackgroundSmoke {
+
+        object-position: center;
+
+        opacity: 1;
+
+        filter:
+            grayscale(100%)
+            contrast(.89)
+            brightness(1.45);
+
+    }
+
+    .st-smoke-shading {
+
+        background: rgba(0, 0, 0, 0.69);
+
+    }
+
+}
+
 </style>
     <svg
         viewBox="0 0 800 800"
@@ -1910,4 +2089,69 @@
 
   <section class="closing"><p class="eyebrow">THE FUTURE OF OPERATIONS STARTS HERE</p><h2>Don't just manage operations.<br><em>Transform them.</em></h2><a class="gold" href="request-demo.html">
   Request a personalized demo ↗
-</a></section></main><footer><a class="brand" href="/">SECURE<span>TRACK</span> OP</a><p>A product of OmniPresence Branding, LLC</p><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a><a href="contact.html">Contact</a><a href="support.html">Support</a><a href="login.html">Client login</a></nav></footer></body></html>
+</a></section></main>
+       
+      <footer><a class="brand" href="/">SECURE<span>TRACK</span> OP</a><p>A product of OmniPresence Branding, LLC</p><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a><a href="contact.html">Contact</a><a href="support.html">Support</a><a href="login.html">Client login</a></nav></footer>
+ </div>
+</div>
+  <!-- END SECURETRACK OP CINEMATIC BACKGROUND --> 
+  
+<script>
+
+/* SECURETRACK OP — CINEMATIC SMOKE CONTROL */
+
+(() => {
+
+    const smokeVideo =
+        document.getElementById("stBackgroundSmoke");
+
+    if (!smokeVideo) return;
+
+    const reducedMotion =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+    function configureSmoke() {
+
+        smokeVideo.muted = true;
+
+        smokeVideo.loop = true;
+
+        smokeVideo.playbackRate = 0.65;
+
+        if (reducedMotion.matches) {
+
+            smokeVideo.pause();
+
+        } else {
+
+            smokeVideo.play().catch(() => {
+                // Retain black background if autoplay is blocked.
+            });
+
+        }
+
+    }
+
+    smokeVideo.addEventListener(
+        "loadedmetadata",
+        configureSmoke
+    );
+
+    reducedMotion.addEventListener(
+        "change",
+        configureSmoke
+    );
+
+    if (smokeVideo.readyState >= 1) {
+
+        configureSmoke();
+
+    }
+
+})();
+
+</script>
+
+</body></html>
