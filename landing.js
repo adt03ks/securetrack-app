@@ -562,43 +562,179 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');me
   }
 
 
-  function drawParticles(now, delta) {
+function drawParticles(now, delta) {
 
-    particles = particles.filter(
-      particle =>
-        now - particle.born < particle.life
+  particles = particles.filter(
+    point => now - point.born < point.life
+  );
+
+  if (particles.length < 2) {
+    return;
+  }
+
+  const first = particles[0];
+
+  const last = particles[particles.length - 1];
+
+  const fade = Math.max(
+    0,
+    1 - (now - last.born) / settings.trailLife
+  );
+
+  ctx.save();
+
+  ctx.globalCompositeOperation = "source-over";
+
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  function drawEnergyStream(
+    lineWidth,
+    blur,
+    intensity,
+    offset
+  ) {
+
+    const gradient = ctx.createLinearGradient(
+      first.x,
+      first.y,
+      last.x,
+      last.y
     );
 
-    for (const particle of particles) {
+    gradient.addColorStop(
+      0,
+      "rgba(185,155,98,0)"
+    );
 
-      const age =
-        (now - particle.born) / particle.life;
+    gradient.addColorStop(
+      0.25,
+      `rgba(185,155,98,${0.15 * intensity})`
+    );
 
-      const opacity =
-        Math.pow(1 - age, 2) * 0.85;
+    gradient.addColorStop(
+      0.55,
+      `rgba(224,189,120,${0.45 * intensity})`
+    );
 
-      particle.x += particle.vx * delta;
+    gradient.addColorStop(
+      0.85,
+      `rgba(244,223,185,${0.85 * intensity})`
+    );
 
-      particle.y += particle.vy * delta;
+    gradient.addColorStop(
+      1,
+      `rgba(255,245,229,${intensity})`
+    );
 
-      ctx.beginPath();
+    ctx.globalAlpha = fade;
 
-      ctx.fillStyle =
-        `rgba(255, 202, 91, ${opacity})`;
+    ctx.strokeStyle = gradient;
 
-      ctx.arc(
-        particle.x,
-        particle.y,
-        particle.radius,
-        0,
-        Math.PI * 2
+    ctx.lineWidth = lineWidth;
+
+    ctx.filter = `blur(${blur}px)`;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+      first.x,
+      first.y
+    );
+
+    for (
+      let i = 1;
+      i < particles.length - 1;
+      i++
+    ) {
+
+      const current = particles[i];
+
+      const next = particles[i + 1];
+
+      const progress =
+        i / (particles.length - 1);
+
+      const separation =
+        Math.sin(progress * Math.PI) * offset;
+
+      ctx.quadraticCurveTo(
+
+        current.x,
+
+        current.y + separation,
+
+        (current.x + next.x) / 2,
+
+        (current.y + next.y) / 2 +
+          separation
+
       );
-
-      ctx.fill();
 
     }
 
+    ctx.lineTo(last.x, last.y);
+
+    ctx.stroke();
+
   }
+
+  // Broad cinematic atmospheric illumination.
+
+  drawEnergyStream(
+    110,
+    42,
+    0.22,
+    0
+  );
+
+  // Soft champagne-gold light bloom.
+
+  drawEnergyStream(
+    48,
+    20,
+    0.40,
+    0
+  );
+
+  // Main flowing energy stream.
+
+  drawEnergyStream(
+    15,
+    6,
+    0.85,
+    0
+  );
+
+  // Secondary flowing light ribbons.
+
+  drawEnergyStream(
+    5,
+    4,
+    0.40,
+    -13
+  );
+
+  drawEnergyStream(
+    7,
+    5,
+    0.35,
+    15
+  );
+
+  // Brilliant central light beam.
+
+  drawEnergyStream(
+    4,
+    1.5,
+    1,
+    0
+  );
+
+  ctx.restore();
+
+}
+
 
 
   // ================================================
