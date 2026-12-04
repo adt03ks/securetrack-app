@@ -1172,3 +1172,41 @@ header nav a {
   }
 
 }
+/* SECURETRACK OP | GLOBAL INTELLIGENCE BACKGROUND */
+
+body {
+
+  background-color: #08090b;
+
+  background-image:
+
+    radial-gradient(
+      ellipse at 90% 20%,
+      rgba(185, 155, 98, .065),
+      transparent 45%
+    ),
+
+    radial-gradient(
+      ellipse at 5% 65%,
+      rgba(224, 189, 120, .035),
+      transparent 42%
+    ),
+
+    linear-gradient(
+      rgba(224, 189, 120, .018) 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      90deg,
+      rgba(224, 189, 120, .018) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    80px 80px,
+    80px 80px;
+
+}
