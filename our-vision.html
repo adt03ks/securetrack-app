@@ -1414,6 +1414,709 @@ footer {
         font-size: 44px;
     }
 
+}  
+
+
+/* ======================================================
+   SECURETRACK OP
+   EXECUTIVE INTELLIGENCE EXPERIENCE
+   ====================================================== */
+
+.st-intel {
+
+    --intel-gold: #e0bd78;
+    --intel-platinum: #e9edf2;
+    --intel-teal: #75ceb0;
+    --intel-muted: #969da6;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    margin-top: 45px;
+    padding: clamp(20px, 4vw, 48px);
+
+    border: 1px solid rgba(224, 189, 120, 0.24);
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 0%,
+            rgba(224, 189, 120, 0.055),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(22, 24, 27, 0.92),
+            rgba(5, 7, 9, 0.96)
+        );
+
+    box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+
+/* BRUSHED METAL TEXTURE */
+
+.st-intel::before {
+
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(255, 255, 255, 0.012) 4px
+    );
+}
+
+
+/* DASHBOARD HEADER */
+
+.st-intel-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 20px;
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid rgba(224, 189, 120, 0.15);
+}
+
+.st-intel-header h3 {
+
+    margin: 8px 0;
+    color: #ffffff;
+    font-size: clamp(23px, 3vw, 36px);
+    line-height: 1.2;
+}
+
+.st-intel-header p {
+
+    margin: 0;
+    color: var(--intel-muted);
+    font-size: 13px;
+}
+
+.st-intel-eyebrow {
+
+    color: var(--intel-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+
+/* SIMULATION STATUS */
+
+.st-intel-status {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--intel-gold);
+}
+
+.st-intel-status-dot {
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--intel-gold);
+
+    box-shadow: 0 0 15px rgba(224, 189, 120, 0.7);
+
+    animation: stIntelPulse 3s ease-in-out infinite;
+}
+
+@keyframes stIntelPulse {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+
+/* AUTOMATIC PRESENTATION INDICATORS */
+
+.st-intel-navigation {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin: 28px 0 35px;
+}
+
+.st-intel-tab {
+
+    padding: 11px 16px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 5px;
+
+    color: #8a919b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+
+    transition:
+        background 0.6s ease,
+        color 0.6s ease,
+        border-color 0.6s ease;
+}
+
+.st-intel-tab.active {
+
+    color: #0a0a0a;
+
+    border-color: #e0bd78;
+
+    background: linear-gradient(
+        120deg,
+        #b48b48,
+        #f0d9a6
+    );
+
+    box-shadow: 0 0 22px rgba(224, 189, 120, 0.12);
+}
+
+
+/* SMOOTH CROSSFADE PRESENTATION */
+
+.st-intel-stage {
+
+    display: grid;
+    min-width: 0;
+}
+
+.st-intel-slide {
+
+    min-width: 0;
+    margin-bottom: 30px;
+}
+
+.st-intel.is-enhanced .st-intel-slide {
+
+    grid-area: 1 / 1;
+    margin-bottom: 0;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(10px);
+
+    transition:
+        opacity 0.85s ease,
+        transform 0.85s ease,
+        visibility 0s linear 0.85s;
+}
+
+.st-intel.is-enhanced .st-intel-slide.active {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+    transition:
+        opacity 0.85s ease,
+        transform 0.85s ease,
+        visibility 0s;
+}
+
+.st-intel-title {
+
+    margin: 12px 0 25px;
+    color: #ffffff;
+    font-size: clamp(28px, 3.2vw, 44px);
+}
+
+
+/* HIGH-DEFINITION METRIC PANELS */
+
+.st-intel-metrics {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.st-intel-metric {
+
+    position: relative;
+    overflow: hidden;
+
+    min-width: 0;
+    padding: clamp(15px, 2.5vw, 30px);
+
+    border: 1px solid rgba(224, 189, 120, 0.17);
+    border-radius: 8px;
+
+    background:
+        linear-gradient(
+            130deg,
+            rgba(224, 189, 120, 0.055),
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #1c1f23,
+            #0c0e11
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+
+.st-intel-metric::after {
+
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 45%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        #e0bd78,
+        transparent
+    );
+}
+
+.st-intel-metric > span {
+
+    display: block;
+    color: #c4c9d0;
+    font-size: 12px;
+}
+
+.st-intel-metric strong {
+
+    display: block;
+
+    margin: 13px 0;
+
+    font-size: clamp(28px, 4vw, 55px);
+    font-weight: 750;
+    line-height: 1.05;
+
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+
+    color: #e0bd78;
+
+    text-shadow: 0 0 25px rgba(224, 189, 120, 0.15);
+}
+
+.st-intel-metric strong.st-intel-positive {
+
+    color: #75ceb0;
+
+    text-shadow: 0 0 25px rgba(117, 206, 176, 0.13);
+}
+
+.st-intel-metric small {
+
+    display: block;
+
+    color: #9299a3;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* TECHNICAL CHART ENVIRONMENT */
+
+.st-intel-visual {
+
+    position: relative;
+    overflow: hidden;
+
+    padding: clamp(12px, 2.5vw, 28px);
+
+    border: 1px solid rgba(224, 189, 120, 0.12);
+    border-radius: 10px;
+
+    background:
+
+        radial-gradient(
+            ellipse at 75% 45%,
+            rgba(224, 189, 120, 0.045),
+            transparent 60%
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 29px,
+            rgba(255, 255, 255, 0.025) 30px
+        ),
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 29px,
+            rgba(255, 255, 255, 0.025) 30px
+        ),
+
+        #080b0e;
+}
+
+.st-intel-chart-heading {
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    color: #b6a27c;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+
+    margin-bottom: 15px;
+}
+
+.st-intel-chart {
+
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+    font-family: inherit;
+}
+
+.st-intel-chart .axis-label {
+
+    fill: #a5adb6;
+    font-size: 13px;
+}
+
+.st-intel-chart .data-label {
+
+    fill: #f0d6a1;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.st-intel-chart .gridline {
+
+    stroke: rgba(255, 255, 255, 0.10);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+}
+
+
+/* ANIMATED CHART DRAWING */
+
+.st-intel-chart .trend-line {
+
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+}
+
+.st-intel.is-enhanced
+.st-intel-slide.active
+.trend-line {
+
+    animation: stIntelDraw 1.8s ease-out both;
+}
+
+@keyframes stIntelDraw {
+
+    from {
+        stroke-dashoffset: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+
+/* ANIMATED METALLIC COLUMNS */
+
+.st-intel-chart .data-bar {
+
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+
+.st-intel.is-enhanced
+.st-intel-slide.active
+.data-bar {
+
+    animation: stIntelBarRise 1.4s
+        cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+    animation-delay: var(--bar-delay, 0s);
+}
+
+@keyframes stIntelBarRise {
+
+    from {
+        transform: scaleY(0);
+        opacity: 0.3;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+
+/* CIRCULAR RECONCILIATION INDICATOR */
+
+.st-intel.is-enhanced
+.st-intel-slide.active
+.accountability-ring {
+
+    animation: stIntelRingFill 2s ease-out both;
+}
+
+@keyframes stIntelRingFill {
+
+    from {
+        stroke-dashoffset: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+
+/* LEADERSHIP INSIGHT */
+
+.st-intel-insight {
+
+    margin-top: 24px;
+    padding: 18px 22px;
+
+    border-left: 2px solid #e0bd78;
+
+    background: linear-gradient(
+        90deg,
+        rgba(224, 189, 120, 0.065),
+        transparent
+    );
+}
+
+.st-intel-insight > span {
+
+    color: #e0bd78;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.st-intel-insight p {
+
+    margin: 9px 0 0;
+
+    color: #d0d4da;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* PRESENTATION PROGRESS */
+
+.st-intel-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.st-intel-progress {
+
+    display: flex;
+    gap: 8px;
+}
+
+.st-intel-progress span {
+
+    width: 38px;
+    height: 3px;
+
+    border-radius: 3px;
+    background: #36383c;
+
+    transition: background 0.5s ease;
+}
+
+.st-intel-progress span.active {
+
+    background: #e0bd78;
+
+    box-shadow: 0 0 10px rgba(224, 189, 120, 0.5);
+}
+
+
+/* OPTIONAL ACCESSIBILITY CONTROL */
+
+.st-intel-pause {
+
+    background: transparent;
+    color: #a5adb6;
+
+    padding: 8px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+
+    font: inherit;
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+.st-intel-pause[hidden] {
+
+    display: none;
+}
+
+.st-intel-pause:hover,
+.st-intel-pause:focus-visible {
+
+    color: #e0bd78;
+    border-color: #e0bd78;
+}
+
+
+/* SIMULATION DISCLOSURE */
+
+.st-intel-disclaimer {
+
+    margin: 22px 0 0;
+
+    color: #9299a3;
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 760px) {
+
+    .st-intel {
+
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .st-intel-metrics {
+
+        gap: 8px;
+    }
+
+    .st-intel-metric {
+
+        padding: 12px 9px;
+    }
+
+    .st-intel-metric > span {
+
+        font-size: 10px;
+    }
+
+    .st-intel-metric strong {
+
+        font-size: clamp(20px, 5vw, 32px);
+    }
+
+    .st-intel-metric small {
+
+        font-size: 9px;
+    }
+
+    .st-intel-tab {
+
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .st-intel-chart .axis-label {
+
+        font-size: 18px;
+    }
+
+    .st-intel-chart .data-label {
+
+        font-size: 19px;
+    }
+
+    .st-intel-chart-heading {
+
+        font-size: 8px;
+    }
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .st-intel *,
+    .st-intel *::before,
+    .st-intel *::after {
+
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+ .st-intel [hidden] {
+    display: none !important;
 }   
 </style>
 
@@ -1885,216 +2588,327 @@ footer {
 
     <div class="container reveal">
 
-        <div class="eyebrow">
-            From information to intelligence
+     
+<!-- BEGIN EXECUTIVE BUSINESS INTELLIGENCE -->
+
+<div class="eyebrow">
+    FROM INFORMATION TO INTELLIGENCE
+</div>
+
+<h2>
+    See the direction.<br>
+    <span class="gold">
+        Shape the outcome.
+    </span>
+</h2>
+
+<p style="max-width: 800px;">
+    Understanding where you have been, where you
+    stand and where you could be heading is essential
+    to meaningful strategic planning.
+</p>
+
+<p style="max-width: 800px;">
+    Our vision is to transform operational information
+    into meaningful intelligence, empowering leadership
+    with greater visibility, performance trends and
+    data-driven insights that support more informed
+    business decisions.
+</p>
+
+<div class="st-intel" id="executive-intelligence">
+
+    <!-- DASHBOARD HEADER -->
+
+    <div class="st-intel-header">
+
+        <div>
+            <div class="st-intel-eyebrow">
+                SECURETRACK OP
+            </div>
+
+            <h3>Executive Business Intelligence</h3>
+
+            <p>Operational performance visualization</p>
         </div>
 
-        <h2>
-            See the direction.<br>
+        <div class="st-intel-status">
+            <span class="st-intel-status-dot"></span>
+            INTELLIGENCE SIMULATION
+        </div>
 
-            <span class="gold">
-                Shape the outcome.
-            </span>
-        </h2>
+    </div>
 
-        <p style="max-width: 800px;">
-            Understanding where you have been, where you
-            stand and where you could be heading is essential
-            to meaningful strategic planning.
-        </p>
+    <!-- AUTOMATIC PRESENTATION INDICATORS -->
 
-        <p style="max-width: 800px;">
-            Our vision is to make operational information
-            easier to access as activity occurs, and to
-            support leadership with meaningful charts,
-            performance trends and data-driven planning.
-            Explore how interactive reporting and projected
-            scenarios could strengthen your next business
-            decision.
-        </p>
+    <div class="st-intel-navigation" aria-hidden="true">
 
-        <div class="dashboard">
+        <span class="st-intel-tab active">
+            01 / Workforce
+        </span>
 
-            <div class="dashboard-header">
+        <span class="st-intel-tab">
+            02 / Assets
+        </span>
 
-                <div>
+        <span class="st-intel-tab">
+            03 / Property
+        </span>
 
-                    <div class="eyebrow"
-                         style="margin-bottom: 8px;">
-                        SECURETRACK OP
-                    </div>
+    </div>
 
-                    <h3 style="margin-bottom:0;">
-                        Business Intelligence
-                    </h3>
+    <div class="st-intel-stage">
 
-                </div>
+        <!-- ===================================
+             SCENE 1: EMPLOYEE TURNOVER
+        ==================================== -->
 
-                <div class="demo-status">
+        <article class="st-intel-slide active">
 
-                    <span class="status-dot"></span>
-
-                    INTERACTIVE DEMONSTRATION
-
-                </div>
-
+            <div class="st-intel-eyebrow">
+                WORKFORCE INTELLIGENCE
             </div>
 
-            <div class="chart-tabs"
-                 role="group"
-                 aria-label="Select performance metric">
-
-                <button
-                    class="chart-tab active"
-                    data-metric="efficiency"
-                    aria-pressed="true">
-                    Efficiency
-                </button>
-
-                <button
-                    class="chart-tab"
-                    data-metric="accountability"
-                    aria-pressed="false">
-                    Accountability
-                </button>
-
-                <button
-                    class="chart-tab"
-                    data-metric="resources"
-                    aria-pressed="false">
-                    Resource Utilization
-                </button>
-
-            </div>
-
-            <div class="metrics">
-
-                <div class="metric">
-
-                    <span class="metric-label">
-                        Current performance
-                    </span>
-
-                    <span class="metric-value"
-                          id="currentValue">
-                        70%
-                    </span>
-
-                    <span class="metric-note">
-                        Illustrative current position
-                    </span>
-
-                </div>
-
-                <div class="metric">
-
-                    <span class="metric-label">
-                        Projected trajectory
-                    </span>
-
-                    <span class="metric-value"
-                          id="projectedValue">
-                        79%
-                    </span>
-
-                    <span class="metric-note">
-                        Adjustable future scenario
-                    </span>
-
-                </div>
-
-                <div class="metric">
-
-                    <span class="metric-label">
-                        Potential improvement
-                    </span>
-
-                    <span class="metric-value"
-                          id="improvementValue">
-                        +9 pts
-                    </span>
-
-                    <span class="metric-note">
-                        Based on selected assumptions
-                    </span>
-
-                </div>
-
-            </div>
-
-            <h3 id="chartTitle">
-                Operational Efficiency
+            <h3 class="st-intel-title">
+                Employee Turnover
             </h3>
 
-            <div class="chart-container">
+            <div class="st-intel-metrics">
+
+                <div class="st-intel-metric">
+                    <span>Initial turnover</span>
+                    <strong>24%</strong>
+                    <small>January baseline</small>
+                </div>
+
+                <div class="st-intel-metric">
+                    <span>Current turnover</span>
+                    <strong>10%</strong>
+                    <small>June performance</small>
+                </div>
+
+                <div class="st-intel-metric">
+                    <span>Change over time</span>
+                    <strong class="st-intel-positive">
+                        ↓ 14 pts
+                    </strong>
+                    <small>Percentage-point decrease</small>
+                </div>
+
+            </div>
+
+            <div class="st-intel-visual">
+
+                <div class="st-intel-chart-heading">
+                    <span>WORKFORCE STABILITY INDEX</span>
+                    <span>JAN — JUN</span>
+                </div>
 
                 <svg
-                    id="performanceChart"
-                    viewBox="0 0 760 330"
+                    class="st-intel-chart"
+                    data-chart="turnover"
+                    viewBox="0 0 640 300"
                     role="img"
-                    aria-label="Illustrative performance trend">
+                    aria-label="Illustrative employee turnover decreases from 24 percent in January to 10 percent in June">
                 </svg>
 
-                <div class="chart-legend">
-
-                    <span>
-                        <i class="legend-line"></i>
-                        Historical performance
-                    </span>
-
-                    <span>
-                        <i class="legend-line legend-projection"></i>
-                        Projected scenario
-                    </span>
-
-                </div>
-
             </div>
 
-            <div class="projection-control">
+            <div class="st-intel-insight">
+                <span>LEADERSHIP INSIGHT</span>
 
-                <div class="slider-heading">
+                <p>
+                    Greater workforce visibility can help
+                    leadership identify recurring challenges,
+                    evaluate staffing trends and develop
+                    more informed retention strategies.
+                </p>
+            </div>
 
-                    <label for="projectionSlider">
-                        Assumed monthly improvement
-                    </label>
+        </article>
 
-                    <strong class="gold"
-                            id="sliderValue">
-                        3 percentage points
+
+        <!-- ===================================
+             SCENE 2: ASSET ACCOUNTABILITY
+        ==================================== -->
+
+        <article class="st-intel-slide">
+
+            <div class="st-intel-eyebrow">
+                ASSET INTELLIGENCE
+            </div>
+
+            <h3 class="st-intel-title">
+                Asset Accountability
+            </h3>
+
+            <div class="st-intel-metrics">
+
+                <div class="st-intel-metric">
+                    <span>Initial accountability</span>
+                    <strong>72%</strong>
+                    <small>January baseline</small>
+                </div>
+
+                <div class="st-intel-metric">
+                    <span>Current accountability</span>
+                    <strong>98%</strong>
+                    <small>June performance</small>
+                </div>
+
+                <div class="st-intel-metric">
+                    <span>Change over time</span>
+                    <strong class="st-intel-positive">
+                        ↑ 26 pts
                     </strong>
-
+                    <small>Percentage-point increase</small>
                 </div>
-
-                <input
-                    type="range"
-                    id="projectionSlider"
-                    min="0"
-                    max="10"
-                    value="3"
-                    step="1">
 
             </div>
 
-            <p id="chartDescription"
-               aria-live="polite"
-               style="margin-top: 20px;">
-            </p>
+            <div class="st-intel-visual">
 
-            <p class="disclaimer">
+                <div class="st-intel-chart-heading">
+                    <span>EQUIPMENT ACCOUNTABILITY</span>
+                    <span>JAN — JUN</span>
+                </div>
 
-                Interactive demonstration using fictional
-                performance data. Projections apply a
-                user-selected linear improvement assumption
-                and are capped at 100%. This demonstration
-                is not connected to live organizational
-                records and does not represent guaranteed
-                results or an existing production
-                forecasting capability.
+                <svg
+                    class="st-intel-chart"
+                    data-chart="assets"
+                    viewBox="0 0 640 300"
+                    role="img"
+                    aria-label="Illustrative asset accountability increases from 72 percent in January to 98 percent in June">
+                </svg>
 
-            </p>
+            </div>
+
+            <div class="st-intel-insight">
+
+                <span>LEADERSHIP INSIGHT</span>
+
+                <p>
+                    Strengthen equipment accountability,
+                    maintain clearer custody records and
+                    help leadership identify discrepancies
+                    before they become larger operational
+                    challenges.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- ===================================
+             SCENE 3: PROPERTY ACCOUNTABILITY
+        ==================================== -->
+
+        <article class="st-intel-slide">
+
+            <div class="st-intel-eyebrow">
+                PROPERTY INTELLIGENCE
+            </div>
+
+            <h3 class="st-intel-title">
+                Property Accountability
+            </h3>
+
+            <div class="st-intel-metrics">
+
+                <div class="st-intel-metric">
+                    <span>Property records</span>
+                    <strong>250</strong>
+                    <small>Total items in sample</small>
+                </div>
+
+                <div class="st-intel-metric">
+                    <span>Accounted property</span>
+                    <strong>250</strong>
+                    <small>Reconciled items</small>
+                </div>
+
+                <div class="st-intel-metric">
+                    <span>Accountability rate</span>
+                    <strong class="st-intel-positive">
+                        100%
+                    </strong>
+                    <small>0 unresolved items</small>
+                </div>
+
+            </div>
+
+            <div class="st-intel-visual">
+
+                <div class="st-intel-chart-heading">
+                    <span>PROPERTY RECONCILIATION</span>
+                    <span>JAN — JUN</span>
+                </div>
+
+                <svg
+                    class="st-intel-chart"
+                    data-chart="property"
+                    viewBox="0 0 640 300"
+                    role="img"
+                    aria-label="Illustrative property accountability reaches 100 percent, with all 250 sample items reconciled">
+                </svg>
+
+            </div>
+
+            <div class="st-intel-insight">
+
+                <span>LEADERSHIP INSIGHT</span>
+
+                <p>
+                    Visualize property reconciliation,
+                    strengthen chain-of-custody documentation
+                    and support a more transparent,
+                    accountable operational environment.
+                </p>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <!-- PRESENTATION FOOTER -->
+
+    <div class="st-intel-footer">
+
+        <div class="st-intel-progress">
+
+            <span class="active"></span>
+            <span></span>
+            <span></span>
 
         </div>
+
+        <button
+            class="st-intel-pause"
+            type="button"
+            hidden>
+            Pause presentation
+        </button>
+
+    </div>
+
+    <p class="st-intel-disclaimer">
+
+        Illustrative intelligence simulation using fictional
+        performance data. These visualizations represent
+        SecureTrack OP's vision for operational reporting
+        and strategic planning. They are not live
+        organizational records, verified customer results
+        or guaranteed performance outcomes.
+
+    </p>
+
+</div>
+
+<!-- END EXECUTIVE BUSINESS INTELLIGENCE -->
+
 
         <div class="statement">
 
@@ -2786,190 +3600,6 @@ const metricData = {
 
 };
 
-let activeMetric = "efficiency";
-
-const projectionSlider =
-    document.getElementById("projectionSlider");
-
-const performanceChart =
-    document.getElementById("performanceChart");
-
-function renderChart() {
-
-    const metric =
-        metricData[activeMetric];
-
-    const historical =
-        metric.values;
-
-    const current =
-        historical[historical.length - 1];
-
-    const improvement =
-        Number(projectionSlider.value);
-
-    const future = [1, 2, 3].map(period =>
-
-        Math.min(
-            100,
-            current + improvement * period
-        )
-
-    );
-
-    const finalProjection =
-        future[future.length - 1];
-
-    const improvementTotal =
-        finalProjection - current;
-
-    document.getElementById("currentValue")
-        .textContent = current + "%";
-
-    document.getElementById("projectedValue")
-        .textContent = finalProjection + "%";
-
-    document.getElementById("improvementValue")
-        .textContent = "+" + improvementTotal + " pts";
-
-    document.getElementById("sliderValue")
-        .textContent =
-            improvement + " percentage points";
-
-    document.getElementById("chartTitle")
-        .textContent = metric.title;
-
-    document.getElementById("chartDescription")
-        .textContent = metric.description;
-
-    const x = index => 60 + index * 82;
-
-    const y = value => 280 - value * 2.4;
-
-    let chart = `
-
-        <defs>
-
-            <linearGradient id="areaGradient"
-                x1="0" y1="0" x2="0" y2="1">
-
-                <stop offset="0%"
-                    stop-color="#dfbd79"
-                    stop-opacity=".25"/>
-
-                <stop offset="100%"
-                    stop-color="#dfbd79"
-                    stop-opacity="0"/>
-
-            </linearGradient>
-
-        </defs>
-
-        <rect
-            x="${x(5)}"
-            y="40"
-            width="246"
-            height="240"
-            fill="#dfbd79"
-            opacity=".045"/>
-
-    `;
-
-    [0, 25, 50, 75, 100].forEach(value => {
-
-        chart += `
-
-            <line
-                x1="60"
-                x2="716"
-                y1="${y(value)}"
-                y2="${y(value)}"
-                stroke="#303135"
-                stroke-width="1"/>
-
-            <text
-                x="45"
-                y="${y(value) + 4}"
-                fill="#aaaaaa"
-                font-size="12"
-                text-anchor="end">
-
-                ${value}%
-
-            </text>
-
-        `;
-
-    });
-
-    const historyPoints =
-        historical.map((value, index) =>
-
-            `${x(index)},${y(value)}`
-
-        ).join(" ");
-
-    const projectedPoints =
-        [current, ...future].map((value, index) =>
-
-            `${x(index + 5)},${y(value)}`
-
-        ).join(" ");
-
-    chart += `
-
-        <polygon
-            points="${x(0)},280
-                    ${historyPoints}
-                    ${x(5)},280"
-            fill="url(#areaGradient)"/>
-
-        <line
-            x1="${x(5)}"
-            x2="${x(5)}"
-            y1="40"
-            y2="280"
-            stroke="#777777"
-            stroke-dasharray="5 6"/>
-
-        <polyline
-            points="${historyPoints}"
-            fill="none"
-            stroke="#dfbd79"
-            stroke-width="4"
-            stroke-linejoin="round"
-            stroke-linecap="round"/>
-
-        <polyline
-            points="${projectedPoints}"
-            fill="none"
-            stroke="#dddddd"
-            stroke-width="3"
-            stroke-dasharray="9 7"
-            stroke-linejoin="round"/>
-
-    `;
-
-    [...historical, ...future]
-        .forEach((value, index) => {
-
-            chart += `
-
-                <circle
-                    cx="${x(index)}"
-                    cy="${y(value)}"
-                    r="5"
-                    fill="${index < 6
-                        ? "#dfbd79"
-                        : "#dddddd"}">
-
-                    <title>
-
-                        ${value}% —
-                        ${index < 6
-                            ? "Illustrative history"
-                            : "Projected scenario"}
-
                     </title>
 
                 </circle>
@@ -3330,6 +3960,723 @@ calculateBusinessValue();
     updateHeroMotion();
 
 })();
+</script>
+
+<script>
+
+/* ======================================================
+   SECURETRACK OP
+   EXECUTIVE INTELLIGENCE PRESENTATION
+   ====================================================== */
+
+(() => {
+
+    const root = document.getElementById(
+        'executive-intelligence'
+    );
+
+    if (!root) return;
+
+    const slides = [
+        ...root.querySelectorAll('.st-intel-slide')
+    ];
+
+    const tabs = [
+        ...root.querySelectorAll('.st-intel-tab')
+    ];
+
+    const indicators = [
+        ...root.querySelectorAll('.st-intel-progress span')
+    ];
+
+    const pauseButton = root.querySelector(
+        '.st-intel-pause'
+    );
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+    const months = [
+        'JAN', 'FEB', 'MAR',
+        'APR', 'MAY', 'JUN'
+    ];
+
+    const xPositions = [
+        65, 169, 273, 377, 481, 585
+    ];
+
+    const turnover = [
+        24, 21, 18, 15, 12, 10
+    ];
+
+    const assets = [
+        72, 77, 83, 89, 94, 98
+    ];
+
+    const property = [
+        84, 90, 94, 97, 99, 100
+    ];
+
+    let activeIndex = 0;
+    let rotationTimer = null;
+    let paused = false;
+
+    /* Time each report remains visible */
+
+    const rotationSpeed = 7500;
+
+
+    /* =========================================
+       SVG DEFINITIONS
+       ========================================= */
+
+    function definitions(id) {
+
+        return `
+
+            <defs>
+
+                <linearGradient
+                    id="${id}-gold"
+                    x1="0%" y1="100%"
+                    x2="100%" y2="0%">
+
+                    <stop offset="0%"
+                          stop-color="#80602e"/>
+
+                    <stop offset="50%"
+                          stop-color="#d4ad65"/>
+
+                    <stop offset="100%"
+                          stop-color="#fff0c7"/>
+
+                </linearGradient>
+
+                <linearGradient
+                    id="${id}-area"
+                    x1="0%" y1="0%"
+                    x2="0%" y2="100%">
+
+                    <stop offset="0%"
+                          stop-color="#e0bd78"
+                          stop-opacity=".28"/>
+
+                    <stop offset="100%"
+                          stop-color="#e0bd78"
+                          stop-opacity="0"/>
+
+                </linearGradient>
+
+                <filter
+                    id="${id}-glow"
+                    x="-50%" y="-50%"
+                    width="200%" height="200%">
+
+                    <feGaussianBlur
+                        stdDeviation="3"
+                        result="blur"/>
+
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+
+                </filter>
+
+            </defs>
+
+        `;
+    }
+
+
+    /* =========================================
+       TECHNICAL GRID
+       ========================================= */
+
+    function chartGrid(maximum, ticks) {
+
+        return ticks.map(value => {
+
+            const y = 232 - (value / maximum) * 200;
+
+            return `
+
+                <line
+                    class="gridline"
+                    x1="65"
+                    y1="${y}"
+                    x2="585"
+                    y2="${y}"/>
+
+                <text
+                    class="axis-label"
+                    x="48"
+                    y="${y + 5}"
+                    text-anchor="end">
+
+                    ${value}%
+
+                </text>
+
+            `;
+
+        }).join('');
+
+    }
+
+
+    function monthLabels() {
+
+        return months.map((month, index) => `
+
+            <text
+                class="axis-label"
+                x="${xPositions[index]}"
+                y="267"
+                text-anchor="middle">
+
+                ${month}
+
+            </text>
+
+        `).join('');
+
+    }
+
+
+    /* =========================================
+       CHART 1 — DESCENDING TURNOVER
+       ========================================= */
+
+    function renderTurnover() {
+
+        const svg = root.querySelector(
+            '[data-chart="turnover"]'
+        );
+
+        const id = 'stintel-turnover';
+
+        const points = turnover.map((value, index) => ({
+
+            x: xPositions[index],
+            y: 232 - (value / 30) * 200,
+            value
+
+        }));
+
+        const line = points.map((point, index) =>
+
+            `${index === 0 ? 'M' : 'L'}
+             ${point.x} ${point.y}`
+
+        ).join(' ');
+
+        const area = `
+
+            ${line}
+            L 585 232
+            L 65 232
+            Z
+
+        `;
+
+        svg.innerHTML = `
+
+            ${definitions(id)}
+
+            ${chartGrid(30, [0, 10, 20, 30])}
+
+            ${monthLabels()}
+
+            <path
+                d="${area}"
+                fill="url(#${id}-area)"/>
+
+            <path
+                d="${line}"
+                fill="none"
+                stroke="#d6b474"
+                stroke-width="9"
+                opacity=".14"
+                filter="url(#${id}-glow)"/>
+
+            <path
+                class="trend-line"
+                pathLength="1"
+                d="${line}"
+                fill="none"
+                stroke="url(#${id}-gold)"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+
+            ${points.map(point => `
+
+                <circle
+                    cx="${point.x}"
+                    cy="${point.y}"
+                    r="9"
+                    fill="#e0bd78"
+                    opacity=".10"/>
+
+                <circle
+                    cx="${point.x}"
+                    cy="${point.y}"
+                    r="4.5"
+                    fill="#efd8a5"
+                    stroke="#0b0d10"
+                    stroke-width="1.5"/>
+
+                <text
+                    class="data-label"
+                    x="${point.x}"
+                    y="${point.y - 17}"
+                    text-anchor="middle">
+
+                    ${point.value}%
+
+                </text>
+
+            `).join('')}
+
+        `;
+
+    }
+
+
+    /* =========================================
+       CHART 2 — ASCENDING METALLIC BARS
+       ========================================= */
+
+    function renderAssets() {
+
+        const svg = root.querySelector(
+            '[data-chart="assets"]'
+        );
+
+        const id = 'stintel-assets';
+
+        svg.innerHTML = `
+
+            ${definitions(id)}
+
+            ${chartGrid(100, [0, 25, 50, 75, 100])}
+
+            ${monthLabels()}
+
+            ${assets.map((value, index) => {
+
+                const height = value * 2;
+                const x = xPositions[index];
+                const y = 232 - height;
+
+                return `
+
+                    <g>
+
+                        <rect
+                            x="${x - 23}"
+                            y="32"
+                            width="46"
+                            height="200"
+                            rx="3"
+                            fill="rgba(255,255,255,.025)"/>
+
+                        <rect
+                            class="data-bar"
+                            style="--bar-delay:
+                                ${index * 0.11}s"
+                            x="${x - 23}"
+                            y="${y}"
+                            width="46"
+                            height="${height}"
+                            rx="3"
+                            fill="url(#${id}-gold)"
+                            stroke="#e0bd78"
+                            stroke-opacity=".35"/>
+
+                        <line
+                            x1="${x - 20}"
+                            y1="${y + 2}"
+                            x2="${x + 20}"
+                            y2="${y + 2}"
+                            stroke="#fff1c9"
+                            stroke-width="1.5"/>
+
+                        <text
+                            class="data-label"
+                            x="${x}"
+                            y="${y - 10}"
+                            text-anchor="middle">
+
+                            ${value}%
+
+                        </text>
+
+                    </g>
+
+                `;
+
+            }).join('')}
+
+        `;
+
+    }
+
+
+    /* =========================================
+       CHART 3 — PROPERTY RECONCILIATION
+       ========================================= */
+
+    function renderProperty() {
+
+        const svg = root.querySelector(
+            '[data-chart="property"]'
+        );
+
+        const id = 'stintel-property';
+
+        svg.innerHTML = `
+
+            ${definitions(id)}
+
+            <!-- Technical outer dial -->
+
+            <circle
+                cx="145"
+                cy="145"
+                r="108"
+                fill="none"
+                stroke="#e0bd78"
+                stroke-opacity=".20"
+                stroke-dasharray="2 7"
+                stroke-width="1.5"/>
+
+            <circle
+                cx="145"
+                cy="145"
+                r="94"
+                fill="none"
+                stroke="#252b30"
+                stroke-width="14"/>
+
+            <!-- Complete accountability ring -->
+
+            <circle
+                class="accountability-ring"
+                cx="145"
+                cy="145"
+                r="94"
+                pathLength="1"
+                fill="none"
+                stroke="url(#${id}-gold)"
+                stroke-width="14"
+                stroke-linecap="round"
+                stroke-dasharray="1"
+                stroke-dashoffset="0"
+                transform="rotate(-90 145 145)"
+                filter="url(#${id}-glow)"/>
+
+            <circle
+                cx="145"
+                cy="145"
+                r="77"
+                fill="rgba(224,189,120,.025)"
+                stroke="#e0bd78"
+                stroke-opacity=".10"/>
+
+            <text
+                x="145"
+                y="143"
+                text-anchor="middle"
+                font-size="44"
+                font-weight="750"
+                fill="#f0d6a1">
+
+                100%
+
+            </text>
+
+            <text
+                x="145"
+                y="167"
+                text-anchor="middle"
+                font-size="10"
+                letter-spacing="2"
+                font-weight="600"
+                fill="#75ceb0">
+
+                ACCOUNTED FOR
+
+            </text>
+
+            <text
+                x="145"
+                y="187"
+                text-anchor="middle"
+                font-size="12"
+                fill="#a5adb6">
+
+                250 / 250 ITEMS
+
+            </text>
+
+            <!-- Monthly progress -->
+
+            <text
+                x="310"
+                y="28"
+                fill="#e0bd78"
+                font-size="11"
+                font-weight="700"
+                letter-spacing="1.4">
+
+                RECONCILIATION TREND
+
+            </text>
+
+            ${property.map((value, index) => {
+
+                const y = 48 + index * 36;
+
+                return `
+
+                    <text
+                        class="axis-label"
+                        x="310"
+                        y="${y + 12}">
+
+                        ${months[index]}
+
+                    </text>
+
+                    <rect
+                        x="365"
+                        y="${y}"
+                        width="200"
+                        height="13"
+                        rx="3"
+                        fill="#24282d"/>
+
+                    <rect
+                        x="365"
+                        y="${y}"
+                        width="${value * 2}"
+                        height="13"
+                        rx="3"
+                        fill="${value === 100
+                            ? '#75ceb0'
+                            : `url(#${id}-gold)`}"/>
+
+                    <text
+                        class="data-label"
+                        x="615"
+                        y="${y + 12}"
+                        text-anchor="end">
+
+                        ${value}%
+
+                    </text>
+
+                `;
+
+            }).join('')}
+
+        `;
+
+    }
+
+
+    /* =========================================
+       AUTOMATIC CROSSFADE
+       ========================================= */
+
+    function showSlide(index) {
+
+        activeIndex = index;
+
+        slides.forEach((slide, position) => {
+
+            const isActive = position === index;
+
+            slide.classList.toggle(
+                'active',
+                isActive
+            );
+
+            slide.setAttribute(
+                'aria-hidden',
+                String(!isActive)
+            );
+
+        });
+
+        tabs.forEach((tab, position) => {
+
+            tab.classList.toggle(
+                'active',
+                position === index
+            );
+
+        });
+
+        indicators.forEach((indicator, position) => {
+
+            indicator.classList.toggle(
+                'active',
+                position === index
+            );
+
+        });
+
+    }
+
+
+    function stopRotation() {
+
+        window.clearInterval(rotationTimer);
+
+        rotationTimer = null;
+
+    }
+
+
+    function startRotation() {
+
+        stopRotation();
+
+        if (
+            paused ||
+            reducedMotion.matches ||
+            document.hidden
+        ) return;
+
+        rotationTimer = window.setInterval(() => {
+
+            const nextIndex =
+
+                (activeIndex + 1) % slides.length;
+
+            showSlide(nextIndex);
+
+        }, rotationSpeed);
+
+    }
+
+
+    /* Optional pause for accessibility */
+
+    pauseButton.addEventListener('click', () => {
+
+        paused = !paused;
+
+        pauseButton.textContent = paused
+
+            ? 'Resume presentation'
+
+            : 'Pause presentation';
+
+        if (paused) {
+
+            stopRotation();
+
+        } else {
+
+            startRotation();
+
+        }
+
+    });
+
+
+    /* Stop rotating when browser tab is inactive */
+
+    document.addEventListener(
+        'visibilitychange',
+        () => {
+
+            if (document.hidden) {
+
+                stopRotation();
+
+            } else {
+
+                startRotation();
+
+            }
+
+        }
+    );
+
+
+    /* Reduced-motion preference:
+       show all reports without automatic movement */
+
+    function configurePresentation() {
+
+        stopRotation();
+
+        if (reducedMotion.matches) {
+
+            root.classList.remove('is-enhanced');
+
+            slides.forEach(slide => {
+
+                slide.removeAttribute('aria-hidden');
+
+            });
+
+            pauseButton.hidden = true;
+
+            root.querySelector(
+                '.st-intel-navigation'
+            ).hidden = true;
+
+            root.querySelector(
+                '.st-intel-footer'
+            ).hidden = true;
+
+            return;
+
+        }
+
+        root.classList.add('is-enhanced');
+
+        pauseButton.hidden = false;
+
+        root.querySelector(
+            '.st-intel-navigation'
+        ).hidden = false;
+
+        root.querySelector(
+            '.st-intel-footer'
+        ).hidden = false;
+
+        showSlide(activeIndex);
+
+        startRotation();
+
+    }
+
+
+    /* Initialize all three visualizations */
+
+    renderTurnover();
+
+    renderAssets();
+
+    renderProperty();
+
+    configurePresentation();
+
+    reducedMotion.addEventListener(
+        'change',
+        configurePresentation
+    );
+
+})();
+
 </script>
 
 </body>
