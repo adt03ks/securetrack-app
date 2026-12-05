@@ -1,3 +1,14 @@
+
+
+
+
+
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,9 +35,6 @@
 
 <meta name="msapplication-TileColor" content="#090a0c">
 <meta name="description" content="Discover how SecureTrack OP helps organizations strengthen accountability, improve efficiency, protect resources and lead with confidence.">
-<script>
-    document.documentElement.classList.add("hero-video-js");
-</script>
 <style>
 
 /* ========================================
@@ -278,7 +286,6 @@ nav {
     object-fit: cover;
     object-position: center;
     z-index: -4;
-    animation: cinematicZoom 24s ease-in-out infinite alternate;
 }
 
 .hero::before {
@@ -313,20 +320,6 @@ nav {
 .hero-content p {
     max-width: 580px;
     font-size: 17px;
-}
-
-.hero-label {
-    position: absolute;
-    bottom: 28px;
-    right: 6%;
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-@keyframes cinematicZoom {
-    from { transform: scale(1); }
-    to { transform: scale(1.08); }
 }
 
 
@@ -477,160 +470,11 @@ nav {
 }
 
 
-/* ========================================
-   INTERACTIVE INTELLIGENCE DASHBOARD
-======================================== */
-
-.dashboard {
-    background: #121315;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 35px;
-    margin-top: 40px;
-    box-shadow: 0 30px 90px rgba(0,0,0,.35);
-}
-
-.dashboard-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding-bottom: 25px;
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    margin-bottom: 25px;
-}
-
-.demo-status {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 1.5px;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 14px var(--gold);
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    50% { opacity: .4; }
-}
-
-.chart-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
-}
-
-.chart-tab {
-    background: #202124;
-    color: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 12px 20px;
-    font-size: 13px;
-    transition: .3s;
-}
-
-.chart-tab.active {
-    background: var(--gold);
-    color: var(--black);
-    font-weight: 700;
-}
-
-.metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-bottom: 30px;
-}
-
-.metric {
-    padding: 25px;
-    background: #1b1c1f;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-}
+/* BUSINESS VALUE CALCULATOR — SHARED TEXT STYLES */
 
 .metric-label {
     color: var(--muted);
     font-size: 12px;
-}
-
-.metric-value {
-    font-size: clamp(28px, 5vw, 46px);
-    font-weight: 800;
-    color: var(--gold);
-    display: block;
-    line-height: 1.4;
-}
-
-.metric-note {
-    color: #aaa;
-    font-size: 11px;
-}
-
-.chart-container {
-    background: #0d0e10;
-    border-radius: 8px;
-    border: 1px solid rgba(255,255,255,.06);
-    padding: 20px;
-}
-
-#performanceChart {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.chart-legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 28px;
-    margin-top: 20px;
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.legend-line {
-    display: inline-block;
-    width: 30px;
-    border-top: 3px solid var(--gold);
-    margin-right: 8px;
-    vertical-align: middle;
-}
-
-.legend-projection {
-    border-top: 3px dashed #d3d3d3;
-}
-
-.projection-control {
-    margin-top: 30px;
-    padding: 25px;
-    background: #1b1c1f;
-    border-radius: 6px;
-}
-
-.slider-heading {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 18px;
-    font-size: 14px;
-}
-
-input[type="range"] {
-    width: 100%;
-    accent-color: var(--gold);
-    cursor: pointer;
 }
 
 .disclaimer {
@@ -639,7 +483,6 @@ input[type="range"] {
     margin-top: 22px;
     margin-bottom: 0;
 }
-
 
 /* ========================================
    BUSINESS EFFICIENCY CALCULATOR
@@ -752,41 +595,6 @@ input[type="range"] {
 .business-content p {
     font-size: 14px;
     margin-bottom: 0;
-}
-
-
-/* ========================================
-   FOUNDER'S MESSAGE
-======================================== */
-
-.founder-section {
-    background: radial-gradient(
-        ellipse at left,
-        #241d12,
-        #101113 65%
-    );
-}
-
-.founder-quote {
-    font-size: clamp(25px, 3.5vw, 39px);
-    line-height: 1.3;
-    letter-spacing: -1px;
-    border-left: 3px solid var(--gold);
-    padding-left: 30px;
-    color: var(--gold-light);
-    margin: 20px 0 30px;
-}
-
-.founder-name {
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 4px;
-}
-
-.founder-role {
-    font-size: 12px;
-    color: var(--gold);
-    letter-spacing: 1px;
 }
 
 
@@ -928,32 +736,19 @@ footer {
     }
 
     .feature-grid,
-    .metrics,
     .input-grid {
         grid-template-columns: 1fr;
     }
 
-    .dashboard,
     .calculator {
         padding: 20px;
     }
 
-    .dashboard-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .chart-container {
-        padding: 5px;
-    }
 
     .feature-card {
         min-height: auto;
     }
 
-    .hero-label {
-        display: none;
-    }
 
     .closing {
         padding: 80px 0;
@@ -990,7 +785,7 @@ footer {
     object-position: center;
     z-index: -3;
     opacity: 0;
-    transition: opacity .8s ease;
+    transition: opacity 1.2s ease;
     pointer-events: none;
 }
 .hero .st-hero-video.is-playing { opacity: 1; }
@@ -1011,7 +806,7 @@ footer {
     transform-origin: top right;
     animation: stHeroFirePulse 12s ease-in-out infinite alternate;
 }
-.hero .hero-content, .hero .hero-label { z-index: 1; }
+.hero .hero-content { z-index: 1; }
 .hero .hero-content { position: relative; }
 @keyframes stHeroFirePulse {
     from { opacity: .72; transform: scale(1); }
@@ -1027,143 +822,7 @@ footer {
 }
 
 
-/* ==========================================
-   FOUNDER — SIGNATURE BRAND STATEMENT
-========================================== */
-
-.founder-manifesto {
-    margin-top: 40px;
-    padding-top: 30px;
-    border-top: 1px solid rgba(223,189,121,.30);
-}
-
-.founder-manifesto span {
-    display: block;
-    font-size: clamp(24px, 3vw, 42px);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -1px;
-    margin-bottom: 8px;
-}
-
-/* KEEP THE BOLD STATEMENT GOLD */
-
-.founder-left .founder-bold-statement {
-    color: var(--gold);
-    font-weight: 800;
-    font-size: 22px;
-}
-
-/* SEPARATE THE QUOTE FROM THE PERSONAL MESSAGE */
-
-.founder-quote {
-    border-left: 0;
-    font-weight: 600;
-    color: #f2dca9;
-    margin-bottom: 30px;
-}
-
-.founder-copy {
-    border-top: 1px solid rgba(223,189,121,.20);
-    padding-top: 28px;
-}
-
-/* PERSONALIZED FOUNDER SIGNATURE */
-
-.founder-signature {
-    font-family: "Great Vibes", "Brush Script MT",
-                 "Segoe Script", cursive;
-    font-size: clamp(42px, 4vw, 64px);
-    font-weight: 400;
-    color: #f2dca9;
-    line-height: 1.3;
-    margin-bottom: 12px;
-}
-
-.founder-company {
-    color: #bfc0c3;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-top: 8px;
-    text-transform: uppercase;
-}
-/* FOUNDER IMAGE — REDUCED SIZE */
-
-.founder-section img {
-    width: 25%;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto;
-}
-   @media (max-width: 768px) {
-    .founder-section img {
-        width: 50%;
-        height: auto;
-        margin: 0 auto;
-    }
-}
-   /* ========================================
-   SECURETRACK OP — SMOOTH HERO EXPERIENCE
-======================================== */
-
-.hero .st-hero-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    z-index: -3;
-    opacity: 0;
-    transition: opacity 1.8s ease-in-out;
-    pointer-events: none;
-}
-
-.hero .st-hero-video.is-playing {
-    opacity: 1;
-}
-
-/* Prevent boardroom image from flashing */
-
-.hero-video-js .hero .hero-image {
-    opacity: 0;
-    transition: opacity 1.8s ease-in-out;
-}
-
-/* Display fallback only when necessary */
-
-.hero-video-js .hero.show-hero-fallback .hero-image {
-    opacity: 1;
-}
-
-/* Maintain a clean background during loading */
-
-.hero {
-    background: #090a0c;
-}
-
-/* Mobile optimization */
-
-@media (max-width: 600px) {
-    .hero .st-hero-video {
-        object-position: 65% center;
-    }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-    .hero .st-hero-video {
-        display: none;
-    }
-
-    .hero-video-js .hero .hero-image {
-        opacity: 1;
-    }
-}
-
- /* =========================================
+/* =========================================
    OMNIPRESENCE FOUNDER MESSAGE
    ========================================= */
 
@@ -2162,13 +1821,11 @@ footer {
 
             <a href="/#industries">Industries</a>
 
-            <a href="#business-value"
-               class="gold"
-               aria-current="page">
+            <a href="/business-value.html">
                 Business Value
             </a>
 
-            <a href="/our-vision.html">
+            <a href="/our-vision.html" class="gold" aria-current="page">
                 Our Vision
             </a>
 
@@ -2203,6 +1860,7 @@ footer {
     loop
     playsinline
     preload="auto"
+    poster="/assets/marketing/business-boardroom.webp"
     aria-hidden="true">
 
     <source
@@ -2700,7 +2358,7 @@ footer {
             <div class="st-intel-visual">
 
                 <div class="st-intel-chart-heading">
-                    <span>WORKFORCE STABILITY INDEX</span>
+                    <span>EMPLOYEE TURNOVER RATE</span>
                     <span>JAN — JUN</span>
                 </div>
 
@@ -3553,156 +3211,6 @@ if ("IntersectionObserver" in window) {
 
 
 /* ========================================
-   INTERACTIVE BUSINESS ANALYTICS
-   ILLUSTRATIVE DATA
-======================================== */
-
-const metricData = {
-
-    efficiency: {
-
-        title: "Operational Efficiency",
-
-        values: [48, 53, 52, 61, 65, 70],
-
-        description:
-            "Explore how improving operational processes " +
-            "could support greater efficiency and " +
-            "recover productive time."
-
-    },
-
-    accountability: {
-
-        title: "Workforce Accountability",
-
-        values: [57, 59, 66, 64, 73, 79],
-
-        description:
-            "Explore how clearer responsibilities " +
-            "and documented operational activity " +
-            "could support stronger accountability."
-
-    },
-
-    resources: {
-
-        title: "Resource Utilization",
-
-        values: [44, 50, 58, 57, 62, 68],
-
-        description:
-            "Explore how improved resource visibility " +
-            "could support more effective allocation " +
-            "and reduce avoidable waste."
-
-    }
-
-};
-
-                    </title>
-
-                </circle>
-
-            `;
-
-        });
-
-    chart += `
-
-        <text
-            x="${x(0)}"
-            y="310"
-            fill="#aaaaaa"
-            font-size="13"
-            text-anchor="middle">
-
-            Past
-
-        </text>
-
-        <text
-            x="${x(5)}"
-            y="310"
-            fill="#dfbd79"
-            font-size="13"
-            text-anchor="middle">
-
-            Current
-
-        </text>
-
-        <text
-            x="${x(8)}"
-            y="310"
-            fill="#aaaaaa"
-            font-size="13"
-            text-anchor="middle">
-
-            Future
-
-        </text>
-
-    `;
-
-    performanceChart.innerHTML = chart;
-
-    performanceChart.setAttribute(
-
-        "aria-label",
-
-        metric.title +
-        ". Illustrative current value " +
-        current +
-        " percent. Projected scenario " +
-        finalProjection +
-        " percent."
-
-    );
-
-}
-
-document.querySelectorAll(".chart-tab")
-    .forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            document.querySelectorAll(".chart-tab")
-                .forEach(tab => {
-
-                    tab.classList.remove("active");
-
-                    tab.setAttribute(
-                        "aria-pressed",
-                        "false"
-                    );
-
-                });
-
-            button.classList.add("active");
-
-            button.setAttribute(
-                "aria-pressed",
-                "true"
-            );
-
-            activeMetric = button.dataset.metric;
-
-            renderChart();
-
-        });
-
-    });
-
-projectionSlider.addEventListener(
-    "input",
-    renderChart
-);
-
-renderChart();
-
-
-/* ========================================
    BUSINESS VALUE CALCULATOR
 ======================================== */
 
@@ -3807,158 +3315,55 @@ calculateBusinessValue();
 ======================================== */
 
 (() => {
-
-    const video = document.getElementById(
-        'stBusinessHeroVideo'
-    );
-
+    const video = document.getElementById('stBusinessHeroVideo');
     if (!video) return;
 
-    const hero = video.closest('.hero');
-
-    const motion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    );
-
-    let fallbackTimer;
-    let generation = 0;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let attempt = 0;
 
     video.muted = true;
+    video.defaultMuted = true;
 
     function showFallback() {
-
-        clearTimeout(fallbackTimer);
-
-        hero.classList.add('show-hero-fallback');
-
-    }
-
-    function failVideo() {
-
-        generation++;
-
-        showFallback();
-
         video.classList.remove('is-playing');
-
     }
 
-    function revealVideo() {
-
-        const attempt = generation;
-
-        const show = () => {
-
-            if (
-                attempt !== generation ||
-                motion.matches ||
-                video.paused ||
-                video.error
-            ) return;
-
-            clearTimeout(fallbackTimer);
-
-            video.classList.add('is-playing');
-
-        };
-
-        if (
-            typeof video.requestVideoFrameCallback
-            === 'function'
-        ) {
-
-            video.requestVideoFrameCallback(show);
-
-        } else if (video.readyState >= 2) {
-
-            requestAnimationFrame(show);
-
-        } else {
-
-            video.addEventListener(
-                'loadeddata',
-                show,
-                { once: true }
-            );
-
-        }
-
-    }
-
-    video.addEventListener(
-        'playing',
-        revealVideo
-    );
-
-    video.addEventListener(
-        'error',
-        failVideo
-    );
-
-    video.querySelector('source')?.addEventListener(
-        'error',
-        failVideo
-    );
-
-    function updateHeroMotion() {
-
-        generation++;
-
-        clearTimeout(fallbackTimer);
-
-        if (motion.matches) {
-
-            video.pause();
-
-            failVideo();
-
-        } else {
-
-            fallbackTimer = setTimeout(
-                showFallback,
-                3000
-            );
-
-            const attempt = generation;
-
-            video.play().catch(() => {
-
-                if (attempt === generation) {
-
-                    failVideo();
-
-                }
-
-            });
-
-            if (
-                !video.paused &&
-                video.readyState >= 2
-            ) {
-
-                revealVideo();
-
+    function showVideo() {
+        const currentAttempt = attempt;
+        const reveal = () => {
+            if (currentAttempt === attempt && !motion.matches &&
+                !video.paused && !video.error && video.readyState >= 2) {
+                video.classList.add('is-playing');
             }
-
+        };
+        if (typeof video.requestVideoFrameCallback === 'function') {
+            video.requestVideoFrameCallback(reveal);
+        } else {
+            requestAnimationFrame(reveal);
         }
-
     }
 
-    if (motion.addEventListener) {
-
-        motion.addEventListener(
-            'change',
-            updateHeroMotion
-        );
-
-    } else if (motion.addListener) {
-
-        motion.addListener(updateHeroMotion);
-
+    async function updateHeroMotion() {
+        const currentAttempt = ++attempt;
+        if (motion.matches) {
+            video.pause();
+            showFallback();
+            return;
+        }
+        try {
+            await video.play();
+            if (currentAttempt === attempt) showVideo();
+        } catch (error) {
+            if (currentAttempt === attempt) showFallback();
+        }
     }
 
+    video.addEventListener('playing', showVideo);
+    video.addEventListener('error', showFallback);
+    video.querySelector('source')?.addEventListener('error', showFallback);
+    if (motion.addEventListener) motion.addEventListener('change', updateHeroMotion);
+    else if (motion.addListener) motion.addListener(updateHeroMotion);
     updateHeroMotion();
-
 })();
 </script>
 
